@@ -70,6 +70,16 @@ try{
   const ripStep=()=>by('rip-step').press('Enter');
   const phase=()=>by('bbs-14').getAttribute('data-phase');
   const doorDo=async(id)=>{await by('door-'+id).click();if(await by('door-instant').getAttribute('aria-disabled')==='false')await by('door-instant').click();};
+  const doorView=()=>page.evaluate(()=>{
+   const root=document.getElementById('bbs-14');
+   const fields=['terminal','request','bytes','time','wire','history','turns','hp','gold','xp'];
+   return [root.dataset.phase,root.dataset.link,...fields.map(name=>document.getElementById('door-'+name).textContent),
+    localStorage.getItem('loading-museum:bbs-14:lost-frontier:v1')];
+  });
+  const simulateDoorCache=()=>page.evaluate(()=>{
+   window.dispatchEvent(new PageTransitionEvent('pagehide',{persisted:true}));
+   window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}));
+  });
   const roomLink=target=>page.locator('#dialup-bbs-preview a').filter({hasText:target});
   await page.goto(base);
   check('global 13 rooms / 298 exhibits',/13 ROOMS \/ 298 OBJECTS/.test(await page.locator('.archiveMeta').innerText()));
@@ -104,6 +114,9 @@ try{
   await go(roomLink('第4便・RIPscrip'),ripTarget,ripReady,async()=>{check('re-entry abandons old receive state',(await ripBytes())[0]===0);await ripStep();check('re-entry really operates',(await ripBytes())[0]===1);});
   await go(by('room-link'),roomTarget,roomReady,async()=>{await roomLink('第4便・BBSゲーム').waitFor({state:'visible'});check('room BBS group has both permanent links',await roomLink('第4便・RIPscrip').count()===1);});
   await go(roomLink('第4便・BBSゲーム'),doorTarget,doorReady,async()=>{await doorDo('enter');check('Door enters registration',await phase()==='registration');});
+  const registration=await doorView();
+  await simulateDoorCache();
+  check('simulated history-cache restore preserves the registration terminal',registration[2].includes('CHOOSE A DEMO CALLSIGN.')&&JSON.stringify(await doorView())===JSON.stringify(registration));
   await doorDo('register');check('registration starts from six turns',await phase()==='game'&&(await txt('door-turns'))==='6');
   await by('door-speed').selectOption('300');
   await doorDo('explore');check('exploring consumes only one turn',(await txt('door-turns'))==='5');
@@ -119,6 +132,23 @@ try{
   const saved=[await txt('door-turns'),await txt('door-hp'),await txt('door-gold'),await txt('door-xp')];
   await go(by('room-link'),roomTarget,roomReady,async()=>{await roomLink('第4便・BBSゲーム').waitFor({state:'visible'});check('room retains Door link',await roomLink('第4便・BBSゲーム').count()===1);});
   await go(roomLink('第4便・BBSゲーム'),doorTarget,doorReady,async()=>{await doorDo('enter');check('real re-entry restores same state',await phase()==='game'&&JSON.stringify([await txt('door-turns'),await txt('door-hp'),await txt('door-gold'),await txt('door-xp')])===JSON.stringify(saved));});
+  const settledGame=await doorView();
+  await simulateDoorCache();
+  check('simulated history-cache restore preserves the active game terminal and save',settledGame[2].includes('WELCOME BACK')&&JSON.stringify(await doorView())===JSON.stringify(settledGame));
+  if(motion==='no-preference'){
+   await by('door-speed').selectOption('9600');
+   const pendingExit=await page.evaluate(()=>{
+    const root=document.getElementById('bbs-14');
+    document.getElementById('door-exit').click();
+    const started=root.dataset.phase==='game'&&root.dataset.link==='sending';
+    window.dispatchEvent(new PageTransitionEvent('pagehide',{persisted:true}));
+    window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}));
+    return started;
+   });
+   check('simulated history-cache restore interrupts an in-flight exit',pendingExit&&(await txt('door-summary')).includes('通信を中止'));
+   await page.waitForTimeout(450);
+   check('interrupted exit restores the settled terminal and never commits',JSON.stringify(await doorView())===JSON.stringify(settledGame)&&await by('door-exit').getAttribute('aria-disabled')==='false');
+  }
   if(width===375&&motion==='no-preference'){
    await go(by('room-link'),roomTarget,roomReady,async()=>{await roomLink('第4便・RIPscrip').waitFor({state:'visible'});check('negative control room ready',await roomLink('第4便・RIPscrip').count()===1);});
    await page.route('**/ripscrip-gallery.mjs',route=>route.abort());

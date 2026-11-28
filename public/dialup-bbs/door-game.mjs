@@ -103,7 +103,8 @@ function render({focus=false}={}) {
 }
 function begin(exchange,replay=false) {
   if(current) return false;
-  current={exchange,replay,paused:false};
+  const settled={terminal,tx,rx,elapsed,link:root.dataset.link,request:ui.request.textContent};
+  current={exchange,replay,paused:false,settled};
   terminal=newTerminal();
   position=tx=elapsed=0;rx=[];
   ui.request.textContent=exchange.request+(replay?'（表示のみ再生）':'');
@@ -198,14 +199,15 @@ ui['reset-confirm'].addEventListener('click',()=>{
   historyEntry('初期化 ⇒ BBS');showBoard();metrics('waiting');render();ui.enter.focus({preventScroll:true});
 });
 reduced.addEventListener('change',()=>{if(reduced.matches&&current)instant();render();});
-window.addEventListener('pagehide',()=>{
-  clock.stop();game.abort();current=null;
-});
-window.addEventListener('pageshow',event=>{
-  if(event.persisted) {
-    tx=elapsed=0;rx=[];ui.request.textContent='—';ui.summary.textContent='前の保留処理を破棄しました。';
-    showBoard();metrics('waiting');render();
-  }
+window.addEventListener('pagehide',event=>{
+  clock.stop();game.abort();
+  const settled=current?.settled;
+  current=null;
+  if(!event.persisted||!settled) return;
+  ({terminal,tx,rx,elapsed}=settled);
+  ui.request.textContent=settled.request;
+  ui.summary.textContent='ページを離れたため、完了前の通信を中止しました。';
+  paintConsole();metrics(settled.link);render();
 });
 showBoard();render();
 ui.summary.textContent='北窓BBSのメニューです。ゲームに入場できます。';
