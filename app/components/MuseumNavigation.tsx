@@ -2,6 +2,7 @@
 import {useEffect,useState} from 'react';
 import {categorySummary,museumCatalog,museumRooms,museumTotal,type MotionCategory} from '../data/museumClassification';
 import {historicalCollectionSummary, resolveHistoricalMotionCollections} from '../data/historicalMotionCollections';
+import {dialupBbsCollection} from '../data/dialupBbsExhibits';
 import './museum-navigation.css';
 
 // Opening a room commits asynchronously, and content-visibility may retain a skipped
@@ -85,7 +86,7 @@ export default function MuseumNavigation(){
       </section>)}</div>
       <p className="navNote">掲載テーマによる重複を許容します。史料未照合は横断企画での確認状況を表し、既存展示の史実認定を更新するものではありません。</p>
     </section>}
-    <div id="motion-directory"><p role="status">{category==='historical'?'歴史':category==='modern'?'現代':'全館'}：{rooms.length}展示室 / {records.length}展示</p><ul className="roomDirectory">{rooms.map(room=>{const items=records.filter(x=>x.room===room.id);const collections=[...new Set(items.map(x=>x.collection).filter(Boolean))];return <li key={room.id}><span className="directoryKind">展示室</span><a href={`#browse-${room.id}`}>{room.title}</a><span>{items.length} / {museumCatalog.filter(x=>x.room===room.id).length}展示</span>{collections.length>0&&<ul className="collectionDirectory">{collections.map(c=><li key={c}><span>コレクション</span> {c} <small>{items.filter(x=>x.collection===c).length}展示</small>{c==='Motion Composition Studio'&&<a href="#motion-composition-studio">作品を選ぶ</a>}{c==='Small Motion Collection II'&&<a href="#small-motion-collection-ii">作品を選ぶ</a>}{c==='Small Motion Collection'&&<a href="#small-motion-collection">作品を選ぶ</a>}</li>)}</ul>}</li>;})}</ul>
+    <div id="motion-directory"><p role="status">{category==='historical'?'歴史':category==='modern'?'現代':'全館'}：{rooms.length}展示室 / {records.length}展示</p><ul className="roomDirectory">{rooms.map(room=>{const items=records.filter(x=>x.room===room.id);const collections=[...new Set(items.map(x=>x.collection).filter(Boolean))];return <li key={room.id}><span className="directoryKind">展示室</span><a href={`#browse-${room.id}`}>{room.title}</a><span>{items.length} / {museumCatalog.filter(x=>x.room===room.id).length}展示</span>{collections.length>0&&<ul className="collectionDirectory">{collections.map(c=><li key={c}><span>コレクション</span> {c} <small>{items.filter(x=>x.collection===c).length}展示</small>{c===dialupBbsCollection&&<a href="./dialup-bbs/index.html">BBS作品を選ぶ</a>}{c==='Motion Composition Studio'&&<a href="#motion-composition-studio">作品を選ぶ</a>}{c==='Small Motion Collection II'&&<a href="#small-motion-collection-ii">作品を選ぶ</a>}{c==='Small Motion Collection'&&<a href="#small-motion-collection">作品を選ぶ</a>}</li>)}</ul>}</li>;})}</ul>
       {records.some(x=>x.room==='loading-gallery')&&<p><a href="#loading-gallery">ローディング常設ギャラリー</a> · {records.filter(x=>x.room==='loading-gallery').length} / 9展示</p>}
       {(query||category)&&<details className="catalogResults" open={Boolean(query)}><summary>作品索引（{records.length}展示）</summary><ul>{records.map(item=><li key={item.key}><a href={item.href}>{item.title}</a><small>{item.categories.length>1?'歴史・現代を横断':item.categories[0]==='historical'?'歴史':'現代'} / {item.collection||museumRooms.find(r=>r.id===item.room)?.title}</small></li>)}</ul></details>}
       {records.length===0&&<p>該当する展示はありません。検索語を短くするか、全館を見るを選んでください。</p>}
