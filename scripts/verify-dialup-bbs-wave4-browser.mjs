@@ -84,6 +84,33 @@ try{
   await page.goto(base);
   check('global 13 rooms / 298 exhibits',/13 ROOMS \/ 298 OBJECTS/.test(await page.locator('.archiveMeta').innerText()));
   const search=page.getByRole('navigation',{name:'歴史と現代から展示を探す'});
+  const shelf=search.getByRole('region',{name:'歴史の動き・横断コレクション'});
+  const themes=[
+   ['端末のリズム',['03','04','05','06','07','08']],
+   ['処理の進行を伝える',['09','10','11','12','14']],
+   ['GUIの直接操作',['13']],
+  ];
+  const bbsPath=id=>`./dialup-bbs/${id<'06'?'index':id<'09'?'ansi':id<'13'?'communications':id==='13'?'ripscrip':'door-game'}.html#bbs-${id}`;
+  const shelfLink=path=>shelf.locator(`a[href="${path}"]`);
+  check('all-museum cross-collection shelf is visible',await shelf.isVisible());
+  await search.getByRole('button',{name:/Modern Motion/}).click();
+  check('modern navigation excludes historical cross-collections',await shelf.count()===0);
+  await search.getByRole('button',{name:/Historical Motion/}).click();
+  check('cross-collections count 25 placements and 23 works',/25掲載 \/ 23固有作品/.test(await shelf.innerText()));
+  for(const [theme,ids] of themes){
+   const links=shelf.getByRole('region',{name:theme}).locator('a[href*="/dialup-bbs/"]');
+   const hrefs=await links.evaluateAll(nodes=>nodes.map(node=>node.getAttribute('href')));
+   check(`${theme} keeps its exact permanent BBS routes`,JSON.stringify(hrefs)===JSON.stringify(ids.map(bbsPath)));
+  }
+  const observeShelf=()=>shelf.waitFor({state:'visible'});
+  await go(shelfLink(bbsPath('13')),ripTarget,ripReady,async()=>{
+   await ripStep();check('RIPscrip operates after opening from the cross-collection',(await ripBytes())[0]===1);
+  });
+  await go(by('room-link'),roomTarget,roomReady,observeShelf);
+  await go(shelfLink(bbsPath('14')),doorTarget,doorReady,async()=>{
+   await doorDo('enter');check('Door operates after opening from the cross-collection',await phase()==='registration');
+  });
+  await go(by('room-link'),roomTarget,roomReady,observeShelf);
   await search.getByRole('button',{name:/Historical Motion/}).click();
   await search.getByLabel('全館の作品・展示室・タグで検索').fill('RIPscrip');
   const ripSearch=search.locator('.catalogResults a[href$="ripscrip.html#bbs-13"]');
