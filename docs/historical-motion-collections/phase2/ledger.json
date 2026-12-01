@@ -1,0 +1,1049 @@
+{
+  "schema_version": 1,
+  "scope": "RESEARCH_AND_DESIGN_ONLY",
+  "baseline": {
+    "commit": "74633ec733688e449d4f7fde879dc7b6224a8189",
+    "tree": "c87bcbb40d8511d4844f19d84475d99215142c69",
+    "rooms": 13,
+    "works": 298,
+    "bbs": 12,
+    "placements": 25,
+    "collection_works": 23
+  },
+  "recorded_at": "2026-12-01T08:27:18+09:00",
+  "sources": [
+    {
+      "source_id": "HM2-S01",
+      "title": "Dan Ingalls demonstrates Smalltalk",
+      "author_or_producer": "Dan Ingalls／CHM Alto復元担当",
+      "subject_era": "1970年代後半のAlto",
+      "material_created": "2018年収録",
+      "publisher": "Computer History Museum",
+      "url": "https://www.youtube.com/watch?v=uknEhXyZgsg",
+      "ledger_recorded_at": "2026-12-01T08:27:18+09:00",
+      "access_observation": "2026-12-01 JST、時刻は証跡に応じ日単位",
+      "provenance": "restored-hardware-video",
+      "medium": "映像",
+      "locus": "概要欄とCHM Oral Histories",
+      "video_timecode": null,
+      "exposure": "CONFIRMED",
+      "content": "METADATA_ONLY",
+      "historical_behavior": "NOT_TESTED",
+      "rights": {
+        "reuse": "UNKNOWN",
+        "treatment": "リンクと要約のみ。素材・ROM・ソフトウェア・図版の転載なし。展示に使う画像・字形・入力例は自作。"
+      },
+      "confidence": "補助・来歴要追加確認",
+      "visual": "重なる窓・メニュー・スクロール・選択を説明する復元実演",
+      "mechanism": "Smalltalk画面更新とポインター。BitBLTの技術はS05で補強",
+      "unknown": "復元実演のメタデータ。再生・映像時刻は未確認",
+      "candidate_refs": [
+        "HM2-C01"
+      ]
+    },
+    {
+      "source_id": "HM2-S02",
+      "title": "The Final Demonstration of the Xerox Star computer",
+      "author_or_producer": "CHM所蔵実演の参加者",
+      "subject_era": "1981年Xerox 8010 Star",
+      "material_created": "1998-06-17撮影",
+      "publisher": "Computer History Museum",
+      "url": "https://www.youtube.com/watch?v=_OwG_rQ_Hqw",
+      "ledger_recorded_at": "2026-12-01T08:27:18+09:00",
+      "access_observation": "2026-12-01 JST、時刻は証跡に応じ日単位",
+      "provenance": "retrospective-hardware-video",
+      "medium": "映像",
+      "locus": "概要欄。操作順の根拠はS06",
+      "video_timecode": null,
+      "exposure": "CONFIRMED",
+      "content": "METADATA_ONLY",
+      "historical_behavior": "NOT_TESTED",
+      "rights": {
+        "reuse": "UNKNOWN",
+        "treatment": "リンクと要約のみ。素材・ROM・ソフトウェア・図版の転載なし。展示に使う画像・字形・入力例は自作。"
+      },
+      "confidence": "補助・来歴要追加確認",
+      "visual": "デスクトップ、文書、選択と応答",
+      "mechanism": "Star当時の出力と回顧実演の条件を区別",
+      "unknown": "再生・映像時刻・当日構成は未確認",
+      "candidate_refs": [
+        "HM2-C02"
+      ]
+    },
+    {
+      "source_id": "HM2-S03",
+      "title": "GIF89a Programming Reference",
+      "author_or_producer": "CompuServe",
+      "subject_era": "1989–1990",
+      "material_created": "1990-07-31付",
+      "publisher": "manpage.me（W3C掲載原文のHTML再整形）",
+      "url": "https://manpage.me/docs/sharedocs/giflib/gifstandard/GIF89a.html",
+      "ledger_recorded_at": "2026-12-01T08:27:18+09:00",
+      "access_observation": "2026-12-01 JST、時刻は証跡に応じ日単位",
+      "provenance": "primary-specification-copy",
+      "medium": "文献・仕様・保存ソース",
+      "locus": "§20, §22, §23、Appendix E",
+      "video_timecode": null,
+      "exposure": "CONFIRMED",
+      "content": "RELEVANT_PASSAGE_READ",
+      "historical_behavior": "DOCUMENTED_SCOPE_ONLY",
+      "rights": {
+        "reuse": "UNKNOWN",
+        "treatment": "リンクと要約のみ。素材・ROM・ソフトウェア・図版の転載なし。展示に使う画像・字形・入力例は自作。"
+      },
+      "confidence": "本文での限定根拠。実測ではない",
+      "visual": "画像内の4パス行再配置",
+      "mechanism": "0+8n, 4+8n, 2+4n, 1+2n（0始まり）。LZWの画像ブロック。時間で切り替える複数フレームとは別",
+      "unknown": "仕様は表示のタイミングやブラウザ実装を定めない",
+      "candidate_refs": [
+        "HM2-C03"
+      ]
+    },
+    {
+      "source_id": "HM2-S04",
+      "title": "RFC 2083 PNG 1.0",
+      "author_or_producer": "T. Boutell 編／PNG開発グループ",
+      "subject_era": "1990年代",
+      "material_created": "1997-03",
+      "publisher": "IETF Datatracker",
+      "url": "https://datatracker.ietf.org/doc/rfc2083/",
+      "ledger_recorded_at": "2026-12-01T08:27:18+09:00",
+      "access_observation": "2026-12-01 JST、時刻は証跡に応じ日単位",
+      "provenance": "primary-specification",
+      "medium": "文献・仕様・保存ソース",
+      "locus": "§2.6 Interlaced data order、§4.1.1 IHDR",
+      "video_timecode": null,
+      "exposure": "CONFIRMED",
+      "content": "RELEVANT_PASSAGE_READ",
+      "historical_behavior": "DOCUMENTED_SCOPE_ONLY",
+      "rights": {
+        "reuse": "UNKNOWN",
+        "treatment": "リンクと要約のみ。素材・ROM・ソフトウェア・図版の転載なし。展示に使う画像・字形・入力例は自作。"
+      },
+      "confidence": "本文での限定根拠。実測ではない",
+      "visual": "非インターレースとAdam7の比較",
+      "mechanism": "画像全域を覆う7 passの位置別画素集合。データはフィルタ＋DEFLATE",
+      "unknown": "現行RFC分類 Historic・stream Legacy。1997年発行時はInformational。歴史的ブラウザの出力・時間は未測定",
+      "candidate_refs": [
+        "HM2-C03"
+      ]
+    },
+    {
+      "source_id": "HM2-S05",
+      "title": "BitBLT: bit boundary block transfer",
+      "author_or_producer": "Dan Ingalls／Xerox PARC",
+      "subject_era": "1975–1976",
+      "material_created": "1975-11-19",
+      "publisher": "Bitsavers（原メモスキャン）",
+      "url": "https://www.bitsavers.org/pdf/xerox/alto/BitBLT_Nov1975.pdf#page=1",
+      "ledger_recorded_at": "2026-12-01T08:27:18+09:00",
+      "access_observation": "2026-12-01 JST、時刻は証跡に応じ日単位",
+      "provenance": "primary-memo-scan",
+      "medium": "文献・仕様・保存ソース",
+      "locus": "p.1、Definitions／Block Operations",
+      "video_timecode": null,
+      "exposure": "CONFIRMED",
+      "content": "RELEVANT_PASSAGE_READ",
+      "historical_behavior": "DOCUMENTED_SCOPE_ONLY",
+      "rights": {
+        "reuse": "UNKNOWN",
+        "treatment": "リンクと要約のみ。素材・ROM・ソフトウェア・図版の転載なし。展示に使う画像・字形・入力例は自作。"
+      },
+      "confidence": "本文での限定根拠。実測ではない",
+      "visual": "矩形バッファ転送と重ね合わせの説明",
+      "mechanism": "Replace／Paint（OR）／Invert（XOR）を選択。座標境界の事前条件とは別",
+      "unknown": "メモは設計事実。Smalltalk-80の命令番号と混同しない",
+      "candidate_refs": [
+        "HM2-C01"
+      ]
+    },
+    {
+      "source_id": "HM2-S06",
+      "title": "Designing the Star User Interface",
+      "author_or_producer": "David C. Smithほか／Xerox",
+      "subject_era": "1981–1982",
+      "material_created": "1982（BYTE掲載、11月 Xerox刊に再録）",
+      "publisher": "Bitsavers（Xerox刊原資料）",
+      "url": "https://www.bitsavers.org/pdf/xerox/sdd/OSD-R8203_Xerox_Office_Systems_Technology_Nov82.pdf#page=24",
+      "ledger_recorded_at": "2026-12-01T08:27:18+09:00",
+      "access_observation": "2026-12-01 JST、時刻は証跡に応じ日単位",
+      "provenance": "primary-design-report",
+      "medium": "文献・仕様・保存ソース",
+      "locus": "PDF 24–26頁（Star UI設計論）",
+      "video_timecode": null,
+      "exposure": "CONFIRMED",
+      "content": "RELEVANT_PASSAGE_READ",
+      "historical_behavior": "DOCUMENTED_SCOPE_ONLY",
+      "rights": {
+        "reuse": "UNKNOWN",
+        "treatment": "リンクと要約のみ。素材・ROM・ソフトウェア・図版の転載なし。展示に使う画像・字形・入力例は自作。"
+      },
+      "confidence": "本文での限定根拠。実測ではない",
+      "visual": "オフィスモデルと文書操作の設計思想",
+      "mechanism": "見る・指す・共通命令。具体的なMOVEの順は独立したS22を参照",
+      "unknown": "各入力機器の挙動・実測速度・回顧実演の細部は未確認",
+      "candidate_refs": [
+        "HM2-C02"
+      ]
+    },
+    {
+      "source_id": "HM2-S07",
+      "title": "Apple Lisa brochure",
+      "author_or_producer": "Apple Computer",
+      "subject_era": "1983",
+      "material_created": "1983",
+      "publisher": "Computer History Museum",
+      "url": "https://archive.computerhistory.org/resources/text/Apple/Apple.Lisa.1983.102634506.pdf#page=4",
+      "ledger_recorded_at": "2026-12-01T08:27:18+09:00",
+      "access_observation": "2026-12-01 JST、時刻は証跡に応じ日単位",
+      "provenance": "primary-marketing-scan",
+      "medium": "文献・仕様・保存ソース",
+      "locus": "PDF 4頁",
+      "video_timecode": null,
+      "exposure": "CONFIRMED",
+      "content": "RELEVANT_PASSAGE_READ",
+      "historical_behavior": "DOCUMENTED_SCOPE_ONLY",
+      "rights": {
+        "reuse": "UNKNOWN",
+        "treatment": "リンクと要約のみ。素材・ROM・ソフトウェア・図版の転載なし。展示に使う画像・字形・入力例は自作。"
+      },
+      "confidence": "本文での限定根拠。実測ではない",
+      "visual": "重なる窓、プルダウン、書類とフォルダ",
+      "mechanism": "上部メニューとカット／ペーストの操作概念",
+      "unknown": "宣伝資料。習得時間、実測、ネットワークの出荷状況は未検証",
+      "candidate_refs": [
+        "HM2-C02"
+      ]
+    },
+    {
+      "source_id": "HM2-S08",
+      "title": "Macintosh Selling Guide",
+      "author_or_producer": "Apple Computer",
+      "subject_era": "1984",
+      "material_created": "1984",
+      "publisher": "Computer History Museum",
+      "url": "https://www.computerhistory.org/brochures/doc-4372956e22230/",
+      "ledger_recorded_at": "2026-12-01T08:27:18+09:00",
+      "access_observation": "2026-12-01 JST、時刻は証跡に応じ日単位",
+      "provenance": "primary-marketing-archive",
+      "medium": "文献・仕様・保存ソース",
+      "locus": "CHM所蔵102646178、販売ガイドPDF 10–11頁",
+      "video_timecode": null,
+      "exposure": "CONFIRMED",
+      "content": "RELEVANT_PASSAGE_READ",
+      "historical_behavior": "DOCUMENTED_SCOPE_ONLY",
+      "rights": {
+        "reuse": "UNKNOWN",
+        "treatment": "リンクと要約のみ。素材・ROM・ソフトウェア・図版の転載なし。展示に使う画像・字形・入力例は自作。"
+      },
+      "confidence": "本文での限定根拠。実測ではない",
+      "visual": "デスクトップ、ポインター、窓、上部プルダウン",
+      "mechanism": "オブジェクト、窓、メニューとROMリソース。現展示の出典補強に使える",
+      "unknown": "宣伝資料。1984年の全版操作や時間は未検証",
+      "candidate_refs": [
+        "HM2-C02"
+      ]
+    },
+    {
+      "source_id": "HM2-S09",
+      "title": "CCITT Recommendation T.81",
+      "author_or_producer": "CCITT／ISO/IEC JPEG",
+      "subject_era": "1992–1993",
+      "material_created": "1992年勧告／1993年国際規格",
+      "publisher": "W3C（規格PDF写し）・ITU",
+      "url": "https://www.w3.org/Graphics/JPEG/itu-t81.pdf#page=124",
+      "ledger_recorded_at": "2026-12-01T08:27:18+09:00",
+      "access_observation": "2026-12-01 JST、時刻は証跡に応じ日単位",
+      "provenance": "primary-specification-copy",
+      "medium": "文献・仕様・保存ソース",
+      "locus": "Annex F、Annex G §G.1.1.1・Fig.G.1",
+      "video_timecode": null,
+      "exposure": "CONFIRMED",
+      "content": "RELEVANT_PASSAGE_READ",
+      "historical_behavior": "DOCUMENTED_SCOPE_ONLY",
+      "rights": {
+        "reuse": "UNKNOWN",
+        "treatment": "リンクと要約のみ。素材・ROM・ソフトウェア・図版の転載なし。展示に使う画像・字形・入力例は自作。"
+      },
+      "confidence": "本文での限定根拠。実測ではない",
+      "visual": "順次とプログレッシブの静止画比較",
+      "mechanism": "画素行の順ではなく、DCT係数の帯域選択や精度を複数scanに分ける",
+      "unknown": "scan数、描画時刻、旧ブラウザの特定表示は未検証",
+      "candidate_refs": [
+        "HM2-C03"
+      ]
+    },
+    {
+      "source_id": "HM2-S10",
+      "title": "Commodore 64 User’s Guide",
+      "author_or_producer": "Commodore",
+      "subject_era": "1982",
+      "material_created": "1982",
+      "publisher": "HomeComputerMuseum",
+      "url": "https://www.homecomputermuseum.nl/wp-content/uploads/2020/04/Commodore-64_Users-Guide-1982.pdf#page=138",
+      "ledger_recorded_at": "2026-12-01T08:27:18+09:00",
+      "access_observation": "2026-12-01 JST、時刻は証跡に応じ日単位",
+      "provenance": "primary-manual-scan",
+      "medium": "文献・仕様・保存ソース",
+      "locus": "Appendix E、PDF 138・142頁",
+      "video_timecode": null,
+      "exposure": "CONFIRMED",
+      "content": "RELEVANT_PASSAGE_READ",
+      "historical_behavior": "DOCUMENTED_SCOPE_ONLY",
+      "rights": {
+        "reuse": "UNKNOWN",
+        "treatment": "リンクと要約のみ。素材・ROM・ソフトウェア・図版の転載なし。展示に使う画像・字形・入力例は自作。"
+      },
+      "confidence": "本文での限定根拠。実測ではない",
+      "visual": "C64文字と画面更新",
+      "mechanism": "画面メモリのscreen codeとCHR$に与える文字・制御コードを区別",
+      "unknown": "派生版フォントやROMの挙動は未検証",
+      "candidate_refs": [
+        "HM2-C06"
+      ]
+    },
+    {
+      "source_id": "HM2-S11",
+      "title": "CAPTAIN CRL News 103",
+      "author_or_producer": "郵政省系研究機関",
+      "subject_era": "1984",
+      "material_created": "1984-10",
+      "publisher": "NICT",
+      "url": "https://www.nict.go.jp/publication/CRL_News/back_number/103/103.htm",
+      "ledger_recorded_at": "2026-12-01T08:27:18+09:00",
+      "access_observation": "2026-12-01 JST、時刻は証跡に応じ日単位",
+      "provenance": "primary-technical-report",
+      "medium": "文献・仕様・保存ソース",
+      "locus": "103号のCAPTAIN／図形情報記述",
+      "video_timecode": null,
+      "exposure": "CONFIRMED",
+      "content": "RELEVANT_PASSAGE_READ",
+      "historical_behavior": "DOCUMENTED_SCOPE_ONLY",
+      "rights": {
+        "reuse": "UNKNOWN",
+        "treatment": "リンクと要約のみ。素材・ROM・ソフトウェア・図版の転載なし。展示に使う画像・字形・入力例は自作。"
+      },
+      "confidence": "本文での限定根拠。実測ではない",
+      "visual": "通信による画面単位提示",
+      "mechanism": "画像の走査とランレングス符号化。当時文献の1画面7〜8秒の記載",
+      "unknown": "時間は文献値で実測や全実装に一般化できない",
+      "candidate_refs": [
+        "HM2-C04"
+      ]
+    },
+    {
+      "source_id": "HM2-S12",
+      "title": "Minitel 1B connection specification STUM",
+      "author_or_producer": "France Télécom",
+      "subject_era": "1980年代後半",
+      "material_created": "発行年未照合",
+      "publisher": "goto10.fr アーカイブ",
+      "url": "https://www.goto10.fr/minitel/specifications/stum1b.pdf#page=52",
+      "ledger_recorded_at": "2026-12-01T08:27:18+09:00",
+      "access_observation": "2026-12-01 JST、時刻は証跡に応じ日単位",
+      "provenance": "primary-specification-copy",
+      "medium": "文献・仕様・保存ソース",
+      "locus": "PDF 52頁以降",
+      "video_timecode": null,
+      "exposure": "CONFIRMED",
+      "content": "RELEVANT_PASSAGE_READ",
+      "historical_behavior": "DOCUMENTED_SCOPE_ONLY",
+      "rights": {
+        "reuse": "UNKNOWN",
+        "treatment": "リンクと要約のみ。素材・ROM・ソフトウェア・図版の転載なし。展示に使う画像・字形・入力例は自作。"
+      },
+      "confidence": "本文での限定根拠。実測ではない",
+      "visual": "端末操作と画面受信",
+      "mechanism": "端末・サーバーのデータ境界。CAPTAINと同方式ではない",
+      "unknown": "端末版・実測タイミング・配布許諾は未確認",
+      "candidate_refs": [
+        "HM2-C04"
+      ]
+    },
+    {
+      "source_id": "HM2-S13",
+      "title": "NCSA Mosaic 2.7 X gui.c",
+      "author_or_producer": "NCSA Mosaic contributors",
+      "subject_era": "1990年代",
+      "material_created": "当時のコード（ミラー登録年は別）",
+      "publisher": "GitHub保存ミラー",
+      "url": "https://raw.githubusercontent.com/alandipert/ncsa-mosaic/master/src/gui.c",
+      "ledger_recorded_at": "2026-12-01T08:27:18+09:00",
+      "access_observation": "2026-12-01 JST、時刻は証跡に応じ日単位",
+      "provenance": "primary-code-mirror",
+      "medium": "文献・仕様・保存ソース",
+      "locus": "mo_gui_check_icon、mo_gui_done_with_icon、DrawMeter",
+      "video_timecode": null,
+      "exposure": "CONFIRMED",
+      "content": "RELEVANT_PASSAGE_READ",
+      "historical_behavior": "DOCUMENTED_SCOPE_ONLY",
+      "rights": {
+        "reuse": "UNKNOWN",
+        "treatment": "リンクと要約のみ。素材・ROM・ソフトウェア・図版の転載なし。展示に使う画像・字形・入力例は自作。"
+      },
+      "confidence": "本文での限定根拠。実測ではない",
+      "visual": "動作中アイコン・転送計器・中断",
+      "mechanism": "動作の有無と計測値を別の変数・処理で表現",
+      "unknown": "ミラー改訂不変性・ビルド・実機画面未検証。採用時にcommit固定",
+      "candidate_refs": [
+        "HM2-C05"
+      ]
+    },
+    {
+      "source_id": "HM2-S14",
+      "title": "1541 User’s Guide",
+      "author_or_producer": "Commodore",
+      "subject_era": "1980年代",
+      "material_created": "発行年未照合",
+      "publisher": "Commodore 128資料保存ミラー",
+      "url": "https://www.commodore-128.org/Library/Commodore%208%20Bit%20%20Hardware%20Manuals/Disk%20Drives/1541_Users_Guide.pdf#page=10",
+      "ledger_recorded_at": "2026-12-01T08:27:18+09:00",
+      "access_observation": "2026-12-01 JST、時刻は証跡に応じ日単位",
+      "provenance": "primary-manual-scan",
+      "medium": "文献・仕様・保存ソース",
+      "locus": "PDF 10頁のランプ説明",
+      "video_timecode": null,
+      "exposure": "CONFIRMED",
+      "content": "RELEVANT_PASSAGE_READ",
+      "historical_behavior": "DOCUMENTED_SCOPE_ONLY",
+      "rights": {
+        "reuse": "UNKNOWN",
+        "treatment": "リンクと要約のみ。素材・ROM・ソフトウェア・図版の転載なし。展示に使う画像・字形・入力例は自作。"
+      },
+      "confidence": "本文での限定根拠。実測ではない",
+      "visual": "ディスク活動ランプ・エラー点滅",
+      "mechanism": "動作中の点灯とエラー点滅は別で、進捗率ではない",
+      "unknown": "各版のランプ動作速度・実機は未確認",
+      "candidate_refs": [
+        "HM2-C07"
+      ]
+    },
+    {
+      "source_id": "HM2-S15",
+      "title": "ECMA-130 CD-ROM",
+      "author_or_producer": "Ecma International",
+      "subject_era": "1988–1996",
+      "material_created": "第2版1996",
+      "publisher": "Ecma International",
+      "url": "https://ecma-international.org/publications-and-standards/standards/ecma-130/",
+      "ledger_recorded_at": "2026-12-01T08:27:18+09:00",
+      "access_observation": "2026-12-01 JST、時刻は証跡に応じ日単位",
+      "provenance": "primary-specification",
+      "medium": "文献・仕様・保存ソース",
+      "locus": "版一覧、第2版 PDF 24頁付近",
+      "video_timecode": null,
+      "exposure": "CONFIRMED",
+      "content": "RELEVANT_PASSAGE_READ",
+      "historical_behavior": "DOCUMENTED_SCOPE_ONLY",
+      "rights": {
+        "reuse": "UNKNOWN",
+        "treatment": "リンクと要約のみ。素材・ROM・ソフトウェア・図版の転載なし。展示に使う画像・字形・入力例は自作。"
+      },
+      "confidence": "本文での限定根拠。実測ではない",
+      "visual": "読み込み媒体とデータ単位",
+      "mechanism": "媒体・セクターの規格はランプやロード画面の仕様ではない",
+      "unknown": "ドライブ別表示・速度未検証",
+      "candidate_refs": [
+        "HM2-C07"
+      ]
+    },
+    {
+      "source_id": "HM2-S16",
+      "title": "Loading a video game by first loading an auxiliary game",
+      "author_or_producer": "Namco",
+      "subject_era": "1995–1998",
+      "material_created": "1995出願／1998登録公報",
+      "publisher": "Google Patents（米国公報）",
+      "url": "https://patents.google.com/patent/US5718632A/en",
+      "ledger_recorded_at": "2026-12-01T08:27:18+09:00",
+      "access_observation": "2026-12-01 JST、時刻は証跡に応じ日単位",
+      "provenance": "primary-patent-copy",
+      "medium": "文献・仕様・保存ソース",
+      "locus": "図4–5、実施例",
+      "video_timecode": null,
+      "exposure": "CONFIRMED",
+      "content": "RELEVANT_PASSAGE_READ",
+      "historical_behavior": "DOCUMENTED_SCOPE_ONLY",
+      "rights": {
+        "reuse": "UNKNOWN",
+        "treatment": "リンクと要約のみ。素材・ROM・ソフトウェア・図版の転載なし。展示に使う画像・字形・入力例は自作。"
+      },
+      "confidence": "本文での限定根拠。実測ではない",
+      "visual": "補助ゲーム起動後に本編へ移行",
+      "mechanism": "補助ゲームを先に読み、本編を並行に読み込む記載",
+      "unknown": "例示時間は製品実測でない。知財評価・商用作品素材は別",
+      "candidate_refs": [
+        "HM2-C08"
+      ]
+    },
+    {
+      "source_id": "HM2-S17",
+      "title": "After Dark 4.0 manual",
+      "author_or_producer": "Berkeley Systems",
+      "subject_era": "1990年代",
+      "material_created": "©1996",
+      "publisher": "保存ミラー",
+      "url": "https://ftp.braindrainlan.nu/Wallpapers/After%20Dark%204.0%20%281998%29%20%28ISO%29/After%20Dark%204.0%20Manual.pdf#page=17",
+      "ledger_recorded_at": "2026-12-01T08:27:18+09:00",
+      "access_observation": "2026-12-01 JST、時刻は証跡に応じ日単位",
+      "provenance": "primary-manual-scan",
+      "medium": "文献・仕様・保存ソース",
+      "locus": "PDF 17・27頁",
+      "video_timecode": null,
+      "exposure": "CONFIRMED",
+      "content": "RELEVANT_PASSAGE_READ",
+      "historical_behavior": "DOCUMENTED_SCOPE_ONLY",
+      "rights": {
+        "reuse": "UNKNOWN",
+        "treatment": "リンクと要約のみ。素材・ROM・ソフトウェア・図版の転載なし。展示に使う画像・字形・入力例は自作。"
+      },
+      "confidence": "本文での限定根拠。実測ではない",
+      "visual": "無操作→画面動作→入力で復帰",
+      "mechanism": "動きの発火条件がロードと異なる",
+      "unknown": "素材・名称・実機挙動・再配布は未確認",
+      "candidate_refs": [
+        "HM2-C09"
+      ]
+    },
+    {
+      "source_id": "HM2-S18",
+      "title": "The Union Demo",
+      "author_or_producer": "The Union／Atari ST",
+      "subject_era": "1989",
+      "material_created": "1989-01-07（保存台帳記載）",
+      "publisher": "Demozoo",
+      "url": "https://demozoo.org/productions/68152/",
+      "ledger_recorded_at": "2026-12-01T08:27:18+09:00",
+      "access_observation": "2026-12-01 JST、時刻は証跡に応じ日単位",
+      "provenance": "archival-metadata",
+      "medium": "保存台帳",
+      "locus": "クレジット、プラットフォーム、配布日の記録",
+      "video_timecode": null,
+      "exposure": "CONFIRMED",
+      "content": "METADATA_ONLY",
+      "historical_behavior": "NOT_TESTED",
+      "rights": {
+        "reuse": "UNKNOWN",
+        "treatment": "リンクと要約のみ。素材・ROM・ソフトウェア・図版の転載なし。展示に使う画像・字形・入力例は自作。"
+      },
+      "confidence": "補助・来歴要追加確認",
+      "visual": "デモシーン原資料の所在",
+      "mechanism": "スクロール等の場面を素材抜きで研究するための候補",
+      "unknown": "実行・時間・効果の実装・権利未確認。待ち表示と断定しない",
+      "candidate_refs": []
+    },
+    {
+      "source_id": "HM2-S19",
+      "title": "Amiga Boing Ball archive",
+      "author_or_producer": "SCA掲載のAmiga資料",
+      "subject_era": "1980年代",
+      "material_created": "後年保存、収録個体時期未照合",
+      "publisher": "SCA",
+      "url": "https://www.sca.ch/amiga/guests/boing.html",
+      "ledger_recorded_at": "2026-12-01T08:27:18+09:00",
+      "access_observation": "2026-12-01 JST、時刻は証跡に応じ日単位",
+      "provenance": "retrospective-archive",
+      "medium": "保存台帳",
+      "locus": "説明と保存物の所在",
+      "video_timecode": null,
+      "exposure": "CONFIRMED",
+      "content": "METADATA_ONLY",
+      "historical_behavior": "NOT_TESTED",
+      "rights": {
+        "reuse": "UNKNOWN",
+        "treatment": "リンクと要約のみ。素材・ROM・ソフトウェア・図版の転載なし。展示に使う画像・字形・入力例は自作。"
+      },
+      "confidence": "補助・来歴要追加確認",
+      "visual": "球の動作を示す資料候補",
+      "mechanism": "CES時の披露と後年の配布版は同一視しない",
+      "unknown": "由来・映像時刻・史料照合・権利は保留",
+      "candidate_refs": []
+    },
+    {
+      "source_id": "HM2-S20",
+      "title": "Win32 Screen Saver Library",
+      "author_or_producer": "Microsoft",
+      "subject_era": "Windows Win32時代",
+      "material_created": "現行文書",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/lwef/screen-saver-library",
+      "ledger_recorded_at": "2026-12-01T08:27:18+09:00",
+      "access_observation": "2026-12-01 JST、時刻は証跡に応じ日単位",
+      "provenance": "current-official-reference",
+      "medium": "文献・仕様・保存ソース",
+      "locus": "Screen Saver Library の説明",
+      "video_timecode": null,
+      "exposure": "CONFIRMED",
+      "content": "RELEVANT_PASSAGE_READ",
+      "historical_behavior": "DOCUMENTED_SCOPE_ONLY",
+      "rights": {
+        "reuse": "UNKNOWN",
+        "treatment": "リンクと要約のみ。素材・ROM・ソフトウェア・図版の転載なし。展示に使う画像・字形・入力例は自作。"
+      },
+      "confidence": "本文での限定根拠。実測ではない",
+      "visual": "非操作時の起動と入力による状態変化",
+      "mechanism": "公開APIの仕組みの現在の説明。画面は自作",
+      "unknown": "特定旧Windows版の動作証明ではない",
+      "candidate_refs": [
+        "HM2-C09"
+      ]
+    },
+    {
+      "source_id": "HM2-S21",
+      "title": "BitBLT January 1976 memo",
+      "author_or_producer": "Dan Ingalls／Diana Merry／Xerox PARC",
+      "subject_era": "1976",
+      "material_created": "1976-01-28",
+      "publisher": "Bitsavers",
+      "url": "https://bitsavers.org/pdf/xerox/alto/memos_1976/BitBLT_Jan76.pdf#page=1",
+      "ledger_recorded_at": "2026-12-01T08:27:18+09:00",
+      "access_observation": "2026-12-01 JST、時刻は証跡に応じ日単位",
+      "provenance": "primary-memo-scan",
+      "medium": "文献・仕様・保存ソース",
+      "locus": "PDF 1頁",
+      "video_timecode": null,
+      "exposure": "CONFIRMED",
+      "content": "RELEVANT_PASSAGE_READ",
+      "historical_behavior": "DOCUMENTED_SCOPE_ONLY",
+      "rights": {
+        "reuse": "UNKNOWN",
+        "treatment": "リンクと要約のみ。素材・ROM・ソフトウェア・図版の転載なし。展示に使う画像・字形・入力例は自作。"
+      },
+      "confidence": "本文での限定根拠。実測ではない",
+      "visual": "文字表示、スクロール、ブラシ描画",
+      "mechanism": "矩形ビット転送が対象とする表示処理",
+      "unknown": "実機速度の計測なし",
+      "candidate_refs": [
+        "HM2-C01"
+      ]
+    },
+    {
+      "source_id": "HM2-S22",
+      "title": "Graphical Input Interaction Technique Workshop（Xerox Starのケース）",
+      "author_or_producer": "Xerox掲載資料／Computer Graphics 16(3)",
+      "subject_era": "1981–1982",
+      "material_created": "1982-07（11月 Xerox刊に再録）",
+      "publisher": "Bitsavers（Xerox刊原資料）",
+      "url": "https://www.bitsavers.org/pdf/xerox/sdd/OSD-R8203_Xerox_Office_Systems_Technology_Nov82.pdf#page=40",
+      "ledger_recorded_at": "2026-12-01T08:27:18+09:00",
+      "access_observation": "2026-12-01 JST、時刻は証跡に応じ日単位",
+      "provenance": "primary-design-report",
+      "medium": "文献・仕様・保存ソース",
+      "locus": "PDF 40頁、Starの対話操作例",
+      "video_timecode": null,
+      "exposure": "CONFIRMED",
+      "content": "RELEVANT_PASSAGE_READ",
+      "historical_behavior": "DOCUMENTED_SCOPE_ONLY",
+      "rights": {
+        "reuse": "UNKNOWN",
+        "treatment": "リンクと要約のみ。素材・ROM・ソフトウェア・図版の転載なし。展示に使う画像・字形・入力例は自作。"
+      },
+      "confidence": "本文での限定根拠。実測ではない",
+      "visual": "文書選択、MOVE・OPEN、引き出し",
+      "mechanism": "選択→MOVEキー→行先を指してSELECT。OPENは窓を開く。現代のドラッグとは同一視しない",
+      "unknown": "各入力機器の挙動・実測速度・回顧実演の細部は未確認",
+      "candidate_refs": [
+        "HM2-C02"
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "candidate_id": "HM2-C01",
+      "priority": 1,
+      "title": "Alto／Smalltalk：ビットの矩形を動かす",
+      "classification": "独立再構成",
+      "existing_room_candidate": "macintosh",
+      "comparisons": [
+        {
+          "key": "macintosh:window-controls",
+          "title": "ウィンドウ操作",
+          "href": "#browse-macintosh?exhibit=window-controls"
+        },
+        {
+          "key": "macintosh:scroll-bar",
+          "title": "スクロールバー",
+          "href": "#browse-macintosh?exhibit=scroll-bar"
+        },
+        {
+          "key": "macintosh:macpaint",
+          "title": "MacPaint",
+          "href": "#browse-macintosh?exhibit=macpaint"
+        },
+        {
+          "key": "cursor:standard-arrow",
+          "title": "標準矢印カーソル",
+          "href": "#browse-cursor?exhibit=standard-arrow"
+        }
+      ],
+      "why": "窓の見た目より、選択範囲とビット転送の対応。既存Macから手法の原理に軸を移す。",
+      "ratings": {
+        "technical_history": 5,
+        "visual_history": 5,
+        "evidence": 5,
+        "difference": 5,
+        "learning": 5,
+        "web_feasibility": 5,
+        "interaction": 5,
+        "rights_risk_mitigation": 5,
+        "complexity": 3
+      },
+      "roadmap_wave": 1,
+      "source_refs": [
+        "HM2-S01",
+        "HM2-S05",
+        "HM2-S21"
+      ],
+      "implementation": "NOT_AUTHORIZED"
+    },
+    {
+      "candidate_id": "HM2-C02",
+      "priority": 2,
+      "title": "Starの文書操作とLisa／Macintosh比較",
+      "classification": "独立再構成＋既存史料補強",
+      "existing_room_candidate": "macintosh",
+      "comparisons": [
+        {
+          "key": "macintosh:finder",
+          "title": "Finderで直接操作する",
+          "href": "#browse-macintosh?exhibit=finder"
+        },
+        {
+          "key": "macintosh:window-controls",
+          "title": "ウィンドウ操作",
+          "href": "#browse-macintosh?exhibit=window-controls"
+        },
+        {
+          "key": "macintosh:apple-ii-to-mac",
+          "title": "Apple IIからMacintoshへ",
+          "href": "#browse-macintosh?exhibit=apple-ii-to-mac"
+        }
+      ],
+      "why": "StarのMOVE命令と宛先指定を、Lisa／Macの説明と区別。単なる外観差は別作品に数えない。",
+      "ratings": {
+        "technical_history": 5,
+        "visual_history": 5,
+        "evidence": 4,
+        "difference": 5,
+        "learning": 5,
+        "web_feasibility": 5,
+        "interaction": 5,
+        "rights_risk_mitigation": 5,
+        "complexity": 3
+      },
+      "roadmap_wave": 1,
+      "source_refs": [
+        "HM2-S02",
+        "HM2-S06",
+        "HM2-S07",
+        "HM2-S08",
+        "HM2-S22"
+      ],
+      "implementation": "NOT_AUTHORIZED"
+    },
+    {
+      "candidate_id": "HM2-C03",
+      "priority": 3,
+      "title": "同一画像で比べるGIF／PNG／JPEGの段階表示",
+      "classification": "完全新規＋横断追加候補",
+      "existing_room_candidate": "loading-gallery",
+      "comparisons": [
+        {
+          "key": "loading-gallery:loading-4",
+          "title": "初期WebのGIF風スピナー",
+          "href": "#loading-gallery"
+        },
+        {
+          "key": "ms-dos-pc-command-line:bbs-11",
+          "title": "ファイルが届くまで",
+          "href": "./dialup-bbs/communications.html#bbs-11"
+        },
+        {
+          "key": "ms-dos-pc-command-line:bbs-13",
+          "title": "RIPscripによるグラフィック表現",
+          "href": "./dialup-bbs/ripscrip.html#bbs-13"
+        }
+      ],
+      "why": "GIF風スピナーは画像表示方式ではない。受信／復号／描画の3時計、実画像と概念図の切替。",
+      "ratings": {
+        "technical_history": 5,
+        "visual_history": 5,
+        "evidence": 5,
+        "difference": 5,
+        "learning": 5,
+        "web_feasibility": 4,
+        "interaction": 5,
+        "rights_risk_mitigation": 5,
+        "complexity": 4
+      },
+      "roadmap_wave": 2,
+      "source_refs": [
+        "HM2-S03",
+        "HM2-S04",
+        "HM2-S09"
+      ],
+      "implementation": "NOT_AUTHORIZED"
+    },
+    {
+      "candidate_id": "HM2-C04",
+      "priority": 4,
+      "title": "CAPTAIN／Minitel：画面を受信する端末",
+      "classification": "独立再構成＋横断追加候補",
+      "existing_room_candidate": "ms-dos-pc-command-line",
+      "comparisons": [
+        {
+          "key": "ms-dos-pc-command-line:bbs-04",
+          "title": "日本語パソコン通信",
+          "href": "./dialup-bbs/index.html#bbs-04"
+        },
+        {
+          "key": "ms-dos-pc-command-line:bbs-06",
+          "title": "ANSIアートが届くまで",
+          "href": "./dialup-bbs/ansi.html#bbs-06"
+        },
+        {
+          "key": "ms-dos-pc-command-line:bbs-13",
+          "title": "RIPscripによるグラフィック表現",
+          "href": "./dialup-bbs/ripscrip.html#bbs-13"
+        }
+      ],
+      "why": "低速端末一般の再演ではなく、画面単位・文字／図形と各方式の違い。実回線へ接続しない。",
+      "ratings": {
+        "technical_history": 5,
+        "visual_history": 5,
+        "evidence": 4,
+        "difference": 5,
+        "learning": 5,
+        "web_feasibility": 4,
+        "interaction": 5,
+        "rights_risk_mitigation": 4,
+        "complexity": 4
+      },
+      "roadmap_wave": 3,
+      "source_refs": [
+        "HM2-S11",
+        "HM2-S12"
+      ],
+      "implementation": "NOT_AUTHORIZED"
+    },
+    {
+      "candidate_id": "HM2-C05",
+      "priority": 5,
+      "title": "Mosaic：活動中・進捗・中断を別々に示す",
+      "classification": "独立再構成＋既存解説改善",
+      "existing_room_candidate": "loading-gallery",
+      "comparisons": [
+        {
+          "key": "loading-gallery:loading-4",
+          "title": "初期WebのGIF風スピナー",
+          "href": "#loading-gallery"
+        },
+        {
+          "key": "ms-dos-pc-command-line:text-progress",
+          "title": "文字プログレスバー",
+          "href": "#browse-ms-dos-pc-command-line?exhibit=text-progress"
+        }
+      ],
+      "why": "スピナー、件数の進行、停止による状態復帰を別々に観察。ミラーを版固定してから制作。",
+      "ratings": {
+        "technical_history": 4,
+        "visual_history": 4,
+        "evidence": 4,
+        "difference": 4,
+        "learning": 5,
+        "web_feasibility": 5,
+        "interaction": 5,
+        "rights_risk_mitigation": 4,
+        "complexity": 3
+      },
+      "roadmap_wave": 2,
+      "source_refs": [
+        "HM2-S13"
+      ],
+      "implementation": "NOT_AUTHORIZED"
+    },
+    {
+      "candidate_id": "HM2-C06",
+      "priority": 6,
+      "title": "PETSCIIと画面コード：同じ記号に異なる番号",
+      "classification": "独立再構成候補",
+      "existing_room_candidate": "ms-dos-pc-command-line",
+      "comparisons": [
+        {
+          "key": "ms-dos-pc-command-line:bbs-06",
+          "title": "ANSIアートが届くまで",
+          "href": "./dialup-bbs/ansi.html#bbs-06"
+        },
+        {
+          "key": "ms-dos-pc-command-line:bbs-07",
+          "title": "文字端末の中で動く絵",
+          "href": "./dialup-bbs/ansi.html#bbs-07"
+        },
+        {
+          "key": "apple:apple-text-scroll",
+          "title": "文字出力を送り続けるスクロール",
+          "href": "#browse-apple?exhibit=apple-text-scroll"
+        }
+      ],
+      "why": "ANSIと異なる制御入力・画面メモリ。原字形再現はしない。",
+      "ratings": {
+        "technical_history": 4,
+        "visual_history": 4,
+        "evidence": 4,
+        "difference": 4,
+        "learning": 5,
+        "web_feasibility": 4,
+        "interaction": 4,
+        "rights_risk_mitigation": 4,
+        "complexity": 4
+      },
+      "roadmap_wave": 3,
+      "source_refs": [
+        "HM2-S10"
+      ],
+      "implementation": "NOT_AUTHORIZED"
+    },
+    {
+      "candidate_id": "HM2-C07",
+      "priority": 7,
+      "title": "媒体の活動表示：1541の点灯／点滅とCD-ROM",
+      "classification": "独立再構成＋既存史料補強",
+      "existing_room_candidate": "apple",
+      "comparisons": [
+        {
+          "key": "apple:disk-two-access-patterns",
+          "title": "Disk IIの待ち方を比べる",
+          "href": "#browse-apple?exhibit=disk-two-access-patterns"
+        },
+        {
+          "key": "apple:disk-two-boot",
+          "title": "ディスクを挿入してApple IIを起動する",
+          "href": "#browse-apple?exhibit=disk-two-boot"
+        },
+        {
+          "key": "ms-dos-pc-command-line:bbs-09",
+          "title": "モデムのランプは何を語るか",
+          "href": "./dialup-bbs/communications.html#bbs-09"
+        }
+      ],
+      "why": "同じI/Oでも機器と媒体の規格を分ける。CD固有の表示は追加の機器資料がなければ説明のみ。",
+      "ratings": {
+        "technical_history": 4,
+        "visual_history": 3,
+        "evidence": 4,
+        "difference": 4,
+        "learning": 4,
+        "web_feasibility": 5,
+        "interaction": 4,
+        "rights_risk_mitigation": 5,
+        "complexity": 3
+      },
+      "roadmap_wave": 5,
+      "source_refs": [
+        "HM2-S14",
+        "HM2-S15"
+      ],
+      "implementation": "NOT_AUTHORIZED"
+    },
+    {
+      "candidate_id": "HM2-C08",
+      "priority": 8,
+      "title": "本編を待つあいだに遊ぶ：補助ゲーム",
+      "classification": "独立再構成候補",
+      "existing_room_candidate": "apple",
+      "comparisons": [
+        {
+          "key": "apple:early-game-loading",
+          "title": "創作ゲームで見るディスクロード",
+          "href": "#browse-apple?exhibit=early-game-loading"
+        },
+        {
+          "key": "ms-dos-pc-command-line:bbs-14",
+          "title": "BBSゲーム",
+          "href": "./dialup-bbs/door-game.html#bbs-14"
+        }
+      ],
+      "why": "起動過程とDoorゲームとは異なり、補助ゲームを先に出して本編を並行読込。特許例を実測にしない。",
+      "ratings": {
+        "technical_history": 4,
+        "visual_history": 4,
+        "evidence": 4,
+        "difference": 4,
+        "learning": 4,
+        "web_feasibility": 4,
+        "interaction": 5,
+        "rights_risk_mitigation": 4,
+        "complexity": 4
+      },
+      "roadmap_wave": 4,
+      "source_refs": [
+        "HM2-S16"
+      ],
+      "implementation": "NOT_AUTHORIZED"
+    },
+    {
+      "candidate_id": "HM2-C09",
+      "priority": 9,
+      "title": "無操作から起動するスクリーンセーバー",
+      "classification": "独立再構成候補",
+      "existing_room_candidate": "macintosh",
+      "comparisons": [
+        {
+          "key": "macintosh:desk-accessories",
+          "title": "デスクアクセサリ",
+          "href": "#browse-macintosh?exhibit=desk-accessories"
+        },
+        {
+          "key": "macintosh:macintosh-boot",
+          "title": "Macintosh起動体験",
+          "href": "#browse-macintosh?exhibit=macintosh-boot"
+        },
+        {
+          "key": "loading-gallery:loading-4",
+          "title": "初期WebのGIF風スピナー",
+          "href": "#loading-gallery"
+        }
+      ],
+      "why": "アニメーションが進捗ではなく無操作状態を示す対照。Lisa／Mac外観比較は別作せずC02の比較と既存補強に留める。",
+      "ratings": {
+        "technical_history": 3,
+        "visual_history": 4,
+        "evidence": 4,
+        "difference": 4,
+        "learning": 4,
+        "web_feasibility": 5,
+        "interaction": 4,
+        "rights_risk_mitigation": 5,
+        "complexity": 2
+      },
+      "roadmap_wave": 5,
+      "source_refs": [
+        "HM2-S17",
+        "HM2-S20"
+      ],
+      "implementation": "NOT_AUTHORIZED"
+    }
+  ],
+  "deferred": [
+    {
+      "name": "Amiga／Atari STデモ",
+      "source_refs": [
+        "HM2-S18",
+        "HM2-S19"
+      ],
+      "reason": "配布版・技法の正本照合と権利が弱く、現在は資料所在のみ。待ち時間と決めつけない。"
+    },
+    {
+      "name": "既存Finderの外観差だけの新作",
+      "reason": "既存の操作と同一なら解説・横断のみ。"
+    },
+    {
+      "name": "古いJPEG表示の実機再現",
+      "source_refs": [
+        "HM2-S09",
+        "HM2-S13"
+      ],
+      "reason": "規格は確認。特定ブラウザ版のフレーム表示は未実測。"
+    }
+  ]
+}
