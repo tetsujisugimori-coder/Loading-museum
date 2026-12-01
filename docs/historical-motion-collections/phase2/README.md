@@ -31,6 +31,8 @@
 - 展示室候補は既存Macintosh室の比較導線。元のMacintosh作品を上書きしない。CHM映像は出典リンクのみ。タイムコードは実再生で照合できるまで台帳で null のまま。
 - 二作目のStarは1982年設計報告に基づき、選択→MOVE→宛先／SELECTとOPENの結果を別シーンで示す。同系統に見えるLisa／Macintoshのメニュー、Finderは比較・史料補強に留める。
 
+[Alto／BitBLTの展示試作・詳細設計](alto-bitblt/README.md)
+
 ## 次の便：画像の同じ素材・異なる順序
 
 独自の市松と線・色面を一枚制作し、同一画素原稿で順次GIF/PNGとGIF interlace、PNG Adam7、baseline/progressive JPEGを別符号化する。GIFは行の4パス、Adam7は位置の7パス、JPEGはDCT係数の帯域・精度を複数スキャンに分ける方式。GIFのフレーム切替は別機構。JPEGが必ず同じスキャン数になるとは規格に書かれていない。
