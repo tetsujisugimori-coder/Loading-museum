@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Xerox Alto / BitBLT | Loading Museum</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="exhibit.mjs"></script>
+</head>
+<body>
+  <header class="intro">
+    <p class="museum">Loading Museum</p>
+    <h1>Xerox Alto / <span>BitBLT</span></h1>
+    <p>ビットの矩形を転送すると、画面の一部をまとめて動かせます。白黒の画面でウィンドウを動かし、転送前後を比べてみましょう。</p>
+    <div class="mode" role="group" aria-label="展示モード">
+      <button type="button" id="history" aria-pressed="true">歴史体験</button>
+      <button type="button" id="technical" aria-pressed="false">技術解説</button>
+    </div>
+  </header>
+  <main class="exhibit">
+    <figure>
+      <div class="bezel">
+        <div class="display" id="display" tabindex="0" role="group" aria-label="Alto再構成画面" aria-describedby="controls-hint">
+          <canvas id="bitmap" width="606" height="808" role="img" aria-label="白黒の画面に、ノート、格子模様、紙の鳥を描いた三つの重なる窓"></canvas>
+          <canvas id="overlay" width="606" height="808" aria-hidden="true"></canvas>
+          <div id="drag-handle" aria-hidden="true"></div>
+        </div>
+        <p class="monitor-label">606 × 808 <span>MONOCHROME DISPLAY</span></p>
+      </div>
+      <figcaption>Smalltalkの画面構成を参考にした展示用の再構成</figcaption>
+    </figure>
+    <section class="controls" aria-labelledby="move-title">
+      <h2 id="move-title">ウィンドウを動かす</h2>
+      <p id="controls-hint">黒いタイトルバーをドラッグするか、画面にフォーカスして矢印キーを押します。下のボタンでも操作できます。</p>
+      <div class="actions" role="group" aria-label="ウィンドウの移動">
+        <button type="button" data-move="left" aria-label="左へ移動">←</button>
+        <button type="button" data-move="up" aria-label="上へ移動">↑</button>
+        <button type="button" data-move="down" aria-label="下へ移動">↓</button>
+        <button type="button" data-move="right" aria-label="右へ移動">→</button>
+      </div>
+      <div class="actions">
+        <button type="button" id="undo" disabled>取り消す</button>
+        <button type="button" id="reset">初期画面に戻す</button>
+      </div>
+      <p id="status" role="status">ウィンドウを移動できます。</p>
+      <section id="technical-panel" hidden aria-labelledby="transfer-title">
+        <h2 id="transfer-title">矩形転送を試す</h2>
+        <p>座標は左上から数えます。転送元と転送先を重ねて実行すると、読み取る順序を確認できます。</p>
+        <form id="transfer">
+          <fieldset>
+            <legend>転送元</legend>
+            <label>X <input name="sx" type="number" step="1" min="-605" max="605" required></label>
+            <label>Y <input name="sy" type="number" step="1" min="-807" max="807" required></label>
+            <label>幅 <input name="w" type="number" step="1" min="0" max="606" required></label>
+            <label>高さ <input name="h" type="number" step="1" min="0" max="808" required></label>
+          </fieldset>
+          <fieldset>
+            <legend>転送先</legend>
+            <label>X <input name="dx" type="number" step="1" min="-605" max="605" required></label>
+            <label>Y <input name="dy" type="number" step="1" min="-807" max="807" required></label>
+          </fieldset>
+          <label class="rule">合成ルール
+            <select name="rule">
+              <option value="replace">Replace（置き換え）</option>
+              <option value="or">Paint（OR）</option>
+              <option value="xor">Invert（XOR）</option>
+            </select>
+          </label>
+          <button class="primary" type="submit">矩形を転送</button>
+        </form>
+        <div class="compare">
+          <label>表示する段階
+            <select id="phase" disabled>
+              <option value="final">現在</option>
+              <option value="before">操作前</option>
+              <option value="transfer" hidden>転送直後</option>
+            </select>
+          </label>
+          <label class="check"><input id="highlights" type="checkbox" checked> 変更画素を表示</label>
+          <p id="analysis" aria-live="polite"></p>
+        </div>
+      </section>
+    </section>
+  </main>
+  <footer>
+    <details>
+      <summary>参照史料</summary>
+      <ul>
+        <li><a href="https://www.bitsavers.org/pdf/xerox/alto/BitBLT_Nov1975.pdf#page=1">Xerox PARCのBitBLTメモ（1975年）</a></li>
+        <li><a href="https://bitsavers.trailing-edge.com/pdf/xerox/alto/memos_1979/Alto_Hardware_Manual_May79.pdf#page=28">Alto Hardware ManualのBITBLT節（1979年）</a></li>
+        <li><a href="https://www.youtube.com/watch?v=uknEhXyZgsg">Computer History MuseumのAlto復元機実演（2018年収録）</a></li>
+      </ul>
+    </details>
+  </footer>
+</body>
+</html>
