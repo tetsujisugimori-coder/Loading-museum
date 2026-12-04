@@ -1,4 +1,5 @@
 import { cloneBitmap, contains, restoreExposedBackground, transfer } from './bitblt.mjs';
+import { bindExhibitGuide } from '../../../../public/exhibit-guide/exhibit-guide.mjs';
 import { initialSource, initialTarget, makeScene, screen, startWindow, titleHeight } from './scene.mjs';
 
 const get = (id) => document.getElementById(id);
@@ -9,7 +10,6 @@ const image = bitmapContext.createImageData(screen.width, screen.height);
 const display = get('display');
 const handle = get('drag-handle');
 const form = get('transfer');
-const phase = get('phase');
 const highlights = get('highlights');
 const status = get('status');
 const analysis = get('analysis');
@@ -24,8 +24,17 @@ let operation;
 let undo = [];
 let technical = false;
 let editing = true;
+let phase = 'final';
 let drag;
 let cursor;
+const guide = bindExhibitGuide(get('exhibit-guide'), (nextPhase) => {
+  phase = nextPhase;
+  refresh();
+});
+
+function showingFormPreview() {
+  return editing && phase === 'final';
+}
 
 function writeForm() {
   for (const [name, value] of Object.entries({
@@ -54,8 +63,8 @@ function outline(rect, color, dashed = false) {
 
 function render() {
   let bitmap = frame;
-  if (technical && phase.value === 'before') bitmap = operation.before;
-  if (technical && phase.value === 'transfer') bitmap = operation.intermediate;
+  if (technical && phase === 'before') bitmap = operation.before;
+  if (technical && phase === 'transfer') bitmap = operation.intermediate;
   for (let index = 0; index < bitmap.pixels.length; index += 1) {
     const value = bitmap.pixels[index] ? 25 : 247;
     const offset = index * 4;
@@ -63,7 +72,7 @@ function render() {
     image.data[offset + 3] = 255;
   }
   bitmapContext.putImageData(image, 0, 0);
-  handle.hidden = technical && phase.value !== 'final';
+  handle.hidden = technical && phase !== 'final';
   handle.style.left = `${foreground.x / screen.width * 100}%`;
   handle.style.top = `${foreground.y / screen.height * 100}%`;
   handle.style.width = `${foreground.width / screen.width * 100}%`;
@@ -73,7 +82,7 @@ function render() {
 
 function renderOverlay() {
   overlay.clearRect(0, 0, screen.width, screen.height);
-  if (technical && !editing && operation) {
+  if (technical && !showingFormPreview() && operation) {
     if (highlights.checked) {
       overlay.fillStyle = 'rgba(189, 65, 23, .5)';
       for (const index of operation.result.changed) {
@@ -101,20 +110,37 @@ function renderOverlay() {
   }
 }
 
+function guideMessage() {
+  if (!operation) return 'ウィンドウを動かすか、下の「矩形を転送」を押すと、操作前と比べられます。';
+  if (showingFormPreview()) return '青の破線と茶の実線で、次に転送する範囲を確認できます。比較欄には直前の操作が残っています。';
+  if (operation.intermediate) {
+    if (phase === 'before') return '移動する前のウィンドウです。黒いタイトルバーの位置を覚えて「転送直後」を選んでみましょう。';
+    if (phase === 'transfer') return '移動先にウィンドウの画素をコピーしました。元の位置に残った画素を探し、「現在」と比べてみましょう。';
+    return '元の位置でウィンドウがどいた部分に背景を描き戻しました。「転送直後」と比べると、この処理で変わった場所が分かります。';
+  }
+  const { to, changed } = operation.result;
+  if (!to.width || !to.height) return '画面内で対応する画素がなかったため、どの画素も変わりませんでした。転送する座標や幅・高さを変えて試せます。';
+  if (!changed.length) return '転送の結果、すべての画素が元と同じ値になりました。「操作前」と「現在」で画面が同じことを確認できます。';
+  if (phase === 'before') return '矩形を転送する前の画面です。茶の実線で囲んだ転送先を「現在」と比べてみましょう。';
+  return '茶の実線で囲んだ転送先を、選んだ合成ルールで更新しました。「操作前」と比べて変わった画素を確認できます。';
+}
+
 function refresh() {
   get('undo').disabled = undo.length === 0;
-  phase.disabled = !operation;
-  phase.querySelector('option[value="transfer"]').hidden = !operation?.intermediate;
-  if (!operation || (phase.value === 'transfer' && !operation.intermediate)) phase.value = 'final';
-  if (editing || !operation) {
-    analysis.textContent = '青の破線は転送元、茶の実線は転送先です。';
-  } else {
+  const stages = ['final'];
+  if (operation) stages.push('before');
+  if (operation?.intermediate) stages.push('transfer');
+  if (!stages.includes(phase)) phase = 'final';
+  guide.update({ stages, stage: phase, message: guideMessage() });
+  let metrics = '青の破線は転送元、茶の実線は転送先です。';
+  if (!showingFormPreview() && operation) {
     const { from, to, overlap, reverseRows, reverseColumns, changed } = operation.result;
     const direction = reverseRows ? '下の行から' : reverseColumns ? '行の右端から' : '上の行・左端から';
     const size = from.width && from.height ? `${from.width} × ${from.height}` : '0';
     const detail = operation.intermediate ? ` 背景の再描画で変わった画素は ${operation.restored.toLocaleString('ja-JP')} 個です。` : '';
-    analysis.textContent = `${ruleLabels[operation.rule]}、実効領域 ${size}。元 (${from.x}, ${from.y}) → 先 (${to.x}, ${to.y})。${overlap ? '重なりあり' : '重なりなし'}。転送順は${direction}。転送で変わった画素は ${changed.length.toLocaleString('ja-JP')} 個。${detail}`;
+    metrics = `${ruleLabels[operation.rule]}、実効領域 ${size}。元 (${from.x}, ${from.y}) → 先 (${to.x}, ${to.y})。${overlap ? '重なりあり' : '重なりなし'}。転送順は${direction}。転送で変わった画素は ${changed.length.toLocaleString('ja-JP')} 個。${detail}`;
   }
+  if (analysis.textContent !== metrics) analysis.textContent = metrics;
   render();
 }
 
@@ -129,8 +155,9 @@ function setMode(enabled) {
   get('history').setAttribute('aria-pressed', String(!enabled));
   get('technical').setAttribute('aria-pressed', String(enabled));
   get('technical-panel').hidden = !enabled;
+  get('guide-link').hidden = !enabled;
   display.classList.toggle('historical-pointer', !enabled);
-  phase.value = 'final';
+  phase = 'final';
   refresh();
 }
 
@@ -151,7 +178,7 @@ function moveWindow(target) {
   foreground = target;
   operation = { before, intermediate, result, restored, rule: 'replace' };
   editing = false;
-  phase.value = 'final';
+  phase = 'final';
   status.textContent = `ウィンドウの位置は (${foreground.x}, ${foreground.y}) です。`;
   refresh();
 }
@@ -185,7 +212,7 @@ display.addEventListener('keydown', (event) => {
 handle.addEventListener('pointerdown', (event) => {
   const origin = point(event);
   if (!event.isPrimary || event.button !== 0) return;
-  phase.value = 'final';
+  phase = 'final';
   display.focus({ preventScroll: true });
   handle.setPointerCapture(event.pointerId);
   handle.classList.add('dragging');
@@ -222,7 +249,7 @@ handle.addEventListener('lostpointercapture', () => {
 
 form.addEventListener('input', () => {
   editing = true;
-  phase.value = 'final';
+  phase = 'final';
   refresh();
 });
 form.addEventListener('submit', (event) => {
@@ -237,19 +264,15 @@ form.addEventListener('submit', (event) => {
   }
   operation = { before, result, rule };
   editing = false;
-  phase.value = 'final';
+  phase = 'final';
   status.textContent = result.to.width && result.to.height ? '矩形転送を実行しました。' : '転送できる画素がありません。';
-  refresh();
-});
-phase.addEventListener('change', () => {
-  if (phase.value !== 'final') editing = false;
   refresh();
 });
 highlights.addEventListener('change', render);
 get('undo').addEventListener('click', () => {
   const previous = undo.pop();
   ({ frame, background, foreground, operation, editing } = previous);
-  phase.value = 'final';
+  phase = 'final';
   status.textContent = '直前の操作を取り消しました。';
   refresh();
 });
@@ -259,7 +282,7 @@ get('reset').addEventListener('click', () => {
   undo = [];
   operation = undefined;
   editing = true;
-  phase.value = 'final';
+  phase = 'final';
   status.textContent = '初期画面に戻しました。';
   writeForm();
   refresh();
