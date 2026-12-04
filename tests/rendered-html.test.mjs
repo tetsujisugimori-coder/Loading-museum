@@ -378,6 +378,13 @@ test("Apple I / Apple II 展示室へ因果関係が分かる13展示を実装�
   assert.match(html, /id="apple-early-era-room-panel"[^>]*data-open="false"[^>]*role="region"[^>]*aria-labelledby="apple-early-era-room-toggle"[^>]*aria-hidden="true"[^>]*inert=""/);
   assert.equal((html.match(/class="appleEarlyExhibit"/g) ?? []).length, 13);
   assert.match(normalizedHtml, /はじめてのApple I \/ Apple II/);
+  assert.match(normalizedHtml, /入門ツアーの章を選ぶ/);
+  assert.match(html, /href="#apple-tour-apple-one-setup"/);
+  assert.match(html, /href="#apple-one-setup-title"/);
+  assert.match(html, /href="#apple-one-setup-details"/);
+  for (const chapter of ["apple-one-setup", "apple-one-monitor", "apple-comparison", "apple-two-basic", "cassette-conversion", "media-comparison"]) {
+    assert.match(html, new RegExp(`id="apple-tour-${chapter}"`));
+  }
   assert.match(normalizedHtml, /BEGINNER TOUR/);
   assert.match(normalizedHtml, /詳しく触る/);
   assert.match(normalizedHtml, /HANDS-ON COLLECTION \/ 13 EXHIBITS/);

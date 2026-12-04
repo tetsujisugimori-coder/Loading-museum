@@ -68,6 +68,10 @@ export function useAppleSequence(options: AppleSequenceOptions | number, demoPro
   };
 
   const pause = () => setPhase("paused");
+  const selectStep = (index: number) => {
+    setStep(index);
+    setPhase("paused");
+  };
   const reset = () => {
     setStep(prefersReducedMotion ? finalStep : 0);
     setPhase(prefersReducedMotion ? "complete" : "idle");
@@ -79,6 +83,7 @@ export function useAppleSequence(options: AppleSequenceOptions | number, demoPro
     phase,
     play,
     reset,
+    selectStep,
     setLoop,
     setSpeed,
     speed,

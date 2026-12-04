@@ -125,7 +125,7 @@ export default function AppleEarlyEraExhibitRoom() {
                   <span className="appleEarlyIndex">{String(index + 1).padStart(2, "0")}</span>
                   <div>
                     <div className="appleEarlyBadges"><span>{exhibit.category}</span><span data-level={exhibit.reconstructionLevel}>{exhibit.reconstructionLevel}</span></div>
-                    <h4 id={`${exhibit.id}-title`}>{exhibit.name}</h4>
+                    <h4 id={`${exhibit.id}-title`} tabIndex={-1}>{exhibit.name}</h4>
                   </div>
                 </header>
 
@@ -143,7 +143,7 @@ export default function AppleEarlyEraExhibitRoom() {
 
                 <p className="appleQuickInstructions"><span>操作</span>{exhibit.instructions}</p>
                 <p className="appleModernAnalogy"><span>現代で例えると</span>完全に同じ仕組みではありませんが、{exhibit.modernWebConnection}</p>
-                <details className="appleEarlyInstructions">
+                <details className="appleEarlyInstructions" id={`${exhibit.id}-details`} tabIndex={-1}>
                   <summary>詳しい解説</summary>
                   <dl className="appleEarlyFacts">
                     <div><dt>技術的背景</dt><dd>{exhibit.technicalBackground}</dd></div>
