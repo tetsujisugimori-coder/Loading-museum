@@ -1,0 +1,17 @@
+.exhibit-guide {
+  display: grid;
+  gap: .5rem;
+  padding: .85rem 1rem;
+  border: 1px solid var(--line, #bfc1b2);
+  border-inline-start: .25rem solid var(--accent, #355346);
+  border-radius: .2rem;
+  background: #fbfbf6;
+}
+
+.exhibit-guide p { margin: 0; }
+.exhibit-guide label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem .65rem;
+}
