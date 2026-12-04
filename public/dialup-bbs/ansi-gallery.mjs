@@ -2,6 +2,7 @@ import {describeAttribute} from './ansi-terminal.mjs';
 import {artBytes,frameBytes,attributeSample,compileTimeline,timelineAt,dwellMs,grid} from './ansi-scenarios.mjs';
 import {createPlaybackClock} from './ansi-playback.mjs';
 import {syncPlaybackControls} from './playback-controls.mjs';
+import {bindExhibitGuide} from '../exhibit-guide/exhibit-guide.mjs';
 const $=id=>document.getElementById(id);
 const media=matchMedia('(prefers-reduced-motion: reduce)');
 const palette=['#101316','#253b73','#376344','#387776','#834040','#7a487e','#917348','#c7d0cf','#6e7980','#5e78b4','#78ab85','#75bdba','#c77c78','#bc87bb','#e2bf7b','#edf0e9'];
@@ -15,6 +16,40 @@ const canvas=Array.from({length:grid.columns*grid.rows},()=>document.createEleme
 $('screen').append(...canvas);
 const clock=createPlaybackClock({request:f=>requestAnimationFrame(f),cancel:id=>cancelAnimationFrame(id)});
 let work=hashWork(),timeline,time=0,activeMode='blink',lastByte=null,phase=null,renderCount=0;
+const wireGuide=bindExhibitGuide($('wire-guide'),(stage)=>go(wireStages[stage],'手動観察'));
+const attributeGuide=bindExhibitGuide($('attribute-guide'));
+let wireStages,lastGuideStage;
+
+function prepareWireGuide(){
+  const firstByte=timeline.events[0].atMs;
+  wireStages=work==='06'
+    ? {start:0,command:firstByte,receiving:timeline.events.find(({state})=>state.writes>0).atMs,complete:timeline.duration}
+    : {start:0,building:firstByte,firstFrame:timeline.ends[0].atMs,laterFrames:timeline.ends[1].atMs,complete:timeline.duration};
+  lastGuideStage=undefined;
+}
+
+function updateWireGuide(state){
+  let stage='start';
+  if(state.bytes===timeline.total)stage='complete';
+  else if(state.bytes>0){
+    if(work==='06')stage=state.commands.length===0?'command':'receiving';
+    else if(state.bytes>=timeline.ends[1].bytes)stage='laterFrames';
+    else if(state.bytes>=timeline.ends[0].bytes)stage='firstFrame';
+    else stage='building';
+  }
+  if(stage===lastGuideStage)return;
+  lastGuideStage=stage;
+  const messages={
+    start:'端末はまだ何も受信していません。段階を選ぶと、途中の画面で止めて観察できます。',
+    command:'制御命令の先頭が届きました。命令は最後のバイトまでそろってから働きます。',
+    receiving:'制御命令がそろうと、文字の位置や色が変わります。その後に届く文字が絵を描き足します。',
+    building:'最初のコマを受信中です。画面に着いた文字から順に書き込まれます。',
+    firstFrame:'最初のコマが届きました。次のコマを選んで宇宙船の位置を比べてみましょう。',
+    laterFrames:'次のコマが届きました。全面再描画と差分更新では、同じ位置へ動かすのに必要なバイト数が違います。',
+    complete:'全バイトを受信しました。回線速度を変え、同じ画面に届くまでの時間を比べられます。',
+  };
+  wireGuide.update({stages:Object.keys(wireStages),stage,message:messages[stage]});
+}
 function controls(){syncPlaybackControls({play:$('play'),pause:$('pause'),reset:$('reset'),active:document.activeElement,playing:clock.running,reduced:media.matches});}
 function stop(status){
   clock.stop();
@@ -46,6 +81,7 @@ function paintWire(){
   if(complete&&(focused===$('step')||focused===$('instant')))$('reset').focus({preventScroll:true});
   $('step').disabled=complete;
   $('instant').disabled=complete;
+  updateWireGuide(state);
   return state;
 }
 function paintAttr(){
@@ -67,7 +103,7 @@ function paintAttr(){
     $(mode+'-card').dataset.selected=String(activeMode===mode);
   }
   const sample=describeAttribute(0x9f,activeMode);
-  $('bit-meaning').textContent='属性 0x9F：前景 '+sample.foreground+'（ビット0–3、明るさを含む）、背景 '+sample.background+'（ビット4–6'+(activeMode==='bright'?'＋7':'')+'）。ビット7は'+(sample.blink?'この文字を点滅させます。':'背景の高輝度です。');
+  attributeGuide.update({message:'属性 0x9F：前景 '+sample.foreground+'（ビット0–3、明るさを含む）、背景 '+sample.background+'（ビット4–6'+(activeMode==='bright'?'＋7':'')+'）。ビット7は'+(sample.blink?'この文字を点滅させます。':'背景の高輝度です。')});
   return {dim};
 }
 function render(){
@@ -88,6 +124,7 @@ function prepare(){
     const bps=Number($('bps').value);
     const waves=work==='06'?[artBytes()]:frameBytes($('frame-mode').value);
     timeline=compileTimeline(waves,bps,{hold:work==='07'?dwellMs:0});
+    prepareWireGuide();
     $('mode').textContent='8N1 / '+bps+' bps';
     $('traffic').textContent='制御を含む回線上のバイト：'+timeline.total+' B（通信 '+ms(timeline.wireMs)+'）';
     if(work==='07'){

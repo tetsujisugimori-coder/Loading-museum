@@ -1,5 +1,5 @@
 import { cloneBitmap, contains, restoreExposedBackground, transfer } from './bitblt.mjs';
-import { bindExhibitGuide } from './exhibit-guide.mjs';
+import { bindExhibitGuide } from '../../../../public/exhibit-guide/exhibit-guide.mjs';
 import { initialSource, initialTarget, makeScene, screen, startWindow, titleHeight } from './scene.mjs';
 
 const get = (id) => document.getElementById(id);
