@@ -1,0 +1,50 @@
+name: Verify iPhone test portal
+
+on:
+  pull_request:
+    branches: [main, macintosh-window-guide]
+    paths:
+      - '.github/workflows/verify-iphone-portal.yml'
+      - 'tools/iphone-portal/**'
+      - 'docs/iphone-test-portal/**'
+
+permissions:
+  contents: read
+
+jobs:
+  fixed-builds-and-browsers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.22.3
+          cache: npm
+      - name: Install both browser engines
+        run: |
+          npm install --prefix "$RUNNER_TEMP/portal-tools" --no-save --no-audit playwright@1.62.1
+          "$RUNNER_TEMP/portal-tools/node_modules/.bin/playwright" install --with-deps chromium webkit
+      - name: Build the four pinned exhibit exports
+        run: |
+          set -o pipefail
+          mkdir -p work/iphone-portal/evidence
+          git show -s --format='%H %T' | tee work/iphone-portal/evidence/portal-head.txt
+          node tools/iphone-portal/build.mjs work/iphone-portal/dist 2>&1 | tee work/iphone-portal/evidence/build.log
+      - name: Exercise the site and fault controls in Chromium and WebKit
+        run: |
+          export PORTAL_PLAYWRIGHT="$RUNNER_TEMP/portal-tools/node_modules/playwright"
+          node tools/iphone-portal/tests/browser.mjs work/iphone-portal/dist work/iphone-portal/evidence 2>&1 | tee work/iphone-portal/evidence/browser.log
+          python -c 'import importlib.util, pathlib; p=pathlib.Path("tools/iphone-portal/serve.py"); s=importlib.util.spec_from_file_location("server",p); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); print(m.verify(pathlib.Path("work/iphone-portal/dist").resolve()).decode())' | tee work/iphone-portal/evidence/file-verification.json
+        shell: bash
+      - name: Retain original evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: iphone-portal-evidence
+          path: work/iphone-portal/evidence
+          retention-days: 7
