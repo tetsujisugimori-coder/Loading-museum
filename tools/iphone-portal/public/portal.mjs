@@ -158,17 +158,41 @@ async function fetchJSON(path) {
   return response.json();
 }
 
+// Sites may append a Cloudflare browser-check script. Normalize only its
+// response-specific values and match its known digest before hashing the exhibit.
+async function matchesHostedDocument(bytes, expected, sha) {
+  const html = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+  const start = html.lastIndexOf('<script>(function(){function c(){');
+  const end = html.lastIndexOf('</script></body>') + '</script>'.length;
+  if (start < 0 || end <= start) return false;
+  const script = html.slice(start, end);
+  const values = script.match(/r:'([a-f0-9]{16})',t:'([A-Za-z0-9+/]{8,32}={0,2})'/);
+  if (!values || !script.includes('jsd/main.js?ray=' + values[1])) return false;
+  const encoder = new TextEncoder();
+  const normalized = script.replace(values[0], "r:'RAY',t:'TIME'")
+    .replace('jsd/main.js?ray=' + values[1], 'jsd/main.js?ray=RAY');
+  if (await sha(encoder.encode(normalized)) !== '69dd8893936a4d122ab9539efcddaa035fe04cda961ccc480c7a2a75b6d07d64') return false;
+  return await sha(encoder.encode(html.slice(0, start) + html.slice(end))) === expected;
+}
+
 async function verify(target, url) {
   const receipt = receipts?.targets?.[target.id];
   const expected = target.entries[url.pathname.split('/').slice(-2).join('/')] ??
     target.entries[url.pathname.split('/').at(-1)];
   if (!receipt || receipt.identity !== identity(target) || !['chromium', 'webkit'].every(engine => receipt.engines?.[engine] === 'PASS')) throw Error('この固定版の操作確認記録を照合できません。');
-  const response = await fetch(url, { cache: 'no-store', redirect: 'error' });
-  if (!response.ok || !expected || !response.headers.get('content-type')?.includes('text/html')) throw Error('展示のHTMLを取得できません。');
+  const hosted = location.protocol === 'https:' && location.hostname.endsWith('.chatgpt.site');
+  const response = await fetch(url, { cache: 'no-store', redirect: hosted ? 'follow' : 'error' });
+  const delivered = new URL(response.url);
+  const canonical = url.pathname.endsWith('/index.html') ? url.pathname.slice(0, -10) : url.pathname.slice(0, -5);
+  const knownPath = delivered.pathname === url.pathname || (hosted && delivered.pathname === canonical);
+  if (!response.ok || !expected || delivered.origin !== url.origin || delivered.search !== url.search || !knownPath
+      || !response.headers.get('content-type')?.includes('text/html')) throw Error('展示のHTMLを取得できません。');
   const bytes = await response.arrayBuffer();
   if (crypto.subtle) {
     const sha = async data => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', data)), byte => byte.toString(16).padStart(2, '0')).join('');
-    if (await sha(bytes) !== expected) throw Error('展示のファイルが固定版と一致しません。');
+    let matched = await sha(bytes) === expected;
+    if (!matched && hosted) matched = await matchesHostedDocument(bytes, expected, sha);
+    if (!matched) throw Error('展示のファイルが固定版と一致しません。');
     const buildRoot = new URL('./' + target.prefix + '/', location.href);
     const manifestResponse = await fetch(new URL('qa-files.json', buildRoot), { cache: 'no-store', redirect: 'error' });
     const manifestBytes = await manifestResponse.arrayBuffer();

@@ -42,7 +42,7 @@
 1. 全履歴を取得し、照合したいGitコミットをローカルに用意します。ポータルのブランチは既存のMacintosh第4便を基点とします。各展示は個別にHEAD・tree・基準の祖先関係を確認し、別々にgit archiveします。
 2. Node 24で `node tools/iphone-portal/build.mjs <新規出力先>` を実行します。Altoは独立試作のファイルを複製します。Next.jsの3版は一時領域だけでbasePathを切り替え、同一オリジンに固有のパスを割り当てます。制作ソースと置換した設定のハッシュ、出力全ファイルのSHA-256を台帳に記録します。
 3. Playwright 1.62.1でChromium・WebKitを入れ、`PORTAL_PLAYWRIGHT=<playwrightの絶対パス> node tools/iphone-portal/tests/browser.mjs <出力先> <証拠先>` を実行します。実際の操作が両ブラウザで成立した版だけが照合票を持ちます。フォールト対照は実装のCIが実行します。
-4. 試験配信は所有者限定のHTTPSを優先します。GitHub Pagesの本番配信と分けます。LAN HTTP用はPython 3.10以上で `python tools/iphone-portal/serve.py <出力先> --bind <PCのLANアドレス>` とし、利用時のみ信頼するLAN上で起動します。HTTPは通信を暗号化せず、SafariのWeb Cryptoやクリップボードが利用できない場合があります。LANサーバーは起動時に全ファイルを照合します。HTTPSではブラウザで版のHTML・操作スクリプトのハッシュを照合します。
+4. 試験配信は所有者限定のHTTPSを優先します。GitHub Pagesの本番配信と分けます。LAN HTTP用はPython 3.10以上で `python tools/iphone-portal/serve.py <出力先> --bind <PCのLANアドレス>` とし、利用時のみ信頼するLAN上で起動します。HTTPは通信を暗号化せず、SafariのWeb Cryptoやクリップボードが利用できない場合があります。LANサーバーは起動時に全ファイルを照合します。HTTPSではブラウザで版のHTML・操作スクリプトのハッシュを照合します。Sitesの同一オリジン内に限り既知のHTML正規URLへの移動を許容し、既知ハッシュと一致する配信側のブラウザ検査スクリプトだけを展示の照合対象から外します。これ以外のHTML差異は照合エラーです。
 5. 追加便は共通項目を再利用し、台帳に展示固有の項目を追加します。新しい展示の実操作を検出するブラウザ確認を追加し、代表画像を生成します。台帳の各版はHEAD・tree・生成物ハッシュで識別し、旧結果を新版へ受け継ぎません。
 
 ## 記録と配信の境界
