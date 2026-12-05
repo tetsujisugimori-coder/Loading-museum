@@ -16,7 +16,7 @@ export type MacintoshBirthExhibit = {
 export const macintoshBirthExhibits: readonly MacintoshBirthExhibit[] = [
   { id: "macintosh-boot", title: "Macintosh起動体験", period: "1984", demo: "boot", summary: "電源投入から状態表示、ディスク読込、デスクトップ到達までを一続きで体験します。", interaction: "「電源を入れる」で起動し、工程表示の変化を追います。" },
   { id: "finder", title: "Finderで直接操作する", period: "1984–", demo: "desktop", summary: "メニュー、アイコン、ファイル、ゴミ箱を一つのFinder画面で直接扱います。", interaction: "アイコンを選び、開き、Read Meをゴミ箱へドラッグして復元します。" },
-  { id: "window-controls", title: "ウィンドウ操作", period: "1984–", demo: "window", summary: "タイトルバー、前後関係、移動、サイズ変更、スクロールを一枚の画面で扱います。", interaction: "ウィンドウを開閉し、タイトルバーをドラッグ、右下でリサイズします。" },
+  { id: "window-controls", title: "ウィンドウ操作", period: "1984–", demo: "window", summary: "二つの窓を動かし、重なり順、開閉、サイズ変更で何が変わるかを観察します。", interaction: "タイトルバーで移動、右下でサイズ変更、左上で閉じます。画面下のボタンでも前面化・開閉・移動・サイズ変更ができます。" },
   { id: "mouse-pointer", title: "マウスとポインタ", period: "1984–", demo: "pointer", summary: "指し示し、クリック、選択、ドラッグする直接操作がGUIの中心になりました。", interaction: "対象をクリック／ダブルクリック／ドラッグして操作ログを変えます。" },
   { id: "scroll-bar", title: "スクロールバー", period: "1984–", demo: "scroll", summary: "小さな画面の外側に続く情報空間を、矢印・溝・つまみで移動します。", interaction: "上下ボタン、ページ移動、レンジ操作で文書をスクロールします。" },
   { id: "desk-accessories", title: "デスクアクセサリ", period: "1984–", demo: "accessories", summary: "Calculator、Clock、Scrapbook、Puzzleのような小型道具をメニューから呼び出しました。", interaction: "道具を選び、電卓やパズルの小さな操作を試します。" },
