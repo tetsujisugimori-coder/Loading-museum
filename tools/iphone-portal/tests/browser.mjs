@@ -135,6 +135,19 @@ try {
         assert.equal(await button('PASS').isDisabled(), true);
         log(engine, 'top-level-and-back-' + id);
       }
+      await launch('alto', 'A03');
+      await page.locator('#technical').click();
+      const rules = [['replace', '1,895'], ['or', '1,224'], ['xor', '1,318']];
+      for (const [rule, pixels] of rules) {
+        await page.locator('#reset').click();
+        await page.locator('select[name="rule"]').selectOption(rule);
+        await page.getByRole('button', { name: '矩形を転送', exact: true }).click();
+        assert.ok((await page.locator('#analysis').textContent()).includes(`転送で変わった画素は ${pixels} 個`));
+      }
+      await back('A03');
+      for (const [, pixels] of rules) assert.ok((await page.locator('main').textContent()).includes(pixels + '個'));
+      log(engine, 'alto-initial-condition-reference-counts');
+
       await launch('alto', 'A05');
       await back('A05');
       await page.locator('#operable').check();

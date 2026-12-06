@@ -37,6 +37,10 @@
 
 既存の受入条件は [Issue #100](https://github.com/tetsujisugimori-coder/Loading-museum/issues/100)、[#99の実機反復記録](https://github.com/tetsujisugimori-coder/Loading-museum/pull/99#issuecomment-7360666227)、[#101](https://github.com/tetsujisugimori-coder/Loading-museum/pull/101)、[#102](https://github.com/tetsujisugimori-coder/Loading-museum/pull/102)、[#103](https://github.com/tetsujisugimori-coder/Loading-museum/pull/103)、[#104](https://github.com/tetsujisugimori-coder/Loading-museum/pull/104) を参照します。
 
+## 実機での判定基準を書く
+
+試験台帳には開始状態、押すボタン、画面上の確認箇所、合格条件を記載します。数値で照合できる項目は固定版の期待値を記載し、試行ごとに違う場合は順番を明示します。A03は窓と座標を初期状態に戻してから、転送で変わった画素数を確認します。以前の手順で試験済みでも、当時の実測値が残っている場合に限り新しい判定基準で照合できます。
+
 ## 生成と運用
 
 1. 全履歴を取得し、照合したいGitコミットをローカルに用意します。ポータルのブランチは既存のMacintosh第4便を基点とします。各展示は個別にHEAD・tree・基準の祖先関係を確認し、別々にgit archiveします。
