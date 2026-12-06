@@ -20,7 +20,7 @@ const exhibitURL = (target, item) => new URL('./' + target.prefix + '/' + (item[
 const badge = result => `<span class="badge" data-result="${result}">${result}</span>`;
 const counts = s => `${s.done}／${s.total}回記録 · PASS ${s.PASS} · FAIL ${s.FAIL} · 未実施 ${s.NOT_TESTED} · 判定不能 ${s.UNKNOWN}`;
 const progress = s => `<p>${counts(s)}</p><progress class="progress" aria-label="記録回数" value="${s.done}" max="${s.total}"></progress>`;
-const metadata = t => `<details><summary>固定版の詳細</summary><p>HEAD <code>${t.head}</code></p><p>tree <code>${t.tree}</code></p><p>試験版作成 <time datetime="${escape(manifest.createdAt)}">${escape(new Date(manifest.createdAt).toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' }))} JST</time></p></details>`;
+const metadata = t => `<details><summary>固定版の詳細</summary>${t.repository ? `<p>${escape(t.repository)}</p>` : ''}<p>HEAD <code>${t.head}</code></p><p>tree <code>${t.tree}</code></p><p>試験版作成 <time datetime="${escape(manifest.createdAt)}">${escape(new Date(manifest.createdAt).toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' }))} JST</time></p></details>`;
 const back = '<a class="action" href="#">試験対象一覧</a>';
 
 function save(change) {
@@ -61,13 +61,14 @@ function report(runs) {
   const owner = current().owner;
   const aggregate = summary(runs);
   const lines = [
-    'Loading Museum iPhone実機試験', 'セッション ' + state.current,
+    'iPhone実機試験', 'セッション ' + state.current,
     '端末（申告） ' + (owner.device || '未申告'), 'iOS（申告） ' + (owner.ios || '未申告'),
     'ブラウザの報告値 ' + browser.userAgent, counts(aggregate)
   ];
   for (const target of manifest.targets) {
-    lines.push('', `#${target.pr} ${target.title}`, `HEAD ${target.head}`, `tree ${target.tree}`);
-    for (const row of runs.filter(item => item.pr === target.pr)) {
+    const repository = target.repository ?? 'tetsujisugimori-coder/Loading-museum';
+    lines.push('', `${repository} #${target.pr} ${target.title}`, `HEAD ${target.head}`, `tree ${target.tree}`);
+    for (const row of runs.filter(item => item.repository === repository && item.pr === target.pr && item.head === target.head && item.manifestHash === target.manifestHash)) {
       lines.push(`${row.item} ${row.repetition}回目 ${row.result} ${row.at ?? '日時なし'}${row.note ? ' — ' + row.note.replace(/\r?\n/g, ' / ') : ''}`);
     }
   }
@@ -223,7 +224,7 @@ function caseView(target, item, items) {
   root.innerHTML = `<div class="row">${back}<a class="action" href="${pathFor(target)}">${escape(target.title)}の項目</a></div>
     <p class="muted">PR #${target.pr} · ${item[0]} · ${index + 1}／${items.length}項目</p><h1>${escape(item[1])}</h1>
     <section class="panel"><h2>確認すること</h2><p>${escape(item[2])}</p>
-    <h2>操作手順</h2><p>${escape(item[3])}</p>
+    <h2>操作手順</h2>${target.repository ? `<p>展示を開いたら、作品メニューで「${escape(target.title)}」に対応する作品を選びます。</p>` : ''}<p>${escape(item[3])}</p>
     <h2>期待される動作</h2><p>${escape(item[4])}</p>
     <p>${count}回 ${escape(item[6] ?? '')}</p>
     <div class="row"><button id="launch" class="primary">展示を開く</button></div>

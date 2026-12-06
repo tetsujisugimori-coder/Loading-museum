@@ -34,6 +34,20 @@ const checks = [];
 const log = (engine, test) => { checks.push({ engine, test, result: 'PASS' }); console.log(engine, test, 'PASS'); };
 
 async function operate(page, target) {
+  if (target.id === 'math-022' || target.id === 'math-023') {
+    await page.getByRole('alert').filter({ hasText: 'WebGL' }).waitFor();
+    const picker = page.locator('#experiment');
+    if (target.id === 'math-022') {
+      await picker.selectOption('bezier-loom');
+      await page.locator('#loom-t').press('Home');
+      assert.equal(await page.locator('#loom-position').textContent(), 'B(t) の位置：横 0.080、縦 0.730');
+      return page.locator('.loom-figure');
+    }
+    await picker.selectOption('circle-inversion');
+    await page.locator('#inversion-preset').selectOption('boundary');
+    assert.equal(await page.locator('#inversion-result').textContent(), '反転像：直線 x = 0.625');
+    return page.locator('.inversion');
+  }
   if (target.id === 'alto') {
     await page.locator('[data-move="right"]').click();
     await page.locator('#technical').click();
@@ -71,14 +85,25 @@ async function operate(page, target) {
   return exhibit.locator('.macWindowExhibit');
 }
 
+async function disableMathWebGL(page) {
+  await page.addInitScript(() => {
+    if (!location.pathname.includes('/Math-Art-Lab/')) return;
+    const getContext = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type, ...args) {
+      return /webgl/i.test(type) ? null : getContext.call(this, type, ...args);
+    };
+  });
+}
+
 function launchOptions(engine) {
+  if (engine === 'webkit' && process.env.PORTAL_WEBKIT) return { executablePath: process.env.PORTAL_WEBKIT };
   return engine === 'chromium' && process.env.PORTAL_CHROMIUM ? {
     executablePath: process.env.PORTAL_CHROMIUM, args: ['--no-sandbox', '--disable-dev-shm-usage', '--use-gl=angle', '--use-angle=swiftshader']
   } : {};
 }
 
 try {
-  const cover = { alto: 'A05', bbs: 'B02', apple: 'P01', mac: 'M01' };
+  const cover = { alto: 'A05', bbs: 'B02', apple: 'P01', mac: 'M01', 'math-022': 'M0221', 'math-023': 'M0231' };
   for (const engine of ['chromium', 'webkit']) {
     const browser = await playwright[engine].launch(launchOptions(engine));
     console.log(engine, browser.version());
@@ -86,6 +111,7 @@ try {
       const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, reducedMotion: 'reduce' });
       page.setDefaultTimeout(10_000);
       await page.addInitScript(() => sessionStorage.setItem('digital-motion-archive-title-seen-v1', 'seen'));
+      await disableMathWebGL(page);
       for (const target of manifest.targets) {
         const url = `${origin}/${target.prefix}/${target.entry}`;
         const response = await page.goto(url);
@@ -104,6 +130,7 @@ try {
   for (const engine of ['chromium', 'webkit']) {
     const browser = await playwright[engine].launch(launchOptions(engine));
     const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, reducedMotion: 'reduce', acceptDownloads: true });
+    await disableMathWebGL(page);
     page.setDefaultTimeout(8_000);
     let navigation = 0;
     const url = route => origin + '/?qa=' + ++navigation + '#' + route;
@@ -163,7 +190,7 @@ try {
       await page.locator('#filter').selectOption('FAIL');
       assert.equal(await page.locator('#targets article').count(), 1);
       await page.locator('#filter').selectOption('');
-      assert.equal(await page.getByRole('link', { name: '試験を再開', exact: true }).count(), 4);
+      assert.equal(await page.getByRole('link', { name: '試験を再開', exact: true }).count(), manifest.targets.length);
       const dl = async name => {
         const [download] = await Promise.all([page.waitForEvent('download'), button(name).click()]);
         return readFile(await download.path(), 'utf8');
@@ -179,6 +206,9 @@ try {
       assert.match(csv, /"FAIL","確認, ""日本語"""/);
       assert.ok(japanese.includes(row.head) && japanese.includes('A05 1回目 FAIL'));
       assert.ok(json.rows.every(item => item.sessionId === json.sessionId));
+      const math = json.rows.filter(item => item.repository === 'tetsujisugimori-coder/Math-Art-Lab');
+      assert.equal(math.length, 18);
+      assert.ok(math.every(item => item.result === 'NOT_TESTED'));
       log(engine, 'exports-and-no-inflated-pass');
       for (const viewport of [{width:320,height:640},{width:375,height:812},{width:390,height:844},{width:844,height:390}]) {
         await page.setViewportSize(viewport);

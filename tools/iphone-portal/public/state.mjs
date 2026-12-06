@@ -1,7 +1,9 @@
 export const verdicts = ['PASS', 'FAIL', 'UNKNOWN'];
 const sha = /^[a-f0-9]{40}$/;
 const digest = /^[a-f0-9]{64}$/;
-export const identity = target => [target.pr, target.head, target.tree, target.manifestHash].join(':');
+export const mathRepository = 'tetsujisugimori-coder/Math-Art-Lab';
+export const identity = target => [target.repository, target.pr, target.head, target.tree, target.manifestHash].filter(value => value !== undefined).join(':');
+export const mountPrefix = target => `fixed/${target.id}-${target.head}/${target.repository === mathRepository ? 'Math-Art-Lab' : 'Loading-museum'}`;
 export const slot = (item, rep) => `${item}:${rep}`;
 export const active = (state, target) => state.sessions[state.current].versions[identity(target)];
 export const casesFor = (manifest, target) => [...target.cases, ...manifest.common];
@@ -12,7 +14,8 @@ export function validateManifest(manifest) {
   for (const t of manifest.targets) {
     if (ids.has(t.id) || !/^[a-z][a-z0-9-]*$/.test(t.id) || !Number.isInteger(t.pr)
       || !sha.test(t.head) || !sha.test(t.tree) || !digest.test(t.manifestHash)
-      || t.prefix !== `fixed/${t.id}-${t.head}/Loading-museum`) throw Error('試験版の識別情報が一致しません。');
+      || (t.repository !== undefined && t.repository !== mathRepository)
+      || t.prefix !== mountPrefix(t)) throw Error('試験版の識別情報が一致しません。');
     ids.add(t.id);
     const itemIds = new Set();
     for (const item of casesFor(manifest, t)) {
@@ -56,7 +59,7 @@ export function readState(raw) {
 
 export function versionFor(session, target) {
   return session.versions[identity(target)] ??= {
-    target: { id: target.id, pr: target.pr, head: target.head, tree: target.tree, manifestHash: target.manifestHash },
+    target: { id: target.id, repository: target.repository, pr: target.pr, head: target.head, tree: target.tree, manifestHash: target.manifestHash },
     visits: {}, results: {}, history: []
   };
 }
@@ -76,7 +79,7 @@ export function rowsFor(state, manifest, targets = manifest.targets) {
       const repetition = index + 1;
       const saved = active(state, target)?.results[slot(item[0], repetition)];
       return {
-        pr: target.pr, head: target.head, tree: target.tree, manifestHash: target.manifestHash, item: item[0],
+        repository: target.repository ?? 'tetsujisugimori-coder/Loading-museum', pr: target.pr, head: target.head, tree: target.tree, manifestHash: target.manifestHash, item: item[0],
         repetition, sessionId: session.id, at: saved?.at ?? null, result: saved?.result ?? 'NOT_TESTED', note: saved?.note ?? ''
       };
     })));
@@ -90,7 +93,7 @@ export function summary(rows) {
 }
 
 export function csv(rows) {
-  const columns = ['pr', 'head', 'tree', 'manifestHash', 'item', 'repetition', 'sessionId', 'at', 'result', 'note'];
+  const columns = ['pr', 'head', 'tree', 'manifestHash', 'item', 'repetition', 'sessionId', 'at', 'result', 'note', 'repository'];
   const cell = value => {
     const text = String(value ?? '');
     const safe = /^[\s]*[=+@-]|^[\t\r\n]/.test(text) ? "'" + text : text;

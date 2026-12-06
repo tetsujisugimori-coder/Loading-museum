@@ -10,7 +10,9 @@
 | 2 BBS | #102、mainが基準。#101差分を含む | 9／9 | 各1回 |
 | 3 Apple I／II | #103、#102の固定版が基準 | 9／15 | P01は6章を各1回。P07は縦・横で各1回 |
 | 4 Macintosh | #104、#103の固定版が基準 | 12／17 | M01は2窓各1回。M10は直後の初回タップを5回 |
-| 合計 | 各版への共通2項目を含む | 44／69 | |
+| Math-Art-Lab 022 曲線の織り機 | Math-Art-Lab #64の統合版 | 7／9 | M0224はドラッグ直後の初回タップを3回 |
+| Math-Art-Lab 023 円の鏡 | Math-Art-Lab #66の統合版 | 7／9 | M0234はドラッグ直後の初回タップを3回 |
+| 合計 | 各版への共通2項目を含む | 58／87 | |
 
 固定HEAD・tree、基準ブランチと取得時点の基準HEADは [catalog.json](../../tools/iphone-portal/catalog.json) に記録しています。後続の配信先で先行展示を操作した結果は、後続版の観測に限ります。
 
@@ -33,6 +35,8 @@
 | M04–M06 | #104の背面と全閉、再表示、サイズ変更 |
 | M07–M09 | #104の点線プレビュー、確定後の同期、取り消し、代替操作と初期化 |
 | M10 | #104への追加実機条件。ドラッグ直後の初回タップ5回 |
+| M0221–M0225 | 022の描画・再生、割合、制御点、初期化、動き軽減 |
+| M0231–M0235 | 023の円と直線の境界、演出停止と切替、初期化、動き軽減 |
 | C01–C02 | 全便の追加実機条件。向き・画面下端、ブラウザ履歴・中断・再開 |
 
 既存の受入条件は [Issue #100](https://github.com/tetsujisugimori-coder/Loading-museum/issues/100)、[#99の実機反復記録](https://github.com/tetsujisugimori-coder/Loading-museum/pull/99#issuecomment-7360666227)、[#101](https://github.com/tetsujisugimori-coder/Loading-museum/pull/101)、[#102](https://github.com/tetsujisugimori-coder/Loading-museum/pull/102)、[#103](https://github.com/tetsujisugimori-coder/Loading-museum/pull/103)、[#104](https://github.com/tetsujisugimori-coder/Loading-museum/pull/104) を参照します。
@@ -44,7 +48,7 @@
 ## 生成と運用
 
 1. 全履歴を取得し、照合したいGitコミットをローカルに用意します。ポータルのブランチは既存のMacintosh第4便を基点とします。各展示は個別にHEAD・tree・基準の祖先関係を確認し、別々にgit archiveします。
-2. Node 24で `node tools/iphone-portal/build.mjs <新規出力先>` を実行します。Altoは独立試作のファイルを複製します。Next.jsの3版は一時領域だけでbasePathを切り替え、同一オリジンに固有のパスを割り当てます。制作ソースと置換した設定のハッシュ、出力全ファイルのSHA-256を台帳に記録します。
+2. Math-Art-Labの `main` の履歴を別フォルダーにcloneし、その絶対パスを `PORTAL_MATH_ART_LAB` に設定します。Node 24で `node tools/iphone-portal/build.mjs <新規出力先>` を実行します。Altoは独立試作のファイルを複製し、Next.jsの3版は一時領域のbasePathを切り替えます。Math-Art-Labの2版は各版のロックファイルで依存を導入し、Viteの `--base` で版固有のパスを割り当てます。出力全ファイルのSHA-256を台帳に記録します。
 3. Playwright 1.62.1でChromium・WebKitを入れ、`PORTAL_PLAYWRIGHT=<playwrightの絶対パス> node tools/iphone-portal/tests/browser.mjs <出力先> <証拠先>` を実行します。実際の操作が両ブラウザで成立した版だけが照合票を持ちます。フォールト対照は実装のCIが実行します。
 4. 試験配信は所有者限定のHTTPSを優先します。GitHub Pagesの本番配信と分けます。LAN HTTP用はPython 3.10以上で `python tools/iphone-portal/serve.py <出力先> --bind <PCのLANアドレス>` とし、利用時のみ信頼するLAN上で起動します。HTTPは通信を暗号化せず、SafariのWeb Cryptoやクリップボードが利用できない場合があります。LANサーバーは起動時に全ファイルを照合します。HTTPSではブラウザで版のHTML・操作スクリプトのハッシュを照合します。Sitesの同一オリジン内に限り既知のHTML正規URLへの移動を許容し、既知ハッシュと一致する配信側のブラウザ検査スクリプトだけを展示の照合対象から外します。これ以外のHTML差異は照合エラーです。
 5. 追加便は共通項目を再利用し、台帳に展示固有の項目を追加します。新しい展示の実操作を検出するブラウザ確認を追加し、代表画像を生成します。台帳の各版はHEAD・tree・生成物ハッシュで識別し、旧結果を新版へ受け継ぎません。
@@ -54,5 +58,6 @@
 - 保存は同じSafariプロファイルと同じオリジンに紐付きます。プライベートブラウズやサイトデータ消去では残らない場合があるため、中断前にJSONを出力できます。
 - 一覧から日本語報告をコピーでき、集計CSVとJSONを保存できます。CSVと人向け報告は現行セッションの現行版、JSONは旧版・旧セッション・訂正履歴と配信照合ログも含みます。端末・iOSは申告値、UA等はブラウザの報告値として保存します。
 - 照合票はビルド時のChromium・WebKitでの操作と配信対象の同一性を示します。実機の操作可否を確認するチェックは所有者が操作してから選びます。初期化異常、HTTP 200の破損、保存失敗などの観測はFAILまたは判定不能に記録できます。
+- Math-Art-Labは展示を開いたあと作品メニューで対象作品を選択します。試験の識別子と出力にリポジトリ名を含めます。Loading Museumの既存セッションは従来の識別子で読み戻せます。試験入力は所有者のiPhone Safariで実施します。
 - 試験サイトの認証、保持、費用、最終URLは案件の配信受領記録に保存します。GitHub Actionsの公開成果物には自動試験のみを収録し、所有者のブラウザ申告、実機結果、私的配信先は含めません。
 - 作業環境はWork Cloudで固定版生成・ブラウザ試験・GitHub提出、別のWork Cloud作業領域で独立審査です。実機試験はiPhone Safariで別途実施します。試験基盤の実装・CIはStage Cの判断、対象展示の限定受入、本番公開から独立しています。
