@@ -2,7 +2,7 @@ name: Verify iPhone test portal
 
 on:
   pull_request:
-    branches: [main, macintosh-window-guide]
+    branches: [main, macintosh-window-guide, iphone-test-portal]
     paths:
       - '.github/workflows/verify-iphone-portal.yml'
       - 'tools/iphone-portal/**'
@@ -25,11 +25,15 @@ jobs:
         with:
           node-version: 24.22.3
           cache: npm
+      - name: Fetch Math-Art-Lab fixed source history
+        run: git clone --quiet --branch main https://github.com/tetsujisugimori-coder/Math-Art-Lab.git "$RUNNER_TEMP/math-art-lab"
       - name: Install both browser engines
         run: |
           npm install --prefix "$RUNNER_TEMP/portal-tools" --no-save --no-audit playwright@1.62.1
           "$RUNNER_TEMP/portal-tools/node_modules/.bin/playwright" install --with-deps chromium webkit
-      - name: Build the four pinned exhibit exports
+      - name: Build the pinned exhibit exports
+        env:
+          PORTAL_MATH_ART_LAB: ${{ runner.temp }}/math-art-lab
         run: |
           set -o pipefail
           mkdir -p work/iphone-portal/evidence

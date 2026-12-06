@@ -27,7 +27,11 @@ def verify(root):
     stored = json.loads((root / "probe-receipts.json").read_bytes())
     identities = {}
     for target in manifest["targets"]:
-        prefix = f'fixed/{target["id"]}-{target["head"]}/Loading-museum'
+        repository = target.get("repository")
+        if repository not in (None, "tetsujisugimori-coder/Math-Art-Lab"):
+            raise ValueError("Invalid exhibit repository")
+        project = repository.split("/")[-1] if repository else "Loading-museum"
+        prefix = f'fixed/{target["id"]}-{target["head"]}/{project}'
         if target["prefix"] != prefix:
             raise ValueError("Invalid exhibit prefix")
         mount = contained(root, prefix)
@@ -44,7 +48,10 @@ def verify(root):
         for name, expected in files.items():
             if digest(contained(mount, name)) != expected:
                 raise ValueError(f"Checksum error for {name}")
-        identity = ":".join(str(target[field]) for field in ("pr", "head", "tree", "manifestHash"))
+        fields = [str(target[field]) for field in ("pr", "head", "tree", "manifestHash")]
+        if repository:
+            fields.insert(0, repository)
+        identity = ":".join(fields)
         receipt = stored["targets"][target["id"]]
         if receipt["identity"] != identity or receipt["engines"] != {"chromium": "PASS", "webkit": "PASS"}:
             raise ValueError("Browser probe receipt differs from this version")

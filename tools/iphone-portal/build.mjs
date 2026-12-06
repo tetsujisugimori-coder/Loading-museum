@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { cp, mkdtemp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, relative, resolve } from 'node:path';
+import { mathRepository, mountPrefix } from './public/state.mjs';
 
 const source = import.meta.dirname;
 const output = resolve(process.argv[2] ?? '.iphone-portal-dist');
@@ -26,18 +27,27 @@ async function files(root, folder = root) {
   return result;
 }
 async function build(target) {
-  if (git('rev-parse', `${target.head}^{tree}`) !== target.tree) throw Error(`Tree mismatch: #${target.pr}`);
-  if (git('merge-base', target.head, target.baseHead) !== target.baseHead) throw Error(`Base mismatch: #${target.pr}`);
+  const isMath = target.repository === mathRepository;
+  if (target.repository !== undefined && !isMath) throw Error(`Unknown repository: ${target.repository}`);
+  const mathCheckout = process.env.PORTAL_MATH_ART_LAB;
+  if (isMath && !mathCheckout) throw Error('Set PORTAL_MATH_ART_LAB to the Math-Art-Lab checkout');
+  const gitArgs = isMath ? ['-C', resolve(mathCheckout)] : [];
+  if (git(...gitArgs, 'rev-parse', `${target.head}^{tree}`) !== target.tree) throw Error(`Tree mismatch: #${target.pr}`);
+  if (git(...gitArgs, 'merge-base', target.head, target.baseHead) !== target.baseHead) throw Error(`Base mismatch: #${target.pr}`);
   const checkout = join(temporary, target.id);
   await mkdir(checkout);
   const archive = join(temporary, target.id + '.tar');
-  execFileSync('git', ['archive', '--output', archive, target.head]);
+  execFileSync('git', [...gitArgs, 'archive', '--output', archive, target.head]);
   execFileSync('tar', ['-xf', archive, '-C', checkout]);
-  const prefix = `fixed/${target.id}-${target.head}/Loading-museum`;
+  const prefix = mountPrefix(target);
   const dest = join(output, prefix);
   const buildLog = { node: process.version, sourceTree: target.tree };
   let built = join(checkout, 'docs/historical-motion-collections/phase2/alto-bitblt');
-  if (target.id !== 'alto') {
+  if (isMath) {
+    await task(checkout, 'npm', ['ci', '--no-audit', '--no-fund']);
+    await task(checkout, 'npm', ['run', 'build', '--', '--base', `/${prefix}/`]);
+    built = join(checkout, 'dist');
+  } else if (target.id !== 'alto') {
     const configPath = join(checkout, 'next.config.ts');
     const original = await readFile(configPath, 'utf8');
     const line = 'const pagesBasePath = isProduction ? `/${repositoryName}` : "";';
