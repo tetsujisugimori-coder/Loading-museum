@@ -278,13 +278,25 @@ function TimelineVisual({ active, reduced }: VisualProps) {
     const timer = window.setInterval(() => setCurrentFrame((frame) => (frame + 1) % 12), 180);
     return () => window.clearInterval(timer);
   }, [active, playing, reduced]);
+  const position = Math.round(20 + (60 * currentFrame) / 11);
+  const keyed = currentFrame === 0 || currentFrame === 11;
   return (
+    <>
     <div className="flashVisual interactiveTimeline" data-running={active && playing && !reduced} role="group" aria-label="選択可能な12フレームのキーフレーム・タイムライン">
       <div className="timelineFrames">{Array.from({ length: 12 }, (_, frame) => <button key={frame} type="button" aria-current={currentFrame === frame ? "true" : undefined} onClick={() => { setCurrentFrame(frame); setPlaying(false); }}>{frame + 1}</button>)}</div>
       <span className="timelineLinkedPlayhead" style={{ left: `${7 + currentFrame * 7.8}%` }} aria-hidden="true" />
       <output>SELECTED FRAME {currentFrame + 1}</output>
       <div className="timelineControls"><button type="button" onClick={() => setPlaying((value) => !value)} aria-pressed={!playing}>{playing ? "一時停止" : "再生"}</button><button type="button" onClick={() => { setCurrentFrame(0); setPlaying(false); }}>リセット</button></div>
     </div>
+    <details className="flashAccessibility" onToggle={(event) => {
+      if (event.currentTarget.open) setPlaying(false);
+    }}>
+      <summary>このコマは誰が決めた？</summary>
+      <p>第{currentFrame + 1}コマ：{keyed ? "制作者が指定した位置" : "両端の指定から補間した位置"}（例：横{position}%）。コマ番号を選ぶと、この説明も切り替わります。</p>
+      <p>第1・12コマに左右の位置を指定した場合の、線形補間の説明です。数値は展示用の例であり、歴史資料や旧プレーヤーの実測ではありません。</p>
+      <p><a href="https://helpx.adobe.com/animate/desktop/animation/motion-tween-animation.html">資料：Adobe Animateのモーショントゥイーン</a>。この画面の再生位置と操作は、SWFではなく現代のブラウザーで再構成しています。</p>
+    </details>
+    </>
   );
 }
 
