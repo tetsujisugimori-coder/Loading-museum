@@ -9,6 +9,7 @@ import {
 } from "react";
 import type { FlashExhibit, FlashVisualType } from "../data/flashExhibits";
 import { refinedVisuals } from "./FlashRefinedVisuals";
+import { describeFlashFrame, type FlashTimelineMode } from "./flash-timeline-lesson";
 
 type VisualProps = {
   exhibit: FlashExhibit;
@@ -273,28 +274,42 @@ function RadialMenuVisual() {
 function TimelineVisual({ active, reduced }: VisualProps) {
   const [currentFrame, setCurrentFrame] = useState(0);
   const [playing, setPlaying] = useState(true);
+  const [lessonMode, setLessonMode] = useState<FlashTimelineMode>("interpolate");
   useEffect(() => {
     if (!active || reduced || !playing) return;
     const timer = window.setInterval(() => setCurrentFrame((frame) => (frame + 1) % 12), 180);
     return () => window.clearInterval(timer);
   }, [active, playing, reduced]);
-  const position = Math.round(20 + (60 * currentFrame) / 11);
-  const keyed = currentFrame === 0 || currentFrame === 11;
+  const lesson = describeFlashFrame(currentFrame, lessonMode);
   return (
     <>
     <div className="flashVisual interactiveTimeline" data-running={active && playing && !reduced} role="group" aria-label="選択可能な12フレームのキーフレーム・タイムライン">
       <div className="timelineFrames">{Array.from({ length: 12 }, (_, frame) => <button key={frame} type="button" aria-current={currentFrame === frame ? "true" : undefined} onClick={() => { setCurrentFrame(frame); setPlaying(false); }}>{frame + 1}</button>)}</div>
       <span className="timelineLinkedPlayhead" style={{ left: `${7 + currentFrame * 7.8}%` }} aria-hidden="true" />
       <output>SELECTED FRAME {currentFrame + 1}</output>
-      <div className="timelineControls"><button type="button" onClick={() => setPlaying((value) => !value)} aria-pressed={!playing}>{playing ? "一時停止" : "再生"}</button><button type="button" onClick={() => { setCurrentFrame(0); setPlaying(false); }}>リセット</button></div>
+      <div className="timelineControls"><button type="button" onClick={() => setPlaying((value) => !value)} aria-pressed={!playing}>{playing ? "一時停止" : "再生"}</button><button type="button" onClick={() => { setCurrentFrame(0); setPlaying(false); setLessonMode("interpolate"); }}>リセット</button></div>
     </div>
     <details className="flashAccessibility" onToggle={(event) => {
       if (event.currentTarget.open) setPlaying(false);
     }}>
       <summary>このコマは誰が決めた？</summary>
-      <p>第{currentFrame + 1}コマ：{keyed ? "制作者が指定した位置" : "両端の指定から補間した位置"}（例：横{position}%）。コマ番号を選ぶと、この説明も切り替わります。</p>
-      <p>第1・12コマに左右の位置を指定した場合の、線形補間の説明です。数値は展示用の例であり、歴史資料や旧プレーヤーの実測ではありません。</p>
-      <p><a href="https://helpx.adobe.com/animate/desktop/animation/motion-tween-animation.html">資料：Adobe Animateのモーショントゥイーン</a>。この画面の再生位置と操作は、SWFではなく現代のブラウザーで再構成しています。</p>
+      <p>第1・12コマは同じ位置。作り方だけ変え、第6コマを選んで比べてください。</p>
+      <label>作り方 <select value={lessonMode} onChange={(event) => {
+        setLessonMode(event.currentTarget.value === "authored" ? "authored" : "interpolate");
+        setPlaying(false);
+      }}>
+        <option value="interpolate">両端から補間</option>
+        <option value="authored">一コマずつ指定</option>
+      </select></label>
+      <svg viewBox="0 0 100 15" width="100%" height="45" aria-hidden="true">
+        <path d="M20 8H80" stroke="#8ab6bf" strokeWidth="0.7" strokeDasharray="2 2" fill="none" />
+        <circle cx="20" cy="8" r="2" stroke="#efce86" fill="#182328" />
+        <circle cx="80" cy="8" r="2" stroke="#efce86" fill="#182328" />
+        <circle cx={lesson.x} cy="8" r="2.5" fill="#acf4da" />
+      </svg>
+      <p data-flash-lesson-observation>第{lesson.frame}コマ：{lesson.origin}（横{lesson.x}%）。</p>
+      <p><strong>当時の制作技法：</strong>タイムラインの各コマに絵を指定する方法と、指定した状態の間を補間する方法を区別します。<a href="https://helpx.adobe.com/pdf/flash_reference.pdf#page=180">Adobe Flash Professional CCの公式マニュアル</a>参照。</p>
+      <p><strong>この展示：</strong>位置だけを比べる自作の模式図です。Reactでコマ・文章・点の位置を同期し、選択操作・停止は現代的な補助です。元のFlash実行速度、レイヤー合成、絵の変形、ActionScriptは再現しません。</p>
     </details>
     </>
   );
