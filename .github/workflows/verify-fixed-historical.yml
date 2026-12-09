@@ -1,0 +1,83 @@
+name: Loading Museum fixed Apple and Macintosh acceptance
+on:
+  push:
+    branches: [ci/fixed-historical-m-y-20261209]
+    paths: ['.github/workflows/verify-fixed-historical.yml', 'tools/fixed-historical-audit/**']
+permissions:
+  contents: read
+concurrency:
+  group: fixed-historical-m-y-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  fixed:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    container:
+      image: mcr.microsoft.com/playwright:v1.62.1-noble@sha256:dcc5531e97840b9b5e794f2814476b21571c5124a3fca2267d73041f56e7580e
+      options: --user 1001 --ipc=host
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: apple
+            ref: d4c991da206aba05436f9fa42560c408da1e7dd8
+            tree: a30cafe8b23a8d3950dfde30e616d2f331d8e537
+          - label: mac
+            ref: 9716db190532b0cf437d5ee2bfa54c3ca6ce972c
+            tree: abc5183e3b9b7aa20677fbff51904bdb574f7e70
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: harness
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.ref }}
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.22.3
+      - name: Check actual HEAD, tree and clean checkout
+        working-directory: candidate
+        env:
+          EXPECTED_HEAD: ${{ matrix.ref }}
+          EXPECTED_TREE: ${{ matrix.tree }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ../evidence
+          git show -s --format='%H %T' | tee ../evidence/candidate.txt
+          git -C ../harness show -s --format='%H %T' | tee ../evidence/harness.txt
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test "$(git rev-parse 'HEAD^{tree}')" = "$EXPECTED_TREE"
+          test -z "$(git status --porcelain)"
+      - name: Required full contract
+        working-directory: candidate
+        shell: bash
+        env:
+          NEXT_TELEMETRY_DISABLED: 1
+        run: |
+          set -euo pipefail
+          npm ci 2>&1 | tee ../evidence/dependencies.log
+          npm run check 2>&1 | tee ../evidence/contracts.log
+          node --test tests/regression-result-contract.test.mjs 2>&1 | tee ../evidence/regression-contract.log
+      - name: Chromium and WebKit real guide interaction
+        if: ${{ !cancelled() }}
+        shell: bash
+        env:
+          LABEL: ${{ matrix.label }}
+        run: |
+          set -euo pipefail
+          test -f candidate/out/index.html
+          npm install --prefix "$RUNNER_TEMP/loading-audit" --no-save --no-audit playwright@1.62.1
+          export PW_MODULE="$RUNNER_TEMP/loading-audit/node_modules/playwright/index.mjs"
+          node harness/tools/fixed-historical-audit/guide.mjs candidate/out evidence "$LABEL" | tee evidence/browser-stdout.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fixed-guide-${{ matrix.label }}-${{ matrix.ref }}
+          path: evidence/
+          retention-days: 7
+          if-no-files-found: error
