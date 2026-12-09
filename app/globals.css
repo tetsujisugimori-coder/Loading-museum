@@ -6630,3 +6630,18 @@ footer {
 .observationGoal { position: absolute; right: 0; top: 4px; max-width: 75%; padding: 7px 9px; border: 1px solid #5379a7; background: #0b1930; color: #fff; font: 700 10px var(--mono); overflow-wrap: anywhere; }
 [data-normal-game][hidden] { display: none; }
 [data-normal-game]:not([hidden]) { display: contents; }
+
+/* This explainer is longer than the exhibit card's existing small captions. */
+.flashTimelineLesson {
+  font: 14px/1.55 system-ui, sans-serif;
+  color: #e1d9e8;
+  margin-block: 12px;
+  padding: 8px;
+  border: 1px solid #584769;
+  border-radius: 8px;
+  background: #191426;
+}
+.flashTimelineLesson summary { color: #f3ddff; min-height: 44px; align-content: center; font-weight: 650; }
+.flashTimelineLesson select { max-width: 100%; min-height: 44px; font: inherit; }
+.flashTimelineLesson a { color: #b6edee; overflow-wrap: anywhere; }
+.flashTimelineLesson [data-flash-lesson-observation] { color: #b5f4d7; font-weight: 700; }

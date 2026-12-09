@@ -289,7 +289,7 @@ function TimelineVisual({ active, reduced }: VisualProps) {
       <output>SELECTED FRAME {currentFrame + 1}</output>
       <div className="timelineControls"><button type="button" onClick={() => setPlaying((value) => !value)} aria-pressed={!playing}>{playing ? "一時停止" : "再生"}</button><button type="button" onClick={() => { setCurrentFrame(0); setPlaying(false); setLessonMode("interpolate"); }}>リセット</button></div>
     </div>
-    <details className="flashAccessibility" onToggle={(event) => {
+    <details className="flashAccessibility flashTimelineLesson" onToggle={(event) => {
       if (event.currentTarget.open) setPlaying(false);
     }}>
       <summary>このコマは誰が決めた？</summary>
