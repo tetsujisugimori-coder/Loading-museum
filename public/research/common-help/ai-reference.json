@@ -1,0 +1,30 @@
+[
+  {
+    "schemaVersion": "1.0",
+    "featureId": "loading-museum.alto.bitblt.rect-transfer",
+    "name": "Xerox Alto — 矩形転送",
+    "purpose": "指定した矩形のビットを合成ルールに従って転送し、変更画素を比較する。",
+    "target": "Alto / BitBLT展示の矩形転送フォーム",
+    "conditions": [
+      "展示本体はHTTP配信で開く",
+      "初期画面では技術パネルは非表示",
+      "転送範囲は画面の端で切り取られることがある"
+    ],
+    "steps": [
+      "「技術解説」を選ぶ",
+      "転送元の X・Y と幅・高さ、転送先の X・Y を指定する",
+      "「合成ルール」で Replace（置き換え）・Paint（OR）・Invert（XOR）のいずれかを選ぶ",
+      "「矩形を転送」を押す"
+    ],
+    "input": "転送元の X/Y/幅/高さ、転送先の X/Y、Replace / OR / XOR",
+    "output": "転送後の表示、実効領域、変更画素数",
+    "transition": "歴史体験 → 技術解説 → 矩形を転送 → 転送結果。表示する段階で現在と操作前を比べられる。",
+    "errors": "数値欄の範囲・整数指定を確認する。幅・高さが0のとき、変更される画素はない。",
+    "recovery": "「取り消す」で直前の変更を戻す。「初期画面に戻す」で全体を戻す。",
+    "version": "c7ab36abb2654866eb34b8ee6d2e0623bdd37fb9",
+    "source": "https://github.com/tetsujisugimori-coder/Loading-museum/blob/c7ab36abb2654866eb34b8ee6d2e0623bdd37fb9/docs/historical-motion-collections/phase2/alto-bitblt/index.html",
+    "reviewDate": "2026-12-09",
+    "permissions": "read-only-reference",
+    "related": []
+  }
+]
