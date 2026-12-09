@@ -280,6 +280,146 @@ try {
       await page.reload();
       assert.match(await page.locator('#current-result').textContent(), /FAIL/);
       log(engine, 'old-results-isolated');
+      await page.goto(url('alto/A03'));
+      await button('展示を開く').waitFor();
+      await page.locator('#attempt').selectOption('3');
+      const altoPath = '/' + manifest.targets[0].prefix + '/';
+      await Promise.all([page.waitForURL(address => address.pathname.startsWith(altoPath)), button('展示を開く').click()]);
+      await page.locator('#reset').click();
+      await page.locator('#technical').click();
+      await page.locator('select[name=rule]').selectOption('xor');
+      await button('矩形を転送').click();
+      assert.match(await page.locator('#analysis').textContent(), /1,318/);
+      await back('A03');
+      assert.equal(await page.locator('#attempt').inputValue(), '3');
+      await page.locator('#operable').check();
+      await page.locator('#pixel-reading').fill('1,224');
+      assert.equal(await button('PASS').isDisabled(), true);
+      assert.equal(await button('FAIL').isEnabled(), true);
+      assert.match(await page.locator('#current-result').textContent(), /NOT_TESTED/);
+      await page.locator('#pixel-reading').fill('1318');
+      assert.equal(await button('PASS').isEnabled(), true);
+      assert.equal(await button('FAIL').isDisabled(), true);
+      log(engine, 'a03-anchor-correct-incorrect-reading');
+      if (engine === 'chromium') {
+        await page.screenshot({path: join(proof, 'A03-mobile.png'), animations: 'disabled', fullPage: true});
+        await page.setViewportSize({width:1280,height:920});
+        await page.screenshot({path: join(proof, 'A03-PC.png'), animations: 'disabled', fullPage: true});
+      }
+      await button('観察を取り消す').click();
+      assert.equal(await page.locator('#pixel-reading').inputValue(), '');
+      assert.equal(await button('PASS').isDisabled(), true);
+      await page.reload();
+      assert.equal(await page.locator('#attempt').inputValue(), '3');
+      await page.locator('#attempt').selectOption('1');
+      assert.equal(await page.locator('#operable').isDisabled(), true);
+      await page.locator('#attempt').selectOption('3');
+      await page.locator('#operable').check();
+      await page.locator('#pixel-reading').fill('1318');
+      await button('PASS').click();
+      assert.match(await page.locator('#current-result').textContent(), /PASS/);
+      assert.equal(await page.locator('#operable').isDisabled(), true);
+      const pilotState = await page.evaluate(key => JSON.parse(localStorage.getItem(key)), key);
+      const session = pilotState.sessions[pilotState.current];
+      const observations = session.observations.filter(e => e.event === 'owner-pixel-reading-v1');
+      assert.equal(observations.length, 1);
+      assert.equal(observations[0].attempt, 'A03:3');
+      assert.equal(observations[0].observed, '1318');
+      assert.equal(observations[0].result, 'PASS');
+      log(engine, 'a03-cancel-resume-slot-and-save');
+      await page.setViewportSize(engine === 'chromium' ? {width:1280,height:920} : {width:390,height:844});
+      const guidedCases = [['bbs','B01'],['apple','P01'],['mac','M03'],['math-022','M0222'],['math-023','M0231']];
+      for (const [id,item] of guidedCases) {
+        await launch(id,item);
+        if (id === 'bbs') {
+          const set = async stage => {
+            await page.locator('#wire-guide-stage').selectOption(stage);
+            return [await page.locator('#logical').textContent(), await page.locator('#wire-guide [data-guide-explanation]').textContent()];
+          };
+          const before = await set('start'), command = await set('command'), active = await set('receiving');
+          assert.equal(command[0],before[0]);
+          assert.notEqual(active[0],command[0]);
+          assert.notEqual(active[1],command[1]);
+        } else if (id === 'apple') {
+          const select = page.getByLabel('読む章');
+          await select.selectOption('apple-one-setup');
+          await page.waitForFunction(() => document.querySelector('.appleTourLinks a')?.hash === '#apple-tour-apple-one-setup');
+          const links = await page.locator('.appleTourLinks a').evaluateAll(list => list.map(a => a.hash));
+          assert.equal(links.length,3);
+          assert.ok(links.every(hash => hash.includes('apple-one-setup')));
+        } else if (id === 'mac') {
+          const exhibit = page.locator('#window-controls');
+          await exhibit.getByRole('button', { name: 'Calculatorを前面へ', exact: true }).click();
+          assert.equal(await exhibit.locator('[aria-label=Calculator][data-front=true]').count(),1);
+          await exhibit.locator('[aria-label=Calculator][data-front=true]').getByRole('button',{name:'Calculatorを閉じる',exact:true}).click();
+          await exhibit.locator('[aria-label="Read Me"][data-front=true]').waitFor();
+          assert.equal(await exhibit.locator('.macFinderWindow[aria-label=Calculator]').count(),0);
+          assert.match(await exhibit.getByRole('region',{name:'窓を操作すると何が変わるか'}).textContent(), /前面: Read Me/);
+        } else if (id === 'math-022') {
+          await page.locator('#experiment').selectOption('bezier-loom');
+          const numeric = async selector => Number(await page.locator(selector).inputValue()) / 1000;
+          for (const [keyboard,point] of [['Home','0'],['End','3']]) {
+            await page.locator('#loom-control').selectOption(point);
+            const x = await numeric('#loom-x'), y = await numeric('#loom-y');
+            await page.locator('#loom-t').press(keyboard);
+            assert.equal(await page.locator('#loom-position').textContent(), `B(t) の位置：横 ${x.toFixed(3)}、縦 ${y.toFixed(3)}`);
+          }
+          const lesson = await page.locator('#loom-lesson').textContent();
+          await page.locator('#loom-stage').selectOption('2');
+          assert.notEqual(await page.locator('#loom-lesson').textContent(),lesson);
+        } else {
+          await page.locator('#experiment').selectOption('circle-inversion');
+          for (const [state,shape] of [['outside','円'],['boundary','直線'],['inside','円']]) {
+            await page.locator('#inversion-preset').selectOption(state);
+            assert.ok((await page.locator('#inversion-result').textContent()).startsWith('反転像：' + shape));
+          }
+          await page.locator('#inversion-preset').selectOption('boundary');
+          const d = Number(await page.locator('#inversion-distance').inputValue()) / 100;
+          assert.equal(await page.locator('#inversion-result').textContent(), '反転像：直線 x = ' + (1/(2*d)).toFixed(3));
+        }
+        await back(item);
+        const fields = page.locator('[data-observation]');
+        assert.equal(await fields.count(),2);
+        assert.equal(await button('PASS').isDisabled(),true);
+        if (id === 'apple') {
+          assert.match(await page.locator('#observation-reference').textContent(), /Apple Iの構成/);
+          await page.locator('#attempt').selectOption('2');
+          assert.equal(await page.locator('#operable').isDisabled(),true);
+          assert.match(await page.locator('#observation-reference').textContent(), /Apple Iでの入力/);
+          await page.locator('#attempt').selectOption('1');
+        }
+        await page.locator('#operable').check();
+        await fields.nth(0).selectOption('match');
+        assert.equal(await button('PASS').isDisabled(),true);
+        await fields.nth(1).selectOption('mismatch');
+        assert.equal(await button('FAIL').isDisabled(),true);
+        await page.locator('#note').fill('合成故障対照：二つ目の観察欄だけ不一致');
+        assert.equal(await button('FAIL').isEnabled(),true);
+        assert.equal(await button('PASS').isDisabled(),true);
+        await button('観察を取り消す').click();
+        assert.equal(await fields.nth(0).inputValue(),'unseen');
+        assert.equal(await button('FAIL').isDisabled(),true);
+        await page.locator('#operable').check();
+        for (const field of await fields.all()) await field.selectOption('match');
+        assert.equal(await button('PASS').isEnabled(),true);
+        await button('PASS').click();
+        assert.match(await page.locator('#current-result').textContent(), /PASS/);
+        await page.reload();
+        await page.locator('#attempt').selectOption('1'); // other pending trials can be the default
+        assert.equal(await page.locator('#operable').isDisabled(),true);
+        assert.match(await page.locator('#current-result').textContent(), /PASS/);
+        const native = await page.evaluate(key => JSON.parse(localStorage.getItem(key)),key);
+        const event = native.sessions[native.current].observations.at(-1);
+        assert.deepEqual([event.event,event.item,event.attempt,event.readings],['owner-observation-v1',item,item+':1',['match','match']]);
+        if (engine === 'chromium' && id === 'apple') {
+          await page.setViewportSize({width:390,height:844});
+          assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+          await page.screenshot({path: join(proof,'P01-observation-mobile.png'),animations:'disabled',fullPage:true});
+          await page.setViewportSize({width:1280,height:920});
+          await page.screenshot({path: join(proof,'P01-observation-PC.png'),animations:'disabled',fullPage:true});
+        }
+        log(engine, 'guided-positive-and-negative-' + item);
+      }
       await page.evaluate(key => localStorage.setItem(key, '{"schema":1,"current":"broken","sessions":{}}'), key);
       await page.reload();
       await page.getByRole('heading', { name: '試験結果の保存を確認できません' }).waitFor();

@@ -41,6 +41,8 @@ jobs:
           node tools/iphone-portal/build.mjs work/iphone-portal/dist 2>&1 | tee work/iphone-portal/evidence/build.log
       - name: Exercise the site and fault controls in Chromium and WebKit
         run: |
+          set -o pipefail
+          node --test tools/iphone-portal/tests/*.test.mjs | tee work/iphone-portal/evidence/unit.log
           export PORTAL_PLAYWRIGHT="$RUNNER_TEMP/portal-tools/node_modules/playwright"
           node tools/iphone-portal/tests/browser.mjs work/iphone-portal/dist work/iphone-portal/evidence 2>&1 | tee work/iphone-portal/evidence/browser.log
           python -c 'import importlib.util, pathlib; p=pathlib.Path("tools/iphone-portal/serve.py"); s=importlib.util.spec_from_file_location("server",p); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); print(m.verify(pathlib.Path("work/iphone-portal/dist").resolve()).decode())' | tee work/iphone-portal/evidence/file-verification.json
