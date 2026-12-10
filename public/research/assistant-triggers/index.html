@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>介入トリガー比較室 — Loading Museum</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#081925;color:#f1f8fb;font:16px/1.55 system-ui,sans-serif}main{max-width:67rem;margin:auto;padding:clamp(1rem,5vw,3rem)}h1{line-height:1.1;font-size:clamp(2rem,5vw,3.2rem);margin:.1rem 0 .75rem}h2{font-size:1.25rem;margin:0 0 .6rem}p{margin:.25rem 0 .8rem}small{color:#a9dcd9}fieldset,section{border:1px solid #487280;border-radius:1rem;background:#102936;padding:1rem;margin:1rem 0}legend{color:#c0e8ec;padding:0 .5rem;font-weight:700}.stack{display:flex;flex-wrap:wrap;gap:.45rem 1rem}.stack label{display:inline-flex;align-items:center;gap:.4rem;min-height:44px}.layout{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.layout>*{margin:0}button{background:#c5f3ef;color:#092b34;border:1px solid transparent;border-radius:.55rem;padding:.4rem .8rem;min-height:44px;font:inherit;font-weight:750}button.alt{background:#1e4759;color:#fff;border-color:#6992a2}.eyebrow{color:#84d9c9;letter-spacing:.1em;font-weight:750}.panel{min-height:7rem;padding:.75rem;border-radius:.55rem;background:#081925}.log{padding-left:1.3rem}.focus{color:#ffd78a}:focus-visible{outline:3px solid #ffd78a;outline-offset:3px}input{accent-color:#88e0cf}@media(max-width:730px){.layout{grid-template-columns:1fr}} [hidden]{display:none!important}
+</style>
+<body><main>
+<p class="eyebrow">LOADING MUSEUM / 研究試作・模擬イベント</p>
+<h1>呼ばれるまで待つ？</h1>
+<p>同じ操作に対して、案内を出す条件だけを変えます。チェックした出来事は同時発生として扱います。実際の入力、閲覧履歴、個人情報は読み取らず、外部に送信しません。</p>
+<fieldset id="mode"><legend>介入モード</legend><div class="stack">
+<label><input type="radio" name="mode" value="manual" checked>呼び出しのみ（既定）</label>
+<label><input type="radio" name="mode" value="gentle">控えめ（間隔15秒）</label>
+<label><input type="radio" name="mode" value="historical">積極（間隔3秒・歴史比較）</label>
+</div><small>積極モードは歴史的Office Assistantを比較するための再構成です。実機の判定・待機時間・素材は再現していません。</small></fieldset>
+<fieldset><legend>同時に送る模擬イベント</legend><div id="events" class="stack"></div><div class="stack"><label><input id="busy" type="checkbox">作業中</label><label><input id="hide" type="checkbox">案内を非表示</label></div>
+<div class="stack"><button id="send">選んだ出来事を送る</button><button class="alt" id="tick">時計を +5 秒</button><button class="alt" id="reset">試行を初期化</button></div></fieldset>
+<div class="layout"><section><h2>案内カード</h2><div class="panel" id="caption" role="status">案内はまだありません。</div><p><small>判断と文面は別です。会話アダプターは固定文のみで、操作権限はありません。</small></p></section>
+<section><h2>判断記録 <small id="clock">0秒</small></h2><ol id="log" class="log" aria-label="最新の判断記録"></ol></section></div>
+</main><script type="module" src="view.mjs"></script></body></html>
+
