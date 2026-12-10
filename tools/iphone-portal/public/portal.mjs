@@ -1,3 +1,4 @@
+import { draftPrefix, draftScope, importedSession, listDrafts, persistDraft, readDraft } from './persistence.mjs';
 import { observationCard, observationGrade, observationRevision } from './observation-guide.mjs';
 import { a03Grade, a03Head, a03Tree, a03Rules } from './bitblt-guide.mjs';
 import { active, blankSession, casesFor, csv, identity, readState, record, rowsFor, slot, summary, validateManifest, versionFor } from './state.mjs';
@@ -11,8 +12,10 @@ let receipts;
 let state;
 let raw;
 let problem;
+let storageUnavailable = false;
 let filter = '';
 let generation = 0;
+const draftWriter = blankSession().id;
 
 const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const current = () => state.sessions[state.current];
@@ -26,15 +29,15 @@ const metadata = t => `<details><summary>固定版の詳細</summary>${t.reposit
 const back = '<a class="action" href="#">試験対象一覧</a>';
 
 function save(change) {
-  if (problem) return false;
+  if (problem || storageUnavailable) {
+    show('この操作は保存できません。入力をJSONへ退避してください。');
+    return false;
+  }
   const next = structuredClone(state);
   try {
     const latest = localStorage.getItem(key);
     if (latest !== raw) {
-      state = readState(latest);
-      raw = latest;
-      show('別のタブで記録が変わりました。表示を更新しました。操作をもう一度行ってください。');
-      render();
+      show('別のタブで記録が変わりました。この操作は未保存です。入力の退避または下書き保存を確認してから、再読み込みしてください。');
       return false;
     }
     change(next.sessions[next.current], next);
@@ -45,7 +48,7 @@ function save(change) {
     state = next;
     return true;
   } catch {
-    show('この操作を保存できませんでした。端末の空き容量やブラウザ設定を確認してから再試行してください。');
+    show('この操作は保存できませんでした。保存済みとは確認できていません。入力を退避してから設定や空き容量を確認してください。');
     return false;
   }
 }
@@ -89,6 +92,11 @@ function list() {
       <button id="save-owner">端末情報を保存</button>
       <div class="row"><button id="make-report">日本語報告を表示</button><button id="json">JSONを出力</button><button id="csv">CSVを出力</button></div>
       <div id="report"></div>
+      <details><summary>JSONから記録を復元</summary>
+        <p>別セッションとして取り込みます。既存記録は置き換えません。異なる固定版の判定は現行版に引き継ぎません。</p>
+        <label>試験結果JSON<input id="restore-json" type="file" accept=".json,application/json"></label>
+        <button id="restore">別セッションへ復元</button>
+      </details>
       <details><summary>セッションの管理</summary>
         <p>以前のセッションや固定版の履歴はJSONで確認できます。</p>
         <label>セッション<select id="session">${Object.values(state.sessions).map(s => `<option value="${s.id}" ${s.id === state.current ? 'selected' : ''}>${escape(s.createdAt)} · ${s.id.slice(0, 8)}</option>`).join('')}</select></label>
@@ -131,6 +139,24 @@ function list() {
     schema: 1, sessionId: state.current, browserReported: browser, ownerReported: current().owner,
     summary: summary(rowsFor(state, manifest)), rows: rowsFor(state, manifest), sessions: state.sessions
   }, null, 2), 'application/json');
+  document.querySelector('#restore').onclick = async () => {
+    const file = document.querySelector('#restore-json').files[0];
+    const opening = generation;
+    if (!file) return show('復元するJSONを選んでください。');
+    try {
+      if (file.size > 5 * 1024 * 1024) throw Error('JSONが大きすぎます。');
+      const imported = importedSession(await file.text());
+      if (opening !== generation) return;
+      if (save((session, next) => {
+        if (Object.hasOwn(next.sessions, imported.id)) throw Error('セッションIDが重複しました。');
+        next.sessions[imported.id] = imported;
+        next.current = imported.id;
+      })) {
+        list();
+        show('別セッションへ復元しました。異なる固定版の結果は履歴だけに残ります。');
+      }
+    } catch { if (opening === generation) show('復元できません。JSONの形式とサイズを確認してください。既存記録は変更していません。'); }
+  };
   document.querySelector('#csv').onclick = () => download(`loading-museum-${state.current}.csv`, csv(rowsFor(state, manifest)), 'text/csv;charset=utf-8');
   document.querySelector('#switch').onclick = () => {
     const id = document.querySelector('#session').value;
@@ -258,6 +284,11 @@ function caseView(target, item, items) {
       `<label>${escape(check)}<select data-observation="${n}"><option value="unseen">未観察・判断できない</option><option value="match">一致</option><option value="mismatch">具体的な不一致</option></select></label>`).join('')}</fieldset>
       <p id="observation-judgment" role="status"></p><p class="muted">観察は人が行います。ポータルは選択内容だけを照合し、展示の画面や物理入力を自動判定しません。不一致時は実際の表示を備考に記録してください。</p><button id="discard-reading" type="button">観察を取り消す</button>` : ''}
     <label>備考<textarea id="note" rows="3" maxlength="4000"></textarea></label>
+    <p id="draft-status" role="status">下書きなし。判定はボタンを押すまで保存しません。</p>
+    <div class="row"><label>復元する下書き<select id="draft-candidates"><option value="">候補なし</option></select></label>
+    <button id="restore-draft" type="button">下書きを復元</button><button id="discard-draft" type="button">選んだ下書きを削除</button></div>
+    <div class="row"><button id="export-draft" type="button">入力をJSONに退避</button>
+    <label>同じ試行の退避ファイルを開く<input id="import-draft" type="file" accept=".json,application/json"></label></div>
     <div class="row"><button data-result="PASS" class="primary" disabled>PASS</button><button data-result="FAIL" class="fail">FAIL</button><button data-result="UNKNOWN">判定不能</button></div>
     <details id="history"><summary>変更履歴</summary><ul></ul></details></section>
     <nav aria-label="試験項目の移動" class="row">${index ? `<a class="action" href="${pathFor(target, items[index - 1])}">前の試験</a>` : ''}
@@ -274,6 +305,86 @@ function caseView(target, item, items) {
   const fields = [...root.querySelectorAll('[data-observation]')];
   const readings = () => fields.map(field => field.value);
   const grade = () => observation ? observationGrade({ visit: launched(), initial: confirm.checked, checks: observation.checks, answers: readings() }) : a03Grade({ expected: selected()?.expected, visit: launched(), initial: confirm.checked, observation: reading.value });
+  const draftStatus = document.querySelector('#draft-status');
+  const picker = document.querySelector('#draft-candidates');
+  const scope = () => draftScope(state.current, target, number());
+  const draftKey = () => draftPrefix + scope() + draftWriter;
+  let candidates = [];
+  let hasInput = false;
+  const status = text => { draftStatus.textContent = text; };
+  const draftData = () => ({
+    schema: 1, at: new Date().toISOString(), note: note.value,
+    reading: reading?.value ?? '', answers: readings(), confirmed: confirm.checked,
+    launchAt: guided ? launched() ?? '' : active(state, target)?.visits[item[0]] ?? '',
+  });
+  function refreshDrafts() {
+    const prior = picker.value;
+    try {
+      candidates = listDrafts(localStorage, scope(), fields.length);
+      picker.replaceChildren(new Option(candidates.length ? '選択してください' : '候補なし', ''));
+      for (const candidate of candidates) {
+        const display = new Date(candidate.data.at).toLocaleString('ja-JP');
+        const excerpt = candidate.data.note.slice(0, 24);
+        picker.append(new Option(display + (excerpt ? ' · ' + excerpt : '') + ' · ' + candidate.key.slice(-6), candidate.key));
+      }
+      if (candidates.some(candidate => candidate.key === prior)) picker.value = prior;
+    } catch {
+      candidates = [];
+      picker.replaceChildren(new Option('保存領域を利用できません', ''));
+      status('ブラウザーに下書きを保存・復元できません。入力をJSONに退避できます。');
+    }
+  }
+  function saveDraft() {
+    hasInput = true;
+    try {
+      persistDraft(localStorage, draftKey(), draftData());
+      refreshDrafts();
+      status('下書きを端末に保存しました。判定は未確定です。');
+    } catch { status('下書きは未保存です。この画面を離れる前に「入力をJSONに退避」を使ってください。'); }
+  }
+  function restoreDraft(data) {
+    const visit = draftData().launchAt;
+    note.value = data.note;
+    if (reading) reading.value = data.reading;
+    fields.forEach((field, index) => { field.value = data.answers[index]; });
+    // A cleared or different visit must not inherit old launch confirmation.
+    confirm.checked = data.confirmed && visit !== '' && visit === data.launchAt;
+    updateJudgment();
+    saveDraft();
+  }
+  document.querySelector('#restore-draft').onclick = () => {
+    const chosen = candidates.find(candidate => candidate.key === picker.value);
+    if (!chosen) return status('復元する下書きを選んでください。');
+    if (hasInput && !window.confirm('現在の入力を、選んだ下書きで置き換えますか？')) return;
+    restoreDraft(chosen.data);
+  };
+  document.querySelector('#discard-draft').onclick = () => {
+    const chosen = candidates.find(candidate => candidate.key === picker.value);
+    if (!chosen || !window.confirm('選んだ下書きだけを削除しますか？判定記録は変わりません。')) return;
+    try {
+      localStorage.removeItem(chosen.key);
+      if (localStorage.getItem(chosen.key) !== null) throw Error('削除未確認');
+      refreshDrafts();
+      status('選んだ下書きを削除しました。判定記録は変更していません。');
+    } catch { status('下書きを削除できませんでした。'); }
+  };
+  document.querySelector('#export-draft').onclick = () => download('loading-museum-draft.json',
+    JSON.stringify({ schema: 1, version: identity(target), attempt: number(), draft: draftData() }, null, 2), 'application/json');
+  document.querySelector('#import-draft').onchange = async event => {
+    const file = event.currentTarget.files[0];
+    const opening = generation;
+    const savedScope = scope();
+    if (!file) return;
+    try {
+      if (file.size > 25 * 1024) throw Error('size');
+      const imported = JSON.parse(await file.text());
+      if (opening !== generation || savedScope !== scope()) return;
+      if (imported.schema !== 1 || imported.version !== identity(target) || imported.attempt !== number()) throw Error('version');
+      const draft = readDraft(JSON.stringify(imported.draft), fields.length);
+      if (hasInput && !window.confirm('現在の入力を、退避ファイルの下書きで置き換えますか？')) return;
+      restoreDraft({ ...draft, confirmed: false, launchAt: '' });
+    } catch { if (opening === generation && savedScope === scope()) status('このファイルは同じ固定版・同じ試行の下書きとして復元できません。'); }
+  };
   function updateJudgment() {
     if (!guided) { pass.disabled = !confirm.checked || !visited; return; }
     const result = grade();
@@ -315,19 +426,27 @@ function caseView(target, item, items) {
     }
     document.querySelector('#current-result').textContent = saved ? `現在の記録 ${saved.result} · ${new Date(saved.at).toLocaleString('ja-JP')}` : '現在の記録 NOT_TESTED';
     const edits = (active(state, target)?.history ?? []).filter(edit => edit.attempt === number());
-    document.querySelector('#history ul').innerHTML = edits.map(edit => `<li>${escape(new Date(edit.after.at).toLocaleString('ja-JP'))} · ${edit.before?.result ?? 'NOT_TESTED'} → ${edit.after.result} ${escape(edit.after.note)}</li>`).join('') || '<li>記録はありません。</li>';
+    document.querySelector('#history ul').innerHTML = edits.map(edit => `<li>${escape(new Date(edit.after.at).toLocaleString('ja-JP'))} · ${escape(edit.before?.result ?? 'NOT_TESTED')} → ${escape(edit.after.result)} ${escape(edit.after.note)}</li>`).join('') || '<li>記録はありません。</li>';
   }
-  choose.onchange = attemptView;
-  confirm.onchange = updateJudgment;
-  if (pilot) {
-    reading.oninput = updateJudgment;
+  function resetAttempt() {
+    hasInput = false;
+    status('下書きなし。判定はボタンを押すまで保存しません。');
+    attemptView();
+    refreshDrafts();
+    if (candidates.length) status('この試行の下書きがあります。候補を選んで復元できます。');
   }
-  if (observation) {
-    for (const field of fields) field.onchange = updateJudgment;
-    note.oninput = updateJudgment;
-  }
-  if (guided) document.querySelector('#discard-reading').onclick = () => { attemptView(); show('未保存の観察を破棄しました。'); };
-  attemptView();
+  function inputChanged() { updateJudgment(); saveDraft(); }
+  choose.onchange = resetAttempt;
+  confirm.onchange = inputChanged;
+  if (reading) reading.oninput = inputChanged;
+  for (const field of fields) field.onchange = inputChanged;
+  note.oninput = inputChanged;
+  if (guided) document.querySelector('#discard-reading').onclick = () => {
+    try { localStorage.removeItem(draftKey()); } catch { /* optional local draft */ }
+    resetAttempt();
+    show('画面上の未確定入力を取り消しました。前の判定は変更していません。');
+  };
+  resetAttempt();
   for (const button of root.querySelectorAll('button[data-result]')) {
     button.onclick = () => {
       const result = button.dataset.result;
@@ -348,7 +467,8 @@ function caseView(target, item, items) {
         }
       })) return;
       choose.options[choose.selectedIndex].textContent = `${choose.value}回目 · ${result}`;
-      attemptView();
+      try { localStorage.removeItem(draftKey()); } catch { /* saved result remains authoritative */ }
+      resetAttempt();
       show(`${choose.value}回目を${result === 'UNKNOWN' ? '判定不能' : result}として保存しました。`);
     };
   }
@@ -361,6 +481,7 @@ function caseView(target, item, items) {
     try {
       await verify(target, url);
       if (opening !== generation || (guided && launchedSlot !== number())) return;
+      if (hasInput) saveDraft();
       if (!save(s => {
         const at = new Date().toISOString();
         const visits = versionFor(s, target).visits;
@@ -399,14 +520,29 @@ try {
   receipts = await fetchJSON('./probe-receipts.json').catch(() => null);
   try {
     raw = localStorage.getItem(key);
+  } catch { storageUnavailable = true; raw = null; }
+  try {
     state = readState(raw);
-    if (raw === null) save(() => {});
+    if (raw === null && !storageUnavailable) save(() => {});
   } catch (error) { problem = error; }
   render();
+  if (storageUnavailable) show('保存領域を使えないため、記録を確定できません。試行で入力をJSONへ退避できます。');
   window.addEventListener('hashchange', () => { show(''); render(); document.querySelector('main').focus(); });
+  window.addEventListener('storage', event => {
+    if (!problem && event.key === key && event.newValue !== raw) show('別のタブで記録が更新されました。入力を退避してから再読み込みしてください。');
+  });
   window.addEventListener('pageshow', event => {
-    if (event.persisted && !problem) {
-      try { raw = localStorage.getItem(key); state = readState(raw); }
+    if (event.persisted && !problem && !storageUnavailable) {
+      try {
+        const served = localStorage.getItem(key);
+        if (served !== raw && root.querySelector('#note')) {
+          show('別のタブで記録が更新されました。入力を退避してから再読み込みしてください。');
+          return;
+        }
+        if (served === raw) return;
+        raw = served;
+        state = readState(raw);
+      }
       catch (error) { problem = error; }
       render();
     }
