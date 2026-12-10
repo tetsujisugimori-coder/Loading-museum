@@ -1085,6 +1085,16 @@ h2 {
     opacity 150ms ease;
 }
 
+/* The Macintosh room contains live drag targets. Interpolating the grid track
+   while focus scrolls into the room can move those targets between hit tests
+   on narrow WPE WebKit. Keep the fade, but settle geometry immediately. */
+#macintosh-birth-room-panel {
+  transition-property: opacity, visibility;
+}
+#macintosh-birth-room-panel[data-open="true"] {
+  transition-property: opacity;
+}
+
 .roomPanelInner {
   min-height: 0;
   overflow: hidden;
