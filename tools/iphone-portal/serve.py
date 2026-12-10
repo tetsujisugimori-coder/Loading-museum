@@ -2,6 +2,7 @@
 import argparse
 from functools import partial
 import hashlib
+import ipaddress
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
 import mimetypes
@@ -89,7 +90,19 @@ if __name__ == "__main__":
     parser.add_argument("root", type=Path)
     parser.add_argument("--bind", default="127.0.0.1")
     parser.add_argument("--port", default=8765, type=int)
+    parser.add_argument("--ask-lan", action="store_true", help="ask for a trusted private IPv4 address")
     options = parser.parse_args()
+    if options.ask_lan:
+        options.bind = input("PC private IPv4 (see ipconfig): ").strip()
+    try:
+        address = ipaddress.IPv4Address(options.bind)
+    except ipaddress.AddressValueError:
+        parser.error("Use 127.0.0.1 or a private IPv4 address from ipconfig.")
+    private_ranges = ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16")
+    if str(address) != "127.0.0.1" and not any(address in ipaddress.ip_network(net) for net in private_ranges):
+        parser.error("LAN verification accepts private IPv4 only; public and wildcard bind are blocked.")
+    if not 1024 <= options.port <= 65535:
+        parser.error("Use a port from 1024 to 65535.")
     root = options.root.resolve()
     binding = verify(root)
     mimetypes.add_type("text/javascript", ".mjs")

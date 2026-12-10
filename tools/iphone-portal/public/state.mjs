@@ -1,6 +1,13 @@
 export const verdicts = ['PASS', 'FAIL', 'UNKNOWN'];
 const sha = /^[a-f0-9]{40}$/;
 const digest = /^[a-f0-9]{64}$/;
+const sessionId = /^[a-f0-9]{24}$/;
+const trialId = /^[A-Z][A-Z0-9]+:[1-9]\d*$/;
+const visitId = /^[A-Z][A-Z0-9]+(?::[1-9]\d*)?$/;
+const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+const timestamp = value => typeof value === 'string' && Number.isFinite(Date.parse(value));
+const savedResult = value => object(value) && verdicts.includes(value.result) &&
+  typeof value.note === 'string' && value.note.length <= 4000 && timestamp(value.at);
 export const mathRepository = 'tetsujisugimori-coder/Math-Art-Lab';
 export const identity = target => [target.repository, target.pr, target.head, target.tree, target.manifestHash].filter(value => value !== undefined).join(':');
 export const mountPrefix = target => `fixed/${target.id}-${target.head}/${target.repository === mathRepository ? 'Math-Art-Lab' : 'Loading-museum'}`;
@@ -41,16 +48,30 @@ export function readState(raw) {
     return { schema: 1, current: session.id, sessions: { [session.id]: session } };
   }
   const state = JSON.parse(raw);
-  if (state?.schema !== 1 || !state.sessions?.[state.current]) throw Error('保存形式が不正です。');
+  if (state?.schema !== 1 || !object(state.sessions) || !sessionId.test(state.current)
+      || !Object.hasOwn(state.sessions, state.current)) throw Error('保存形式が不正です。');
   for (const [id, session] of Object.entries(state.sessions)) {
-    if (!/^[a-f0-9]{24}$/.test(id) || id !== session.id || typeof session.last !== 'string' || !session.versions ||
-        !Array.isArray(session.observations) || ['device', 'ios'].some(key => typeof session.owner?.[key] !== 'string')) throw Error('セッションが破損しています。');
+    if (!object(session) || !sessionId.test(id) || id !== session.id || !timestamp(session.createdAt)
+      || typeof session.last !== 'string' || !object(session.versions)
+      || !Array.isArray(session.observations) || ['device', 'ios'].some(key => typeof session.owner?.[key] !== 'string' || session.owner[key].length > 100)) throw Error('セッションが破損しています。');
     for (const [key, version] of Object.entries(session.versions)) {
-      if (identity(version.target) !== key || !Array.isArray(version.history) || !version.results || !version.visits) throw Error('試験版の記録が破損しています。');
+      const target = version?.target;
+      if (!object(target) || !/^[a-z][a-z0-9-]*$/.test(target.id) || !Number.isInteger(target.pr)
+        || (target.repository !== undefined && target.repository !== mathRepository)
+        || !sha.test(target.head) || !sha.test(target.tree) || !digest.test(target.manifestHash)
+        || identity(target) !== key || !Array.isArray(version.history) || !object(version.results) || !object(version.visits)) throw Error('試験版の記録が破損しています。');
+      const last = new Map();
+      for (const edit of version.history) {
+        if (!trialId.test(edit?.attempt) || !savedResult(edit?.after)
+          || JSON.stringify(edit.before) !== JSON.stringify(last.get(edit.attempt) ?? null)) throw Error('変更履歴が破損しています。');
+        last.set(edit.attempt, edit.after);
+      }
+      if (last.size !== Object.keys(version.results).length) throw Error('結果と変更履歴が一致しません。');
       for (const [attempt, item] of Object.entries(version.results)) {
-        if (!/^[A-Z][A-Z0-9]+:[1-9]\d*$/.test(attempt) || !verdicts.includes(item.result) || typeof item.note !== 'string' || !Number.isFinite(Date.parse(item.at))) throw Error('結果の記録が破損しています。');
-        const lastEdit = version.history.findLast(edit => edit.attempt === attempt);
-        if (JSON.stringify(lastEdit?.after) !== JSON.stringify(item)) throw Error('結果と変更履歴が一致しません。');
+        if (!trialId.test(attempt) || !savedResult(item) || JSON.stringify(last.get(attempt)) !== JSON.stringify(item)) throw Error('結果と変更履歴が一致しません。');
+      }
+      for (const [visit, at] of Object.entries(version.visits)) {
+        if (!visitId.test(visit) || !timestamp(at)) throw Error('展示を開いた記録が破損しています。');
       }
     }
   }
