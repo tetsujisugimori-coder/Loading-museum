@@ -23,17 +23,17 @@ def inspect(page, width, engine):
     page.goto(url)
     check('no horizontal overflow', page.evaluate('document.documentElement.scrollWidth === innerWidth'))
     check('native one and many by default', state()==[['pickup','desk']])
-    page.get_by_text('チケットを確認',exact=True).click()
-    page.get_by_text('来館時間を決める',exact=True).click()
+    page.locator('#samples').get_by_text('チケットを確認',exact=True).click()
+    page.locator('#samples').get_by_text('来館時間を決める',exact=True).click()
     page.locator('input[value=locker]').focus()
     page.keyboard.press('Space')
     chosen=[['prep','ticket'],['prep','visit'],['pickup','locker']]
     check('checkbox multiple and radio keyboard selection', state()==chosen)
     check('partial indication from actual children', page.locator('#all').evaluate('e => !e.checked && e.indeterminate') and page.locator('#bulk-state').inner_text()=='一部選択')
-    page.get_by_text('発展型',exact=True).click()
-    page.get_by_text('実験型',exact=True).click()
+    page.locator('.style-field').get_by_text('発展型',exact=True).click()
+    page.locator('.style-field').get_by_text('実験型',exact=True).click()
     check('styling neutral, values preserved and named inputs remain', state()==chosen and page.locator('#lab').get_attribute('data-look')=='experiment' and page.locator('input[name=pickup][type=radio]').count()==3)
-    check('glyph shapes actually differ', page.get_by_text('チケットを確認',exact=True).locator('..').locator('.mark').evaluate("e => getComputedStyle(e).borderRadius")=='50%' and page.locator('input[value=desk] + .mark').evaluate("e => getComputedStyle(e).borderRadius")=='4px')
+    check('glyph shapes actually differ', page.locator('#samples').get_by_text('チケットを確認',exact=True).locator('..').locator('.mark').evaluate("e => getComputedStyle(e).borderRadius")=='50%' and page.locator('input[value=desk] + .mark').evaluate("e => getComputedStyle(e).borderRadius")=='4px')
     page.locator('input[value=locker]').focus()
     page.keyboard.press('ArrowRight')
     check('native radio ArrowRight remains exclusive', state()==[['prep','ticket'],['prep','visit'],['pickup','post']])
@@ -48,8 +48,8 @@ def inspect(page, width, engine):
     check('reset selection but not styling mode', state()==[['pickup','desk']] and page.locator('#lab').get_attribute('data-look')=='experiment')
     # Fault control: capture known-good FormData from genuine controls, then intentionally
     # break one name in the test DOM. The invariant must reject the fault.
-    page.get_by_text('チケットを確認',exact=True).click()
-    page.get_by_text('来館時間を決める',exact=True).click()
+    page.locator('#samples').get_by_text('チケットを確認',exact=True).click()
+    page.locator('#samples').get_by_text('来館時間を決める',exact=True).click()
     good=[['prep','ticket'],['prep','visit'],['pickup','desk']]
     require_current(good)
     page.locator('input[value=visit]').evaluate("e => e.name='wrong-name'")
@@ -59,10 +59,23 @@ def inspect(page, width, engine):
     page.locator('input[value=visit]').evaluate("e => e.name='prep'")
     check('fault control rejects broken field semantics', rejected and state()==good)
     if width < 500:
-        page.get_by_text('ロッカーで受け取る',exact=True).tap()
+        page.locator('#samples').get_by_text('ロッカーで受け取る',exact=True).tap()
         check('emulated touch tap targets label not hidden input', state()==[['prep','ticket'],['prep','visit'],['pickup','locker']])
     else:
-        page.get_by_text('ロッカーで受け取る',exact=True).click()
+        page.locator('#samples').get_by_text('ロッカーで受け取る',exact=True).click()
+    page.locator('details.live-compare summary').click()
+    cards=page.locator('.compare-look')
+    check('read-only three-way comparison matches fixed semantic selection',
+          cards.count()==3 and all(cards.nth(i).locator('.mark').evaluate_all(
+              "els => els.map(e => e.dataset.on)") == ['true','false','true','false','true','false']
+              for i in range(3)) and cards.locator('input').count()==0)
+    page.locator('#compare-rules').uncheck()
+    check('rule visibility changes without changing form state',
+          page.locator('.compare-look [data-rule]:visible').count()==0 and
+          state()==[['prep','ticket'],['prep','visit'],['pickup','locker']])
+    page.locator('#samples').get_by_text('館内マップを保存',exact=True).click()
+    check('revealed comparison live updates after new choice',
+          cards.locator('.mark[data-on=true]').count()==12)
     if engine=='chromium':
         if width == 1280:
             page.emulate_media(forced_colors='active')

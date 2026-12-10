@@ -18,6 +18,9 @@ fieldset{margin:0;padding:0;border:0;min-inline-size:0}legend{font-weight:750;ma
 .readout{font-size:.86rem;font-weight:700;border-top:1px solid var(--edge);margin:auto 0 0;padding-top:10px;color:var(--green)}fieldset .choice:last-child{margin-bottom:10px}
 .actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-top:10px;font-size:.86rem}.actions label{display:flex;gap:7px;align-items:center;min-height:44px}.actions input{accent-color:var(--green)}button{min-height:44px;padding:7px 13px;border:1px solid #84998b;border-radius:9px;background:var(--white);color:var(--ink);cursor:pointer}.hint{margin:0;color:var(--muted)}
 .compare summary,.recipe summary{font-weight:740;cursor:pointer;padding:9px 0;min-height:44px}.compare p,.recipe p{font-size:.91rem}code{word-break:break-word}pre{white-space:pre-wrap;background:#eef2e8;border:1px solid var(--edge);padding:12px;border-radius:8px;font-size:.8rem}.page-foot{font-size:.8rem;color:var(--muted);padding:9px 0 26px}
+.live-compare{margin:12px 0}.compare-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}.compare-look{padding:10px;border:1px solid var(--edge);border-radius:10px;min-width:0}.compare-look h3{font-size:.92rem;margin:0 0 8px}.compare-look p{display:flex;align-items:center;gap:7px;line-height:1.3;overflow-wrap:anywhere;min-height:38px;margin:0}.compare-look .mark{width:17px;height:17px;font-size:.75rem}.compare-look .mark[data-on=true]{background:var(--green);border-color:var(--green)}.compare-look:not([data-style=standard]) .mark[data-kind=check],.compare-look:not([data-style=experiment]) .mark[data-kind=single]{border-radius:50%}
+@media(max-width:460px){.compare-grid{grid-template-columns:1fr}}
+@media(forced-colors:active){.compare-look .mark{color:CanvasText;border-color:CanvasText}}
 @media(max-width:700px){.hero{grid-template-columns:1fr;gap:9px}.sample{padding-block:0}.labs{grid-template-columns:1fr;gap:0}.styles span{padding:7px 5px;align-items:flex-start;flex-direction:column;gap:1px;min-height:60px;height:100%}.styles input:checked+span::after{position:absolute;right:5px;bottom:4px}}
 @media(prefers-reduced-motion:reduce){[data-motion=on] .mark{transition:none}}
 @media(forced-colors:active){.styles input,.choice input,.bulk input{opacity:1;position:static;width:22px;height:22px;margin:0;flex:none}.styles label{display:flex;align-items:center;gap:2px}.styles input+span::after,.choice input+.mark,.bulk input+.mark{display:none}.styles input:focus-visible,.choice input:focus-visible,.bulk input:focus-visible{outline:2px solid Highlight;outline-offset:2px}}
@@ -44,7 +47,9 @@ fieldset{margin:0;padding:0;border:0;min-inline-size:0}legend{font-weight:750;ma
 <label class="choice"><input type="radio" name="pickup" value="locker"><span class="mark" aria-hidden="true"></span><span>ロッカーで受け取る</span></label>
 <label class="choice"><input type="radio" name="pickup" value="post"><span class="mark" aria-hidden="true"></span><span>郵送で受け取る</span></label>
 </fieldset><p class="readout" id="single-summary" aria-live="polite" aria-atomic="true">受取：受付</p></section></form>
-<section class="panel"><details class="compare"><summary>実務での選び分け</summary><p><b>標準型：</b>申込みなど初見・誤選択の負担が高い場面。四角いチェックと丸いラジオが一般的です。</p><p><b>発展型：</b>完了リストに丸いチェック。ただし同じ場面でラジオと並ぶなら「完了」と「どれか1つ」を文字でも区別します。</p><p><b>実験型：</b>ここだけ形と機能を交差させ、誤認が起きる理由を体験。重要な本番フォームには向きません。比較は観察のきっかけで、効果を測った利用者調査ではありません。</p></details><details class="recipe"><summary>実装のひな型（一括選択と部分状態）</summary><p>状態はネイティブの <code>input</code> に保有。装飾はCSSだけで切り替えます。一括欄は「0件／全件／中間」を件数から導き、別の記憶を持たせません。</p><pre><code>all.checked = checkedCount === itemCount;
+<section class="panel"><details class="compare live-compare"><summary>同じ選択を3案で見比べる</summary><p>下は操作欄の読み取り専用見本です。上で選ぶと、同じ選択のまま3案を比較できます。どちらの組が一択か、説明を隠して目印だけで見分けられるか試してください。</p>
+<label><input type="checkbox" id="compare-rules" checked> 選択ルールを見本に表示</label>
+<div id="compare-grid" class="compare-grid" aria-label="3案の比較見本"></div><p class="muted">画面の見比べは利用者の誤操作率を示す試験ではありません。</p></details><details class="compare"><summary>実務での選び分け</summary><p><b>標準型：</b>申込みなど初見・誤選択の負担が高い場面。四角いチェックと丸いラジオが一般的です。</p><p><b>発展型：</b>完了リストに丸いチェック。ただし同じ場面でラジオと並ぶなら「完了」と「どれか1つ」を文字でも区別します。</p><p><b>実験型：</b>ここだけ形と機能を交差させ、誤認が起きる理由を体験。重要な本番フォームには向きません。比較は観察のきっかけで、効果を測った利用者調査ではありません。</p></details><details class="recipe"><summary>実装のひな型（一括選択と部分状態）</summary><p>状態はネイティブの <code>input</code> に保有。装飾はCSSだけで切り替えます。一括欄は「0件／全件／中間」を件数から導き、別の記憶を持たせません。</p><pre><code>all.checked = checkedCount === itemCount;
 all.indeterminate = checkedCount &gt; 0 &amp;&amp; checkedCount &lt; itemCount;
 // 送信するのは各項目の name/value。all は補助UI。</code></pre><p>動きは既定OFFでOSの動き軽減を常に優先。強制色ではOSネイティブの目印に戻します。</p></details></section>
 <footer class="page-foot">Loading Museum / 開発候補・正式登録前。選択内容は送信・保存されません。</footer>
@@ -67,6 +72,49 @@ all.indeterminate = checkedCount &gt; 0 &amp;&amp; checkedCount &lt; itemCount;
     const el = document.getElementById(id);
     if (el.textContent !== value) el.textContent = value;
   };
+  const comparison = document.getElementById('compare-grid');
+  const compareRules = document.getElementById('compare-rules');
+  const rows = new Map();
+  for (const tab of tabs) {
+    const card = document.createElement('section');
+    card.className = 'compare-look'; card.dataset.style = tab.value;
+    const heading = document.createElement('h3');
+    heading.textContent = tab.parentElement.querySelector('strong').textContent;
+    card.append(heading);
+    const rowFor = [];
+    for (const selector of ['input[name=prep]', 'input[name=pickup]']) {
+      const rule = document.createElement('p');
+      rule.className = 'muted';
+      rule.textContent = selector.includes('prep') ? '複数可' : '一択';
+      rule.dataset.rule = '';
+      card.append(rule);
+      for (const input of form.querySelectorAll(selector)) {
+        const line = document.createElement('p');
+        const mark = document.createElement('span');
+        mark.className = 'mark';
+        mark.dataset.kind = input.type === 'checkbox' ? 'check' : 'single';
+        const label = document.createElement('span');
+        label.textContent = input.parentElement.lastElementChild.textContent;
+        line.append(mark, label);
+        card.append(line);
+        rowFor.push([input, mark]);
+      }
+    }
+    comparison.append(card);
+    rows.set(card, rowFor);
+  }
+  const syncComparison = () => {
+    for (const [card, rowFor] of rows) {
+      for (const rule of card.querySelectorAll('[data-rule]')) rule.style.display = compareRules.checked ? '' : 'none';
+      for (const [input, mark] of rowFor) {
+        mark.dataset.on = input.checked;
+        mark.textContent = input.checked ? (input.type === 'checkbox' ? '✓' : '•') : '';
+        mark.setAttribute('role', 'img');
+        mark.setAttribute('aria-label', input.checked ? '選択済み' : '未選択');
+      }
+    }
+  };
+  compareRules.addEventListener('change', syncComparison);
   const readout = () => {
     const count = items.filter(item => item.checked).length;
     const pickup = new FormData(form).get('pickup');
@@ -75,6 +123,7 @@ all.indeterminate = checkedCount &gt; 0 &amp;&amp; checkedCount &lt; itemCount;
     setText('bulk-state', all.indeterminate ? '一部選択' : all.checked ? '全件選択' : '未選択');
     setText('multi-summary', `準備：${count} / ${items.length} 件`);
     setText('single-summary', `受取：${names[pickup] || '未選択'}`);
+    syncComparison();
   };
   const view = () => {
     lab.dataset.look = [...tabs].find(tab => tab.checked)?.value || 'standard';
