@@ -1085,6 +1085,16 @@ h2 {
     opacity 150ms ease;
 }
 
+/* The Macintosh room contains live drag targets. Interpolating the grid track
+   while focus scrolls into the room can move those targets between hit tests
+   on narrow WPE WebKit. Keep the fade, but settle geometry immediately. */
+#macintosh-birth-room-panel {
+  transition-property: opacity, visibility;
+}
+#macintosh-birth-room-panel[data-open="true"] {
+  transition-property: opacity;
+}
+
 .roomPanelInner {
   min-height: 0;
   overflow: hidden;
@@ -5162,7 +5172,51 @@ footer {
 .macClassicScreen { position:relative; display:grid; min-height:126px; place-items:center; overflow:hidden; border:5px solid #222; background:#fff; color:#000; image-rendering:pixelated; }.macScreenOff { width:100%; height:100%; background:#111; }.macDiagnostic { font-size:8px; line-height:2; letter-spacing:.12em; text-align:center; }.macPixelFace { position:relative; display:block; width:46px; height:52px; border:3px solid #000; background:#fff; }.macPixelFace::before,.macPixelFace::after { position:absolute; top:17px; width:5px; height:7px; background:#000; content:""; }.macPixelFace::before { left:10px; }.macPixelFace::after { right:10px; }.macPixelFace i:first-child { position:absolute; top:0; left:50%; height:12px; border-left:3px solid #000; }.macPixelFace b { position:absolute; right:9px; bottom:10px; left:9px; height:8px; border-bottom:3px solid #000; }.macPixelFace[data-state="sad"] { background:#ddd; }.macPixelFace[data-state="sad"] b { bottom:5px; border-top:3px solid #000; border-bottom:0; }.macQuestionDisk { position:relative; display:block; width:58px; height:68px; border:3px solid #000; background:#fff; animation:mac-disk-blink 1.2s steps(1,end) infinite; }.macQuestionDisk b { position:absolute; top:-20px; left:-24px; font:700 30px/1 Arial,sans-serif; }.macQuestionDisk i { position:absolute; right:7px; bottom:7px; left:7px; height:18px; border-top:3px solid #000; }.macClassicScreen code { margin-top:8px; font-size:8px; }.macLoadLines { margin-top:6px; font-size:7px; letter-spacing:.12em; text-align:center; }.macDiskReading { display:grid; gap:8px; place-items:center; font-size:7px; letter-spacing:.12em; }.macStateMeaning { min-height:3.4em; margin:8px 0; font-size:9px; line-height:1.6; }.macStateMeaning strong { display:block; font-size:10px; }.macControlRow { display:flex; flex-wrap:wrap; gap:5px; align-items:center; }.macControlRow button { min-height:28px; padding:5px 7px; font-size:8px; }.macAuthenticBoot output { display:block; margin-top:7px; font-size:8px; }
 .macStatusComparison { display:grid; grid-template-columns:126px 1fr; gap:10px; align-items:center; }.macStatusComparison .macClassicScreen { min-height:116px; }.macStatusComparison p { margin:0; font-size:9px; line-height:1.65; }.macStatusComparison p strong { display:block; font-size:10px; }.macStatusComparison .macControlRow { grid-column:1/-1; }.macDiskWait .macClassicScreen { min-height:145px; }.macDiskWait p { margin:7px 0; font-size:9px; }.macDiskWait .macQuestionDisk { animation:mac-disk-blink 1.2s steps(1,end) infinite; }
 .macFinderSurface { position:relative; min-height:205px; overflow:hidden; border:2px solid #000; background:#fff; color:#000; font-family:Geneva,Arial,sans-serif; }.macFinderSurface[data-compact="true"] { min-height:0; height:100%; border:0; }.macFinderMenuBar { position:relative; z-index:6; display:flex; gap:8px; align-items:center; min-height:19px; padding:2px 5px; border-bottom:1px solid #000; background:#fff; font-size:7px; }.macFinderMenuBar button { min-height:14px!important; padding:0 3px!important; border:0!important; background:#fff!important; box-shadow:none!important; font-size:8px!important; }.macFinderMenuBar b { margin-right:auto; }.macAppleMenu { position:absolute; top:19px; left:2px; display:grid; width:105px; border:1px solid #000; background:#fff; }.macAppleMenu button { min-height:21px!important; border-bottom:1px solid #000!important; text-align:left; }.macDesktopField { position:relative; min-height:181px; background:repeating-linear-gradient(45deg,#fff 0 1px,#bbb 1px 2px,#fff 2px 3px); }.macFinderSurface[data-color="true"] .macDesktopField { background:#e6e6e6; }.macDesktopItem { position:relative; display:inline-grid; width:68px; min-height:68px!important; place-items:center; margin:9px 3px; border:0!important; background:transparent!important; box-shadow:none!important; }.macDesktopItem[aria-pressed="true"] .macIcon { filter:invert(1); }.macIcon { display:grid; place-items:center; width:48px; height:39px; color:#000; }.macIcon i { display:block; width:28px; height:24px; border:2px solid currentColor; background:#fff; }.macIcon b { margin-top:3px; padding:1px 2px; font-size:6px; font-weight:400; text-align:center; }.macIcon-folder i { height:19px; margin-top:5px; border-top-width:8px; }.macIcon-file i { width:21px; height:29px; }.macIcon-trash i { width:22px; height:28px; border-top:6px solid currentColor; }.macFinderSurface[data-color="true"] .macIcon-folder { color:#e0a300; }.macFinderSurface[data-color="true"] .macIcon-file { color:#2f6fa7; }.macFinderSurface[data-color="true"] .macIcon-trash { color:#555; }.macFinderSurface[data-color="true"] .macDesktopItem[aria-pressed="true"] .macIcon { filter:none; background:#000; color:#fff; }.macFinderStatus { position:absolute; z-index:5; right:4px; bottom:2px; font-size:6px; }.macFinderWindow { position:absolute; overflow:hidden; border:2px solid #000; background:#fff; color:#000; }.macFinderWindow[data-front="true"] { outline:1px solid #000; }.macFinderTitle { display:grid; grid-template-columns:15px 1fr; align-items:center; min-height:17px; border-bottom:2px solid #000; background:repeating-linear-gradient(0deg,#000 0 1px,#fff 1px 3px); cursor:move; }.macFinderTitle b { padding-right:15px; font-size:7px; text-align:center; }.macCloseBox { min-height:13px!important; width:13px; margin-left:2px; padding:0!important; border:1px solid #000!important; background:#fff!important; box-shadow:none!important; color:#000; font-size:8px!important; line-height:1; }.macFinderContents { padding:6px 17px 7px 7px; font-size:7px; line-height:1.5; }.macFinderContents p { margin:0; }.macScrollRail { position:absolute; top:19px; right:2px; bottom:15px; width:10px; border-left:1px solid #000; }.macScrollRail i { display:block; width:8px; height:22px; margin:8px 0 0 1px; border:1px solid #000; background:#fff; }.macGrowBox { position:absolute; right:1px; bottom:1px; width:13px; min-height:13px!important; padding:0!important; border:0!important; background:#fff!important; box-shadow:none!important; color:#000; font-size:10px!important; cursor:nwse-resize; }
-.macFinderExhibit .macFinderSurface,.macColorComparison .macFinderSurface { min-height:202px; }.macFinderExhibit>p,.macColorComparison>p { margin:7px 0 0; font-size:8px; line-height:1.6; }.macWindowExhibit { min-height:245px!important; background:repeating-linear-gradient(45deg,#fff 0 1px,#aaa 1px 2px,#fff 2px 3px)!important; }.macWindowExhibit>.macControlRow { position:absolute; bottom:4px; left:4px; }.macWindowExhibit>output { position:absolute; right:5px; bottom:8px; font-size:7px; }.macPointerExhibit { min-height:220px!important; touch-action:none!important; }.macPointerTarget { position:absolute; width:72px; min-height:28px!important; padding:3px!important; font-size:7px!important; touch-action:none; cursor:grab; }.macPointerTarget span { font-size:15px; }.macMouseSketch { position:absolute; top:12px; right:15px; width:23px; height:35px; border:2px solid #000; border-radius:50%; font-size:0; }.macMouseSketch::before { position:absolute; top:0; bottom:18px; left:50%; border-left:2px solid #000; content:""; }.macPointerExhibit p { position:absolute; right:12px; bottom:30px; left:12px; margin:0; font-size:8px; }.macPointerExhibit output { position:absolute; right:7px; bottom:7px; left:7px; border-top:1px solid #000; font-size:7px; }
+.macFinderExhibit .macFinderSurface,.macColorComparison .macFinderSurface { min-height:202px; }.macFinderExhibit>p,.macColorComparison>p { margin:7px 0 0; font-size:8px; line-height:1.6; }.roomCardMacintosh .macWindowExhibit {
+  height: 219px;
+  min-height: 219px;
+  padding: 0;
+  background: repeating-linear-gradient(45deg, #fff 0 1px, #aaa 1px 2px, #fff 2px 3px);
+}
+.macWindowExhibit .macFinderWindow { max-width: none; }
+.macWindowExhibit .macFinderTitle, .macWindowExhibit .macGrowBox {
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.macWindowExhibit .macFinderWindow[data-front="false"] .macFinderTitle { background: #eee; }
+.macWindowExhibit .macFinderTitle b { font-size: 10px; }
+.macWindowExhibit .macFinderContents { font-size: 11px; }
+.macWindowPreview {
+  position: absolute;
+  z-index: 4;
+  border: 2px dashed #111;
+  background: rgb(255 255 255 / 40%);
+  pointer-events: none;
+}
+.macWindowGuide {
+  --accent: #333;
+  --line: #777;
+  --guide-background: #fff;
+  margin-top: 10px;
+  font: .875rem/1.5 system-ui, sans-serif;
+}
+.macWindowGuide h5 { margin: 0; font-size: .95rem; }
+.macWindowActions, .macWindowActions > div { display: flex; flex-wrap: wrap; gap: 6px; }
+.macWindowActions { margin-top: 8px; }
+.macWindowActions button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px 8px;
+  border: 1px solid #333;
+  background: #fff;
+  color: #111;
+  font: .875rem/1.4 system-ui, sans-serif;
+}
+.macWindowActions button[aria-pressed="true"] { background: #333; color: #fff; }
+.macWindowActions button:disabled { opacity: .5; }
+.macWindowAid { margin: 8px 0 0; font: .875rem/1.5 system-ui, sans-serif; }
+.macPointerExhibit { min-height:220px!important; touch-action:none!important; }.macPointerTarget { position:absolute; width:72px; min-height:28px!important; padding:3px!important; font-size:7px!important; touch-action:none; cursor:grab; }.macPointerTarget span { font-size:15px; }.macMouseSketch { position:absolute; top:12px; right:15px; width:23px; height:35px; border:2px solid #000; border-radius:50%; font-size:0; }.macMouseSketch::before { position:absolute; top:0; bottom:18px; left:50%; border-left:2px solid #000; content:""; }.macPointerExhibit p { position:absolute; right:12px; bottom:30px; left:12px; margin:0; font-size:8px; }.macPointerExhibit output { position:absolute; right:7px; bottom:7px; left:7px; border-top:1px solid #000; font-size:7px; }
 .macScrollExhibit { display:grid; grid-template-columns:1fr 22px; gap:4px; }.macTextViewport { height:218px; overflow:hidden; border:1px solid #000; background:#fff; }.macTextViewport p { margin:0; padding:5px; border-bottom:1px solid #bbb; font-size:7px; transition:transform .12s; }.macClassicScrollbar { display:grid; grid-template-rows:23px 1fr 23px; border:1px solid #000; }.macClassicScrollbar button { min-height:21px!important; padding:0!important; box-shadow:none!important; }.macClassicScrollbar input { width:18px; writing-mode:vertical-lr; direction:rtl; accent-color:#000; }.macAccessoryExhibit .macClassicMenu { display:flex; border:1px solid #000; }.macAccessoryExhibit .macClassicMenu button { flex:1; border:0!important; border-right:1px solid #000!important; box-shadow:none!important; font-size:7px; }.macAccessoryExhibit section { display:grid; min-height:125px; place-items:center; margin-top:8px; border:1px solid #000; background:#fff; }.macAccessoryExhibit section b { font-size:10px; }.macPaintExhibit canvas { width:100%; height:185px; border:1px solid #000; background:#fff; cursor:crosshair; touch-action:none; }.macFontExhibit pre { min-height:104px; margin:8px 0; padding:9px; border:1px solid #000; background:#fff; font-size:13px; line-height:1.7; white-space:pre-wrap; }.macFontExhibit small { font-size:7px; line-height:1.5; }.macWriteRuler { padding:4px; border:1px solid #000; background:#fff; font-size:7px; }.macWriteExhibit>p { min-height:105px; margin:7px 0; padding:9px; border:1px solid #000; background:#fff; line-height:1.65; }.macWriteExhibit output { font-size:7px; }.macPixelDemo { grid-template-columns:155px 1fr!important; }.macPixelDemo>div { width:150px; }.macChoiceDemo output { border-radius:0; background:#fff; }.macMultiFinderExhibit { min-height:230px!important; }.macMultiFinderExhibit>.macFinderWindow { font-size:7px; }.macMultiFinderExhibit>output { position:absolute; right:6px; bottom:6px; left:6px; padding-top:4px; border-top:1px solid #000; font-size:7px; line-height:1.5; }.macBalloonDemo>div button { border-radius:0; }.macBalloonDemo output { border-radius:0; border:1px solid #000; }.macColorComparison>button { margin-top:7px; }.macTransitionDemo .macFinderSurface { height:87px; }.macTransitionDemo section { border-radius:0; }.macTransitionDemo .macFinderMenuBar,.macTransitionDemo .macDesktopField { font-size:5px; }.macTransitionDemo .macDesktopItem { width:40px; min-height:42px!important; margin:2px; }.macTransitionDemo .macIcon { transform:scale(.65); }.macTransitionDemo .macFinderStatus { display:none; }
 @keyframes mac-disk-blink { 0%,49% { opacity:1; } 50%,100% { opacity:0; } }
 @media (max-width:650px) { .macStatusComparison { grid-template-columns:1fr; }.macStatusComparison .macClassicScreen { min-height:120px; }.macFinderWindow { max-width:calc(100% - 4px); }.macPointerExhibit { min-height:235px!important; }.macPixelDemo { grid-template-columns:1fr!important; }.macPixelDemo>div { margin:auto; }.macFontExhibit pre { font-size:11px; }.macFinderMenuBar { gap:4px; font-size:6px; }.macFinderMenuBar span:nth-last-child(-n+2) { display:none; } }
