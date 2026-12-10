@@ -37,5 +37,77 @@
       "undo": "undo",
       "reset": "reset"
     }
+  },
+  {
+    "schemaVersion": "1.0",
+    "featureId": "loading-museum.selection.appearance",
+    "name": "Selection UI Lab — 選択を保ったまま形を比べる",
+    "purpose": "複数選択と排他選択の意味を変えずに、三つの表現を比較する。",
+    "target": "#113 元の固定展示（研究版）",
+    "conditions": [
+      "未公開の比較展示。ラベルと選択の仕組みを先に見る。",
+      "動きの比較は任意。"
+    ],
+    "steps": [
+      "来館準備の項目を一つ選び、一括選択欄が部分選択になることを確かめる。",
+      "受け取り先を変え、同時に二つは選ばれないことを確かめる。",
+      "標準型・発展型・実験型を切り替え、選択状態がそのままか比べる。"
+    ],
+    "input": "準備チェック項目、受け取り先、比較する表現",
+    "output": "複数選択、一括欄の状態、排他選択を同時に観察できる。",
+    "transition": "選択 → 表現の切替 → 選択は保持される。",
+    "errors": "形から意味を誤認した場合は、まずグループの見出しとラベルを読み直す。",
+    "recovery": "「選択を初期化」で元の試行へ戻る。",
+    "version": "eb17ef3a24d600f2f9593bad2e5ca5f13e723b36",
+    "source": "https://github.com/tetsujisugimori-coder/Loading-museum/blob/eb17ef3a24d600f2f9593bad2e5ca5f13e723b36/research/selection-ui-lab/selection-ui-lab.html",
+    "reviewDate": "2026-12-11",
+    "related": [
+      "loading-museum.spring-folders.timed-navigation"
+    ],
+    "permissions": "read-only-reference",
+    "sourcePath": "research/selection-ui-lab/selection-ui-lab.html",
+    "controls": {
+      "appearance": "look",
+      "multiple": "prep",
+      "single": "pickup",
+      "bulk": "all",
+      "reset": "reset"
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "featureId": "loading-museum.spring-folders.timed-navigation",
+    "name": "スプリング式フォルダー — 開くことと置くことを分ける",
+    "purpose": "移動対象の保持中だけ、待機を使って階層をたどる。",
+    "target": "#114 元の固定展示（研究版）",
+    "conditions": [
+      "表示された待機時間は展示用の値で、原版Finderの実測値ではない。",
+      "タップ・キーボードによる代替は現代的な補助。"
+    ],
+    "steps": [
+      "「展示原稿.txt を持つ」で開始する。",
+      "待機時間を選び、目的のフォルダーへ進む。開いた時点ではまだ移動していない。",
+      "位置を確かめ、現在の階層名を示す「…に置く」を選ぶ。"
+    ],
+    "input": "対象ファイル、待機時間、フォルダー、確定または取消",
+    "output": "フォルダー遷移と移動完了を別に観察できる。",
+    "transition": "未保持 → 保持 → 階層を開く → 置く／取消。",
+    "errors": "意図せず別の階層を開いたら、置く前に戻るか取消。",
+    "recovery": "「取り消す」または Escape で移動前に戻る。「初期化」は別の操作。",
+    "version": "722eedc21bc5688067382caa897244de67b23951",
+    "source": "https://github.com/tetsujisugimori-coder/Loading-museum/blob/722eedc21bc5688067382caa897244de67b23951/research/spring-loaded-folders/index.html",
+    "reviewDate": "2026-12-11",
+    "related": [
+      "loading-museum.selection.appearance"
+    ],
+    "permissions": "read-only-reference",
+    "sourcePath": "research/spring-loaded-folders/index.html",
+    "controls": {
+      "carry": "carry",
+      "cancel": "abort",
+      "wait": "delay",
+      "drop": "drop",
+      "reset": "reset"
+    }
   }
 ]

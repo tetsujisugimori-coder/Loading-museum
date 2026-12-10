@@ -55,3 +55,31 @@ test("pinned product has the reviewed control names, defaults and order",()=>{
   assert.match(item.recovery,/取り消す.*初期画面に戻す/);
   assert.ok(!item.steps.some(step=>/(自動|権限|実行許可)/u.test(step)));
 });
+
+function pinned(item){
+ return execFileSync("git",["show",item.version+":"+item.sourcePath],{encoding:"utf8"});
+}
+test("Selection source has three views on distinct native selection groups",()=>{
+ const item=original.find(r=>r.featureId.endsWith("selection.appearance")); const html=pinned(item);
+ for(const value of ["standard","round","experiment"]) assert.match(html,new RegExp('type="radio" name="look" value="'+value+'"'));
+ assert.match(html,/type="checkbox" name="prep"/); assert.match(html,/type="radio" name="pickup"/);
+ assert.match(html,/type="checkbox" id="all"/); assert.match(html,/id="reset" type="button">選択を初期化/);
+ assert.match(item.recovery,/選択を初期化/);
+});
+test("Spring source exposes carry and drop separately with nonhistorical delay and cancellation",()=>{
+ const item=original.find(r=>r.featureId.endsWith("spring-folders.timed-navigation")); const html=pinned(item);
+ assert.match(html,/id="carry"[^>]*type="button"/); assert.match(html,/id="drop" type="button" disabled/);
+ assert.match(html,/for="delay">待機時間を比較（展示用）/); assert.match(html,/id="abort" type="button" disabled>取り消す/);
+ assert.match(html,/e.key==='Escape'/); assert.match(item.recovery,/Escape/);
+});
+test("both projections retain existing ID and link two frozen comparison features without active capability",()=>{
+ const outputs=buildOutputs(original); const rows=JSON.parse(outputs["ai-reference.json"]);
+ assert.equal(rows.length,3);
+ for(const record of rows) {
+  assert.match(outputs["index.html"],new RegExp('id="'+record.featureId+'"'));
+  assert.equal(record.permissions,"read-only-reference");
+  assert.equal(record.controls,undefined);
+ }
+ assert.match(outputs["index.html"],/href="#loading-museum.selection.appearance"/);
+ assert.match(outputs["index.html"],/href="#loading-museum.spring-folders.timed-navigation"/);
+});

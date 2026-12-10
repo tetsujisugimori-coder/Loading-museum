@@ -10,6 +10,8 @@ const context = Object.freeze({
     sourcePath:"docs/historical-motion-collections/phase2/alto-bitblt/index.html",
     controls:Object.freeze({mode:"technical",panel:"technical-panel",form:"transfer",rule:"rule",submit:"矩形を転送",feedback:"analysis",undo:"undo",reset:"reset"}),
   }),
+  "loading-museum.selection.appearance": Object.freeze({version:"eb17ef3a24d600f2f9593bad2e5ca5f13e723b36", sourcePath:"research/selection-ui-lab/selection-ui-lab.html", controls:Object.freeze({"appearance":"look","multiple":"prep","single":"pickup","bulk":"all","reset":"reset"})}),
+  "loading-museum.spring-folders.timed-navigation": Object.freeze({version:"722eedc21bc5688067382caa897244de67b23951", sourcePath:"research/spring-loaded-folders/index.html", controls:Object.freeze({"carry":"carry","cancel":"abort","wait":"delay","drop":"drop","reset":"reset"})}),
 });
 const origin = "https://github.com/tetsujisugimori-coder/Loading-museum/blob/";
 const names = ["schemaVersion","featureId","name","purpose","target","conditions","steps","input","output","transition","errors","recovery","version","source","reviewDate","related","permissions","sourcePath","controls"].sort();
@@ -43,7 +45,7 @@ export function buildOutputs(records) {
   const source=validate(records);
   const publicData=source.map(({controls,sourcePath,...fields})=>fields);
   const json=JSON.stringify(publicData,null,2)+"\n";
-  const content=publicData.map(item=>`<article id="${html(item.featureId)}"><p class="eyebrow">操作リファレンス / 01</p><h2>${html(item.name)}</h2><p class="purpose">${html(item.purpose)}</p><div class="columns"><section><h3>操作の流れ</h3><ol>${listMarkup(item.steps)}</ol><h3>利用条件・制約</h3><ul>${listMarkup(item.conditions)}</ul></section><section><h3>入力から復旧まで</h3><dl>${meta("対象",item.target)}${meta("入力",item.input)}${meta("出力",item.output)}${meta("状態",item.transition)}${meta("エラー対処",item.errors)}${meta("取消・復旧",item.recovery)}${meta("関連機能",item.related.join("、")||"未登録")}</dl></section></div><footer><a href="${html(item.source)}">固定版の実装を見る</a><span>確認日 <time>${html(item.reviewDate)}</time></span><code>${html(item.featureId)}</code><code>${html(item.version)}</code></footer></article>`).join("");
+  const content=publicData.map((item, index)=>`<article id="${html(item.featureId)}"><p class="eyebrow">操作リファレンス / ${String(index+1).padStart(2,"0")}</p><h2>${html(item.name)}</h2><p class="purpose">${html(item.purpose)}</p><div class="columns"><section><h3>操作の流れ</h3><ol>${listMarkup(item.steps)}</ol><h3>利用条件・制約</h3><ul>${listMarkup(item.conditions)}</ul></section><section><h3>入力から復旧まで</h3><dl>${meta("対象",item.target)}${meta("入力",item.input)}${meta("出力",item.output)}${meta("状態",item.transition)}${meta("エラー対処",item.errors)}${meta("取消・復旧",item.recovery)}<div><dt>関連機能</dt><dd>${item.related.map(id=>`<a href="#${html(id)}">${html(publicData.find(a=>a.featureId===id).name)}</a>`).join("、")||"未登録"}</dd></div></dl></section></div><footer><a href="${html(item.source)}">固定版の実装を見る</a><span>確認日 <time>${html(item.reviewDate)}</time></span><code>${html(item.featureId)}</code><code>${html(item.version)}</code></footer></article>`).join("");
   return {
     "ai-reference.json":json,
     "index.html":`<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>人間とAIの共通手引き｜Loading Museum</title><style>
