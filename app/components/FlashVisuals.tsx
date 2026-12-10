@@ -285,7 +285,7 @@ function TimelineVisual({ active, reduced }: VisualProps) {
     <>
     <div className="flashVisual interactiveTimeline" data-running={active && playing && !reduced} role="group" aria-label="選択可能な12フレームのキーフレーム・タイムライン">
       <div className="timelineFrames">{Array.from({ length: 12 }, (_, frame) => <button key={frame} type="button" aria-current={currentFrame === frame ? "true" : undefined} onClick={() => { setCurrentFrame(frame); setPlaying(false); }}>{frame + 1}</button>)}</div>
-      <span className="timelineLinkedPlayhead" style={{ left: `${7 + currentFrame * 7.8}%` }} aria-hidden="true" />
+      <span className="timelineLinkedPlayhead" style={{ left: `${7 + currentFrame * 7.8}%`, pointerEvents: "none" }} aria-hidden="true" />
       <output>SELECTED FRAME {currentFrame + 1}</output>
       <div className="timelineControls"><button type="button" onClick={() => setPlaying((value) => !value)} aria-pressed={!playing}>{playing ? "一時停止" : "再生"}</button><button type="button" onClick={() => { setCurrentFrame(0); setPlaying(false); setLessonMode("interpolate"); }}>リセット</button></div>
     </div>
