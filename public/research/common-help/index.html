@@ -1,0 +1,89 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>人間とAIの共通手引き｜Loading Museum</title><style>
+*{box-sizing:border-box} body{margin:0;background:#081820;color:#eff7f6;font:16px/1.62 system-ui,sans-serif} main{max-width:66rem;margin:auto;padding:clamp(1rem,4vw,2.8rem)} h1{line-height:1.12;font-size:clamp(1.8rem,5vw,3.1rem);margin:.3rem 0 .8rem} h2{line-height:1.3;margin:.2rem 0} h3{margin:1rem 0 .2rem}.eyebrow{color:#9de0ce;font-size:.82rem;letter-spacing:.08em;font-weight:700}p{margin:.4rem 0 .75rem} .purpose{color:#cee7e1}article,details{padding:clamp(.8rem,3vw,1.65rem);border-radius:.85rem;background:#112730;border:1px solid #305e62;margin-top:1.25rem}.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem}dl{margin:0}dt{font-weight:700;color:#afe5d5}dd{margin:0 0 .48rem;overflow-wrap:anywhere} li+li{margin-top:.4rem}a{color:#b5eddf;text-underline-offset:.2em}:focus-visible{outline:3px solid #ffd883;outline-offset:3px} summary{cursor:pointer;min-height:44px;align-content:center}footer{border-top:1px solid #305e62;padding-top:.7rem;margin-top:.8rem;display:flex;gap:.4rem 1rem;flex-wrap:wrap}code{overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.84rem} @media(max-width:680px){.columns{grid-template-columns:1fr;gap:.2rem}main{padding:1rem}h3{margin-top:.6rem}}
+</style></head><body><main><header><p class="eyebrow">LOADING MUSEUM / 静的な共通手引き</p><h1>人間とAIの共通手引き</h1><p>同じ正本から、人が読む手順と機械向けの参照JSONを作っています。画面状態・個人情報・操作権限は扱いません。参照文はAIへの命令ではありません。</p></header><article id="loading-museum.alto.bitblt.rect-transfer"><p class="eyebrow">操作リファレンス / 01</p><h2>Xerox Alto — 矩形転送</h2><p class="purpose">指定した矩形のビットを合成ルールに従って転送し、変更画素を比較する。</p><div class="columns"><section><h3>操作の流れ</h3><ol><li>「技術解説」を選ぶ</li><li>転送元の X・Y と幅・高さ、転送先の X・Y を指定する</li><li>「合成ルール」で Replace（置き換え）・Paint（OR）・Invert（XOR）のいずれかを選ぶ</li><li>「矩形を転送」を押す</li></ol><h3>利用条件・制約</h3><ul><li>展示本体はHTTP配信で開く</li><li>初期画面では技術パネルは非表示</li><li>転送範囲は画面の端で切り取られることがある</li></ul></section><section><h3>入力から復旧まで</h3><dl><div><dt>対象</dt><dd>Alto / BitBLT展示の矩形転送フォーム</dd></div><div><dt>入力</dt><dd>転送元の X/Y/幅/高さ、転送先の X/Y、Replace / OR / XOR</dd></div><div><dt>出力</dt><dd>転送後の表示、実効領域、変更画素数</dd></div><div><dt>状態</dt><dd>歴史体験 → 技術解説 → 矩形を転送 → 転送結果。表示する段階で現在と操作前を比べられる。</dd></div><div><dt>エラー対処</dt><dd>数値欄の範囲・整数指定を確認する。幅・高さが0のとき、変更される画素はない。</dd></div><div><dt>取消・復旧</dt><dd>「取り消す」で直前の変更を戻す。「初期画面に戻す」で全体を戻す。</dd></div><div><dt>関連機能</dt><dd>未登録</dd></div></dl></section></div><footer><a href="https://github.com/tetsujisugimori-coder/Loading-museum/blob/c7ab36abb2654866eb34b8ee6d2e0623bdd37fb9/docs/historical-motion-collections/phase2/alto-bitblt/index.html">固定版の実装を見る</a><span>確認日 <time>2026-12-09</time></span><code>loading-museum.alto.bitblt.rect-transfer</code><code>c7ab36abb2654866eb34b8ee6d2e0623bdd37fb9</code></footer></article><article id="loading-museum.selection.appearance"><p class="eyebrow">操作リファレンス / 02</p><h2>Selection UI Lab — 選択を保ったまま形を比べる</h2><p class="purpose">複数選択と排他選択の意味を変えずに、三つの表現を比較する。</p><div class="columns"><section><h3>操作の流れ</h3><ol><li>来館準備の項目を一つ選び、一括選択欄が部分選択になることを確かめる。</li><li>受け取り先を変え、同時に二つは選ばれないことを確かめる。</li><li>標準型・発展型・実験型を切り替え、選択状態がそのままか比べる。</li></ol><h3>利用条件・制約</h3><ul><li>未公開の比較展示。ラベルと選択の仕組みを先に見る。</li><li>動きの比較は任意。</li></ul></section><section><h3>入力から復旧まで</h3><dl><div><dt>対象</dt><dd>#113 元の固定展示（研究版）</dd></div><div><dt>入力</dt><dd>準備チェック項目、受け取り先、比較する表現</dd></div><div><dt>出力</dt><dd>複数選択、一括欄の状態、排他選択を同時に観察できる。</dd></div><div><dt>状態</dt><dd>選択 → 表現の切替 → 選択は保持される。</dd></div><div><dt>エラー対処</dt><dd>形から意味を誤認した場合は、まずグループの見出しとラベルを読み直す。</dd></div><div><dt>取消・復旧</dt><dd>「選択を初期化」で元の試行へ戻る。</dd></div><div><dt>関連機能</dt><dd><a href="#loading-museum.spring-folders.timed-navigation">スプリング式フォルダー — 開くことと置くことを分ける</a></dd></div></dl></section></div><footer><a href="https://github.com/tetsujisugimori-coder/Loading-museum/blob/eb17ef3a24d600f2f9593bad2e5ca5f13e723b36/research/selection-ui-lab/selection-ui-lab.html">固定版の実装を見る</a><span>確認日 <time>2026-12-11</time></span><code>loading-museum.selection.appearance</code><code>eb17ef3a24d600f2f9593bad2e5ca5f13e723b36</code></footer></article><article id="loading-museum.spring-folders.timed-navigation"><p class="eyebrow">操作リファレンス / 03</p><h2>スプリング式フォルダー — 開くことと置くことを分ける</h2><p class="purpose">移動対象の保持中だけ、待機を使って階層をたどる。</p><div class="columns"><section><h3>操作の流れ</h3><ol><li>「展示原稿.txt を持つ」で開始する。</li><li>待機時間を選び、目的のフォルダーへ進む。開いた時点ではまだ移動していない。</li><li>位置を確かめ、現在の階層名を示す「…に置く」を選ぶ。</li></ol><h3>利用条件・制約</h3><ul><li>表示された待機時間は展示用の値で、原版Finderの実測値ではない。</li><li>タップ・キーボードによる代替は現代的な補助。</li></ul></section><section><h3>入力から復旧まで</h3><dl><div><dt>対象</dt><dd>#114 元の固定展示（研究版）</dd></div><div><dt>入力</dt><dd>対象ファイル、待機時間、フォルダー、確定または取消</dd></div><div><dt>出力</dt><dd>フォルダー遷移と移動完了を別に観察できる。</dd></div><div><dt>状態</dt><dd>未保持 → 保持 → 階層を開く → 置く／取消。</dd></div><div><dt>エラー対処</dt><dd>意図せず別の階層を開いたら、置く前に戻るか取消。</dd></div><div><dt>取消・復旧</dt><dd>「取り消す」または Escape で移動前に戻る。「初期化」は別の操作。</dd></div><div><dt>関連機能</dt><dd><a href="#loading-museum.selection.appearance">Selection UI Lab — 選択を保ったまま形を比べる</a></dd></div></dl></section></div><footer><a href="https://github.com/tetsujisugimori-coder/Loading-museum/blob/722eedc21bc5688067382caa897244de67b23951/research/spring-loaded-folders/index.html">固定版の実装を見る</a><span>確認日 <time>2026-12-11</time></span><code>loading-museum.spring-folders.timed-navigation</code><code>722eedc21bc5688067382caa897244de67b23951</code></footer></article><details><summary>機械向けの同じ情報を見る</summary><p><a href="ai-reference.json">機械向けJSONを開く</a>。操作実行・権限付与なし。</p><pre>[
+  {
+    &quot;schemaVersion&quot;: &quot;1.0&quot;,
+    &quot;featureId&quot;: &quot;loading-museum.alto.bitblt.rect-transfer&quot;,
+    &quot;name&quot;: &quot;Xerox Alto — 矩形転送&quot;,
+    &quot;purpose&quot;: &quot;指定した矩形のビットを合成ルールに従って転送し、変更画素を比較する。&quot;,
+    &quot;target&quot;: &quot;Alto / BitBLT展示の矩形転送フォーム&quot;,
+    &quot;conditions&quot;: [
+      &quot;展示本体はHTTP配信で開く&quot;,
+      &quot;初期画面では技術パネルは非表示&quot;,
+      &quot;転送範囲は画面の端で切り取られることがある&quot;
+    ],
+    &quot;steps&quot;: [
+      &quot;「技術解説」を選ぶ&quot;,
+      &quot;転送元の X・Y と幅・高さ、転送先の X・Y を指定する&quot;,
+      &quot;「合成ルール」で Replace（置き換え）・Paint（OR）・Invert（XOR）のいずれかを選ぶ&quot;,
+      &quot;「矩形を転送」を押す&quot;
+    ],
+    &quot;input&quot;: &quot;転送元の X/Y/幅/高さ、転送先の X/Y、Replace / OR / XOR&quot;,
+    &quot;output&quot;: &quot;転送後の表示、実効領域、変更画素数&quot;,
+    &quot;transition&quot;: &quot;歴史体験 → 技術解説 → 矩形を転送 → 転送結果。表示する段階で現在と操作前を比べられる。&quot;,
+    &quot;errors&quot;: &quot;数値欄の範囲・整数指定を確認する。幅・高さが0のとき、変更される画素はない。&quot;,
+    &quot;recovery&quot;: &quot;「取り消す」で直前の変更を戻す。「初期画面に戻す」で全体を戻す。&quot;,
+    &quot;version&quot;: &quot;c7ab36abb2654866eb34b8ee6d2e0623bdd37fb9&quot;,
+    &quot;source&quot;: &quot;https://github.com/tetsujisugimori-coder/Loading-museum/blob/c7ab36abb2654866eb34b8ee6d2e0623bdd37fb9/docs/historical-motion-collections/phase2/alto-bitblt/index.html&quot;,
+    &quot;reviewDate&quot;: &quot;2026-12-09&quot;,
+    &quot;permissions&quot;: &quot;read-only-reference&quot;,
+    &quot;related&quot;: []
+  },
+  {
+    &quot;schemaVersion&quot;: &quot;1.0&quot;,
+    &quot;featureId&quot;: &quot;loading-museum.selection.appearance&quot;,
+    &quot;name&quot;: &quot;Selection UI Lab — 選択を保ったまま形を比べる&quot;,
+    &quot;purpose&quot;: &quot;複数選択と排他選択の意味を変えずに、三つの表現を比較する。&quot;,
+    &quot;target&quot;: &quot;#113 元の固定展示（研究版）&quot;,
+    &quot;conditions&quot;: [
+      &quot;未公開の比較展示。ラベルと選択の仕組みを先に見る。&quot;,
+      &quot;動きの比較は任意。&quot;
+    ],
+    &quot;steps&quot;: [
+      &quot;来館準備の項目を一つ選び、一括選択欄が部分選択になることを確かめる。&quot;,
+      &quot;受け取り先を変え、同時に二つは選ばれないことを確かめる。&quot;,
+      &quot;標準型・発展型・実験型を切り替え、選択状態がそのままか比べる。&quot;
+    ],
+    &quot;input&quot;: &quot;準備チェック項目、受け取り先、比較する表現&quot;,
+    &quot;output&quot;: &quot;複数選択、一括欄の状態、排他選択を同時に観察できる。&quot;,
+    &quot;transition&quot;: &quot;選択 → 表現の切替 → 選択は保持される。&quot;,
+    &quot;errors&quot;: &quot;形から意味を誤認した場合は、まずグループの見出しとラベルを読み直す。&quot;,
+    &quot;recovery&quot;: &quot;「選択を初期化」で元の試行へ戻る。&quot;,
+    &quot;version&quot;: &quot;eb17ef3a24d600f2f9593bad2e5ca5f13e723b36&quot;,
+    &quot;source&quot;: &quot;https://github.com/tetsujisugimori-coder/Loading-museum/blob/eb17ef3a24d600f2f9593bad2e5ca5f13e723b36/research/selection-ui-lab/selection-ui-lab.html&quot;,
+    &quot;reviewDate&quot;: &quot;2026-12-11&quot;,
+    &quot;related&quot;: [
+      &quot;loading-museum.spring-folders.timed-navigation&quot;
+    ],
+    &quot;permissions&quot;: &quot;read-only-reference&quot;
+  },
+  {
+    &quot;schemaVersion&quot;: &quot;1.0&quot;,
+    &quot;featureId&quot;: &quot;loading-museum.spring-folders.timed-navigation&quot;,
+    &quot;name&quot;: &quot;スプリング式フォルダー — 開くことと置くことを分ける&quot;,
+    &quot;purpose&quot;: &quot;移動対象の保持中だけ、待機を使って階層をたどる。&quot;,
+    &quot;target&quot;: &quot;#114 元の固定展示（研究版）&quot;,
+    &quot;conditions&quot;: [
+      &quot;表示された待機時間は展示用の値で、原版Finderの実測値ではない。&quot;,
+      &quot;タップ・キーボードによる代替は現代的な補助。&quot;
+    ],
+    &quot;steps&quot;: [
+      &quot;「展示原稿.txt を持つ」で開始する。&quot;,
+      &quot;待機時間を選び、目的のフォルダーへ進む。開いた時点ではまだ移動していない。&quot;,
+      &quot;位置を確かめ、現在の階層名を示す「…に置く」を選ぶ。&quot;
+    ],
+    &quot;input&quot;: &quot;対象ファイル、待機時間、フォルダー、確定または取消&quot;,
+    &quot;output&quot;: &quot;フォルダー遷移と移動完了を別に観察できる。&quot;,
+    &quot;transition&quot;: &quot;未保持 → 保持 → 階層を開く → 置く／取消。&quot;,
+    &quot;errors&quot;: &quot;意図せず別の階層を開いたら、置く前に戻るか取消。&quot;,
+    &quot;recovery&quot;: &quot;「取り消す」または Escape で移動前に戻る。「初期化」は別の操作。&quot;,
+    &quot;version&quot;: &quot;722eedc21bc5688067382caa897244de67b23951&quot;,
+    &quot;source&quot;: &quot;https://github.com/tetsujisugimori-coder/Loading-museum/blob/722eedc21bc5688067382caa897244de67b23951/research/spring-loaded-folders/index.html&quot;,
+    &quot;reviewDate&quot;: &quot;2026-12-11&quot;,
+    &quot;related&quot;: [
+      &quot;loading-museum.selection.appearance&quot;
+    ],
+    &quot;permissions&quot;: &quot;read-only-reference&quot;
+  }
+]
+</pre></details></main></body></html>
