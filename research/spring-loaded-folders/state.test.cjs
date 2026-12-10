@@ -1,4 +1,8 @@
-const {test}=require('node:test'),a=require('node:assert/strict'),{create}=require('./state.js');
+const {test}=require('node:test'),a=require('node:assert/strict');
+const {readFileSync}=require('node:fs');
+const source=readFileSync(require.resolve('./state.js'),'utf8');
+const load=new Function('setTimeout', 'clearTimeout', 'module', source+'; return module.exports;');
+const {create}=load(setTimeout,clearTimeout,{});
 function fixture(){const queue=[];const m=create(()=>{},{after:(cb,ms)=>(queue.push({cb,ms}),queue.length-1),cancel:()=>{}});return {m,queue,fire:n=>queue[n].cb()}}
 test('open two folders then commit; opening does not move item',()=>{const {m,fire}=fixture();m.start();m.hover('studio');fire(0);m.hover('drafts');fire(1);a.deepEqual(m.snap().path,['root','studio','drafts']);a.equal(m.snap().dest,null);m.finish('drafts');a.deepEqual(m.snap().dest,['root','studio','drafts'])})
 test('late callback after leaving does not open old item',()=>{const {m,fire}=fixture();m.start();m.hover('archive');m.hover(null);fire(0);a.deepEqual(m.snap().path,['root']);a.equal(m.snap().phase,'carrying')})

@@ -8,6 +8,7 @@
 :root{color-scheme:light;--paper:#f2eee2;--ink:#242820;--muted:#555c50;--accent:#a63320;--gold:#f4ce75;--line:#d8cfb8;--box:#fffdf4}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,'Yu Gothic',sans-serif;line-height:1.65}main{max-width:1168px;margin:auto;padding:32px clamp(16px,4vw,46px) 56px}header{border-top:2px solid var(--ink);padding-top:12px}.eyebrow{font-weight:750;letter-spacing:.16em;font-size:.72rem;color:var(--accent);margin:0}.hero{display:flex;align-items:end;justify-content:space-between;gap:16px;padding:16px 0 26px}.hero h1{font-family:Georgia,'Yu Mincho',serif;font-size:clamp(3rem,8.5vw,7rem);letter-spacing:-.08em;line-height:1.05;margin:0;white-space:nowrap}.hero p{margin:0 0 2px;color:var(--muted);font-size:.94rem}.stage{display:grid;grid-template-columns:minmax(0,1.63fr) minmax(0,1fr);gap:18px}.lab,.aside{border:1px solid var(--line);background:var(--box);border-radius:14px;overflow:hidden;min-width:0}.bar{color:#fff;background:#30362d;padding:11px 16px;font-weight:700;letter-spacing:.06em;display:flex;align-items:center;gap:12px}.signal{width:.7em;height:.7em;background:var(--gold);border-radius:50%;flex:none}.body,.aside{padding:18px}.dock,.controls,.crumbs{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.dock{margin-bottom:18px}.bar .num{white-space:nowrap;margin-left:auto;letter-spacing:.15em;color:#eadfbc;font-size:.77em}.pill{color:var(--accent);font-weight:750;font-size:.77rem}.control-title{color:var(--muted);font-size:.82rem;display:block;margin-top:12px}.controls{margin-bottom:8px}button,select{font:inherit;-webkit-tap-highlight-color:transparent}button,select{color:var(--ink);background:white;border:1px solid #a39c89;border-radius:7px;padding:5px 10px;min-height:44px}button:not(:disabled){cursor:pointer}button:disabled{opacity:.48}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #104684;outline-offset:2px}.file{font-weight:750;background:#ecd7a3;border-color:#8e763f;touch-action:none;user-select:none}.file.dragging{background:#f0b56c}.crumbs{gap:4px;margin:7px 0;overflow-wrap:anywhere}.crumbs button{font-size:.84rem}.crumbs .current{font-weight:740;padding:0 6px}.folders:has(>p:only-child){min-height:50px;grid-template-columns:1fr}.folders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;min-height:112px}.folder{position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;min-height:105px;background:#f4efd9;border-color:#b9ad8d;overflow:hidden;overflow-wrap:anywhere}.folder::before{content:"";width:28px;height:19px;background:#deb458;border:1px solid #835f24;border-radius:2px 4px 4px 4px}.folder[aria-disabled=true]{opacity:1;cursor:default}.folder.target{background:#ffdf88;border-color:#835f24}.folder.target::after{content:"";height:4px;background:#8a3a1d;position:absolute;bottom:0;left:0;width:100%;transform-origin:left;animation:pace var(--delay) linear both}@keyframes pace{from{transform:scaleX(0)}to{transform:scaleX(1)}}.hold-note{font-size:.82rem;color:var(--muted);min-height:2rem;margin:8px 0}.drop{width:100%;background:#e4efdd;border-color:#829575;font-weight:720}.readout{margin:12px 0 0;border-left:4px solid var(--accent);padding:4px 10px;background:#f8ead9;font-size:.92rem;min-height:35px;overflow-wrap:anywhere}.aside h2{font-family:Georgia,'Yu Mincho',serif;font-size:1.7rem;line-height:1.2;letter-spacing:-.02em;margin:6px 0 10px}.aside p{font-size:.91rem;margin:7px 0 12px}.aside ol{margin:12px 0;padding-left:26px;font-size:.90rem}.aside li+li{margin-top:6px}.aside a{color:#87331f}.bottom{margin-top:22px;border-top:1px solid var(--line);padding-top:9px;color:var(--muted);font-size:.83rem}.mode{font-size:.78rem;color:var(--muted)}
 @media(max-width:740px){.stage{grid-template-columns:1fr}.hero{display:block}.hero p{margin-top:10px}.aside{padding:16px}.body{padding:12px}.folder{padding:4px}.folders{gap:6px}.hero{padding-bottom:18px}}
+body[data-motion=off] .folder.target::after{animation:none;transform:none}
 @media(prefers-reduced-motion:reduce){.folder.target::after{animation:none;transform:none}}
 </style>
 </head>
@@ -15,6 +16,10 @@
 <div class="stage"><section class="lab" aria-labelledby="lab-title"><div class="bar"><span class="signal" aria-hidden="true"></span><span id="lab-title">Spring-loaded Folders</span><span class="num">FINDER / 1997</span></div>
 <div class="body"><div class="dock"><button id="carry" class="file" type="button">▤  展示原稿.txt を持つ</button><button id="abort" type="button" disabled>取り消す</button><button id="reset" type="button">初期化</button></div>
 <label class="control-title" for="delay">待機時間を比較（展示用）</label><div class="controls"><select id="delay"><option value="300">0.30秒</option><option value="650" selected>0.65秒</option><option value="1100">1.10秒</option></select><span class="mode">短いほど速い。意図せず開きやすい。</span></div>
+<label class="control-title" for="approach">移動方法を比較</label><div class="controls">
+<select id="approach"><option value="timed">待って開く（Finderを参考）</option><option value="explicit">選んで開く（現代型）</option></select>
+<label><input id="show-motion" type="checkbox" checked> 待機バーの動き</label>
+</div><p id="approach-note" class="mode"></p>
 <nav class="crumbs" id="crumbs" aria-label="フォルダーの位置"></nav>
 <div class="folders" id="folders"></div>
 <p class="hold-note" id="instruction">マウスで原稿を押したままフォルダーへ。タップやEnterなら「持つ」→「開く」。ひとつ上へ戻るには階層名またはBackspace。</p>
@@ -24,12 +29,25 @@
 <aside class="aside"><p class="eyebrow">DESIGN ANATOMY</p><h2>「開く」と「置く」は別。</h2><ol><li><strong>待つ：</strong>対象だけにタイマーを付ける。</li><li><strong>開く：</strong>階層を移しても、まだファイルは動かさない。</li><li><strong>置く：</strong>離した場所または「この階層に置く」で確定。</li></ol>
 <p><strong>取消：</strong>対象外で離す、Esc、取り消しボタン。開いた階層も初期状態に戻ります。</p>
 <p><strong>史料：</strong><a href="https://www.savagetaylor.com/wp-content/uploads/documents/Apple_Directions/Apple_Directions_1997/Apple_Directions_06-97.pdf#page=3">Apple Directions（1997年6月、p.3）</a>と<a href="https://www.savagetaylor.com/wp-content/uploads/documents/Apple_Directions/Apple_Directions_1997/Apple_Directions_10-97.pdf#page=2">同10月号（p.2）</a>でMac OS 8の操作を確認。<a href="https://support.apple.com/en-bn/guide/mac-help/unac899/mac">現在のAppleの説明</a>にも継承されています。</p>
+<p><strong>Webへの応用：</strong>深い移動先へ連続操作で運ぶなら待機型、低頻度・狭い画面・誤開きを避けたい場面では明示型。ツリーでは同じ「展開と配置の分離」を保ちながら、パンくずやキーボードで親に戻れる設計が役立ちます。</p>
 <p><strong>再構成：</strong>待機秒数、階層表示、タップ・キーボード操作、動き軽減は現代Webの比較用。旧版Finderの初出をこれ以上さかのぼれるか、既定秒数・復帰の細部、原機での外観は未確認です。</p></aside></div>
 <div class="bottom">この展示は合成データだけを使います。実際のファイルは読み込まず、移動しません。</div>
 </main><script src="state.js"></script><script>
 const by=id=>document.getElementById(id), names={root:'収蔵庫',studio:'制作室',reference:'参考資料',archive:'アーカイブ',drafts:'草稿',delivery:'公開用',notes:'補遺',images:'画像'};
 const status=by('status'), carry=by('carry'), folders=by('folders'), drop=by('drop'), crumbs=by('crumbs');
 let gesture=null,suppressPointerClick=false,layout='';
+const approach=by('approach'), delayControl=by('delay'), motionControl=by('show-motion');
+const isTimed=()=>approach.value==='timed';
+function syncApproach(){
+ delayControl.disabled=!isTimed();motionControl.disabled=!isTimed();
+ document.body.dataset.motion=motionControl.checked?'on':'off';
+ by('approach-note').textContent=isTimed()
+   ?'押したまま対象に重ねると待機が始まります。タップ・Enterによる明示操作も利用できます。'
+   :'「持つ」→フォルダー名→「この階層に置く」。重ねるだけでは開かず、最後はボタンで確定します。';
+}
+approach.addEventListener('change',()=>{release();app.stop();syncApproach()});
+motionControl.addEventListener('change',syncApproach);
+
 const app=SpringState.create(render);
 function render(s){
  let current=s.path.at(-1), key=s.path.join('/')+':'+s.active;
@@ -49,7 +67,7 @@ function render(s){
 function firstFocus(){(folders.querySelector('button:not(:disabled)')||drop).focus({preventScroll:true})}
 function release(){if(!gesture)return;const id=gesture.id;gesture=null;if(carry.hasPointerCapture(id))carry.releasePointerCapture(id)}
 function targetAt(e){return document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-folder],#drop')??null}
-carry.addEventListener('pointerdown',e=>{suppressPointerClick=false;if(e.button!==0||e.pointerType!=='mouse')return;gesture={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false};carry.setPointerCapture(e.pointerId)});
+carry.addEventListener('pointerdown',e=>{suppressPointerClick=false;if(!isTimed()||e.button!==0||e.pointerType!=='mouse')return;gesture={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false};carry.setPointerCapture(e.pointerId)});
 carry.addEventListener('pointermove',e=>{if(!gesture||e.pointerId!==gesture.id)return;if(!gesture.moved && Math.hypot(e.clientX-gesture.x,e.clientY-gesture.y)<5)return;if(!gesture.moved){gesture.moved=true;app.start()}app.hover(targetAt(e)?.dataset.folder??null)});
 carry.addEventListener('pointerup',e=>{if(gesture?.id!==e.pointerId)return;const moved=gesture.moved;release();if(!moved)return;suppressPointerClick=true;const target=targetAt(e);if(target)app.finish(target.dataset.folder??app.snap().path.at(-1));else app.stop()});
 for(const type of ['pointercancel','lostpointercapture'])carry.addEventListener(type,()=>{if(!gesture)return;suppressPointerClick=gesture.moved;release();app.stop()});
@@ -60,5 +78,5 @@ by('reset').onclick=()=>{release();app.reset();carry.focus()};
 by('delay').onchange=e=>app.setDelay(Number(e.target.value));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&app.snap().active){e.preventDefault();if(gesture?.moved)suppressPointerClick=true;release();app.stop();carry.focus()}else if(e.key==='Backspace'&&app.snap().active&&e.target.tagName!=='SELECT'){e.preventDefault();app.back();firstFocus()}});
 window.addEventListener('blur',()=>{if(gesture){suppressPointerClick=gesture.moved;release();app.stop()}});
-render(app.snap());
+syncApproach();render(app.snap());
 </script></body></html>
