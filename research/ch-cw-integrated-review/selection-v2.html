@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selection研究室 | Loading Museum</title>
+<style>
+body{margin:0;color:#172c26;background:#f5f7f3;font:1rem/1.6 system-ui,sans-serif}main{box-sizing:border-box;max-width:56rem;margin:auto;padding:1rem}button,select{font:inherit;color:inherit}button{padding:.35rem .6rem}p{margin-block:.5em}
+#selection .selection-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem .75rem;
+  align-items: end;
+  margin-block: .7rem;
+}
+#selection .selection-controls label {
+  display: grid;
+  gap: .2rem;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+#selection .selection-controls select,
+#selection button,
+#selection summary {
+  min-block-size: 44px;
+}
+#selection .selection-controls select {
+  max-inline-size: 100%;
+  font: inherit;
+}
+#selection .selection-set {
+  margin: .9rem 0;
+  min-inline-size: 0;
+  border: 1px solid currentColor;
+  border-radius: .6rem;
+  padding: .55rem .7rem;
+}
+#selection [data-selection-list] {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: .4rem;
+  padding: 0;
+  margin: 0;
+}
+#selection .selection-item label {
+  box-sizing: border-box;
+  display: flex;
+  gap: .65rem;
+  align-items: center;
+  border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  border-radius: .45rem;
+  min-block-size: 44px;
+  padding: .35rem .55rem;
+  cursor: pointer;
+}
+#selection .selection-item input {
+  margin: 0;
+  flex: 0 0 auto;
+}
+#selection .selection-item small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+#selection input:focus-visible,
+#selection select:focus-visible,
+#selection button:focus-visible,
+#selection summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+#selection .selection-observation summary {
+  display: flex;
+  align-items: center;
+  gap: .45em;
+  cursor: pointer;
+}
+#selection .selection-observation summary::before {
+  content: "＋";
+}
+#selection .selection-observation[open] summary::before {
+  content: "−";
+}
+#selection .selection-observation dd {
+  margin: 0 0 .45rem;
+  overflow-wrap: anywhere;
+}
+#selection [hidden] {
+  display: none !important;
+}
+</style>
+</head>
+<body>
+<main>
+<section id="selection" aria-labelledby="selection-title">
+  <h2 id="selection-title">Selection研究室</h2>
+  <p>表示の並びや絞り込みが変わっても、選択は項目のIDに結び付きます。非表示の選択は件数欄で確認できます。</p>
+  <div class="selection-controls">
+    <label>選び方
+      <select data-selection-control="mode">
+        <option value="multiple">複数選ぶ</option>
+        <option value="single">一つだけ選ぶ</option>
+      </select>
+    </label>
+    <label>分類で絞る
+      <select data-selection-control="filter">
+        <option value="all">すべて</option>
+        <option value="exhibit">展示</option>
+        <option value="test">試験</option>
+        <option value="evidence">証拠</option>
+      </select>
+    </label>
+    <label>並べ替え
+      <select data-selection-control="sort">
+        <option value="original">登録順</option>
+        <option value="ascending">ID昇順</option>
+        <option value="descending">ID降順</option>
+      </select>
+    </label>
+  </div>
+  <fieldset class="selection-set">
+    <legend>項目</legend>
+    <p data-selection-empty hidden>この分類の表示項目はありません。</p>
+    <ul data-selection-list></ul>
+  </fieldset>
+  <p data-selection-count role="status" aria-atomic="true"></p>
+  <div class="selection-controls" role="group" aria-label="一括操作">
+    <button type="button" data-selection-action="all-visible">表示中をすべて選択</button>
+    <button type="button" data-selection-action="all">全項目を選択</button>
+    <button type="button" data-selection-action="invert-visible">表示中を反転</button>
+    <button type="button" data-selection-action="clear">すべて解除</button>
+    <button type="button" data-selection-action="undo">選択変更を取り消す</button>
+  </div>
+  <fieldset class="selection-set" data-selection-range>
+    <legend>範囲を追加する</legend>
+    <p id="selection-range-help">現在の表示順で、開始から終了までの両端を含みます。キーボードやマウスでは、先に一項目を操作してから Shift を押しながら別の項目を選ぶこともできます。</p>
+    <div class="selection-controls">
+      <label>開始 <select data-selection-control="start" aria-describedby="selection-range-help"></select></label>
+      <label>終了 <select data-selection-control="end" aria-describedby="selection-range-help"></select></label>
+      <button type="button" data-selection-action="range">範囲を選択</button>
+    </div>
+  </fieldset>
+  <div class="selection-apply">
+    <p>確認処理には非表示の選択も含まれます。</p>
+    <button type="button" data-selection-action="apply">選択を確認処理へ渡す</button>
+    <p data-selection-applied role="status" aria-atomic="true">確認処理はまだ実行されていません。</p>
+  </div>
+  <details class="selection-observation">
+    <summary>表示と内部の選択IDを照合する</summary>
+    <dl>
+      <dt>表示中で選択済みのID</dt>
+      <dd data-selection-visible>—</dd>
+      <dt>内部で選択済みの全ID</dt>
+      <dd data-selection-internal>—</dd>
+      <dt>非表示で選択済みのID</dt>
+      <dd data-selection-hidden>—</dd>
+    </dl>
+    <p>並べ替えや絞り込みの操作は表示を変更します。選択の取り消しは選択内容と選び方に適用されます。</p>
+  </details>
+</section>
+</main>
+<script>
+(() => {
+  "use strict";
+
+  const root = document.getElementById("selection");
+  if (!root || root.hasAttribute("data-selection-ready")) return;
+
+  const items = [
+    { id: "ex-mac", label: "Macintoshのウィンドウ", group: "exhibit" },
+    { id: "ts-cancel", label: "操作取消の試験", group: "test" },
+    { id: "ev-ci", label: "正式CIの記録", group: "evidence" },
+    { id: "ex-apple", label: "Apple端末の操作", group: "exhibit" },
+    { id: "ev-local", label: "ローカル試験の記録", group: "evidence" },
+    { id: "ts-touch", label: "タッチ操作の試験", group: "test" },
+    { id: "ex-alto", label: "Altoの矩形転送", group: "exhibit" }
+  ];
+  const byId = new Map(items.map(item => [item.id, item]));
+  const controls = Object.fromEntries(
+    [...root.querySelectorAll("[data-selection-control]")].map(el => [el.dataset.selectionControl, el])
+  );
+  const buttons = Object.fromEntries(
+    [...root.querySelectorAll("[data-selection-action]")].map(el => [el.dataset.selectionAction, el])
+  );
+  const list = root.querySelector("[data-selection-list]");
+  const count = root.querySelector("[data-selection-count]");
+  const applied = root.querySelector("[data-selection-applied]");
+  const empty = root.querySelector("[data-selection-empty]");
+  const rangeControls = root.querySelector("[data-selection-range]");
+  const rows = new Map();
+
+  let selected = new Set();
+  let visible = items.map(item => item.id);
+  let lastApplied = [];
+  let mode = controls.mode.value;
+  let anchor = null;
+  let undo = null;
+
+  for (const item of items) {
+    const row = document.createElement("li");
+    row.className = "selection-item";
+    const label = document.createElement("label");
+    const input = document.createElement("input");
+    input.type = "checkbox";
+    input.dataset.itemId = item.id;
+    input.value = item.id;
+    const text = document.createElement("span");
+    text.append(document.createTextNode(item.label));
+    const id = document.createElement("small");
+    id.textContent = item.id;
+    text.append(id);
+    label.append(input, text);
+    row.append(label);
+    rows.set(item.id, { row, input });
+  }
+
+  function canonicalIds(ids) {
+    return items.filter(item => ids.has(item.id)).map(item => item.id);
+  }
+
+  function showIds(selector, ids) {
+    root.querySelector(selector).textContent = ids.join("、") || "—";
+  }
+
+  function renderSelection() {
+    controls.mode.value = mode;
+    const single = mode === "single";
+    for (const [id, { input }] of rows) {
+      const type = single ? "radio" : "checkbox";
+      if (input.type !== type) {
+        input.type = type;
+        input.name = single ? "loading-museum-selection-single" : "";
+      }
+      input.checked = selected.has(id);
+    }
+
+    const checkedInView = [...list.querySelectorAll("input[data-item-id]:checked")]
+      .map(input => input.dataset.itemId);
+    const hiddenIds = canonicalIds(selected).filter(id => !visible.includes(id));
+    const message = `選択 ${selected.size}件（表示中 ${checkedInView.length}件、非表示 ${hiddenIds.length}件）`;
+    if (count.textContent !== message) count.textContent = message;
+    showIds("[data-selection-visible]", checkedInView);
+    showIds("[data-selection-internal]", canonicalIds(selected));
+    showIds("[data-selection-hidden]", hiddenIds);
+    buttons["all-visible"].disabled = single || visible.length === 0;
+    buttons.all.disabled = single;
+    buttons["invert-visible"].disabled = single || visible.length === 0;
+    buttons.clear.disabled = selected.size === 0;
+    buttons.undo.disabled = undo === null;
+    buttons.apply.disabled = selected.size === 0;
+    rangeControls.disabled = single || visible.length === 0;
+  }
+
+  function update(next, nextAnchor = anchor, nextMode = mode) {
+    const changed = nextMode !== mode || next.size !== selected.size ||
+      [...next].some(id => !selected.has(id));
+    if (changed) undo = { selected, anchor, mode };
+    selected = next;
+    anchor = nextAnchor;
+    mode = nextMode;
+    renderSelection();
+  }
+
+  function updateRangeOption(control, fallback) {
+    const previous = control.value;
+    const options = visible.map(id => new Option(byId.get(id).label, id));
+    control.replaceChildren(...options);
+    control.value = visible.includes(previous) ? previous : fallback;
+  }
+
+  function updateView() {
+    const filter = controls.filter.value;
+    const sort = controls.sort.value;
+    visible = items.filter(item => filter === "all" || item.group === filter).map(item => item.id);
+    if (sort === "ascending") visible.sort();
+    if (sort === "descending") visible.sort().reverse();
+    list.replaceChildren(...visible.map(id => rows.get(id).row));
+    empty.hidden = visible.length !== 0;
+    updateRangeOption(controls.start, visible[0] ?? "");
+    updateRangeOption(controls.end, visible.at(-1) ?? "");
+    renderSelection();
+  }
+
+  function addRange(first, last) {
+    const from = visible.indexOf(first);
+    const to = visible.indexOf(last);
+    if (from < 0 || to < 0) return;
+    const interval = visible.slice(Math.min(from, to), Math.max(from, to) + 1);
+    update(new Set([...selected, ...interval]), first);
+  }
+
+  list.addEventListener("click", event => {
+    const input = event.target.closest("input[data-item-id]");
+    if (!input) return;
+    const id = input.dataset.itemId;
+    if (mode === "single") {
+      update(new Set([id]), id);
+    } else if (event.shiftKey && visible.includes(anchor)) {
+      addRange(anchor, id);
+    } else {
+      const next = new Set(selected);
+      if (input.checked) next.add(id);
+      else next.delete(id);
+      update(next, id);
+    }
+  });
+
+  list.addEventListener("change", event => {
+    const id = event.target.dataset.itemId;
+    if (mode === "single" && id && event.target.checked && !selected.has(id)) {
+      update(new Set([id]), id);
+    }
+  });
+
+  list.addEventListener("keydown", event => {
+    const id = event.target.dataset.itemId;
+    if (mode === "multiple" && id && event.key === " " && event.shiftKey && visible.includes(anchor)) {
+      event.preventDefault();
+      addRange(anchor, id);
+    }
+  });
+
+  controls.mode.addEventListener("change", () => {
+    const nextMode = controls.mode.value;
+    const kept = selected.has(anchor) ? anchor : canonicalIds(selected)[0];
+    const next = nextMode === "single" && kept ? new Set([kept]) : new Set(selected);
+    update(next, kept ?? null, nextMode);
+  });
+  controls.filter.addEventListener("change", updateView);
+  controls.sort.addEventListener("change", updateView);
+
+  buttons["all-visible"].addEventListener("click", () => update(new Set([...selected, ...visible])));
+  buttons.all.addEventListener("click", () => update(new Set(byId.keys())));
+  buttons["invert-visible"].addEventListener("click", () => {
+    const next = new Set(selected);
+    for (const id of visible) {
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+    }
+    update(next);
+  });
+  buttons.clear.addEventListener("click", () => update(new Set(), null));
+  buttons.range.addEventListener("click", () => addRange(controls.start.value, controls.end.value));
+  buttons.undo.addEventListener("click", () => {
+    if (!undo) return;
+    ({ selected, anchor, mode } = undo);
+    undo = null;
+    renderSelection();
+  });
+  buttons.apply.addEventListener("click", () => {
+    lastApplied = canonicalIds(selected);
+    applied.textContent = `最後に確認処理へ渡した ${lastApplied.length}件（${lastApplied.join("、")}）`;
+  });
+
+  window.loadingMuseumSelection = Object.freeze({
+    snapshot: () => ({
+      mode,
+      selectedIds: canonicalIds(selected),
+      visibleIds: [...visible],
+      actionIds: [...lastApplied]
+    })
+  });
+  updateView();
+  root.setAttribute("data-selection-ready", "");
+})();
+</script>
+</body>
+</html>
