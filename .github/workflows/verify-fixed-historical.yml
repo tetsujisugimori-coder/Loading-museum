@@ -75,20 +75,24 @@ jobs:
         if: ${{ !cancelled() }}
         working-directory: candidate
         shell: bash
-        env:
-          PW_MODULE: ${{ runner.temp }}/loading-audit/node_modules/playwright/index.mjs
         run: |
           set -euo pipefail
           test -f out/index.html
+          export PW_MODULE="$RUNNER_TEMP/loading-audit/node_modules/playwright/index.mjs"
+          test -f "$PW_MODULE"
+          : > ../evidence/mac-static-server.log
           node scripts/serve-static-export.mjs out > ../evidence/mac-static-server.log 2>&1 &
           server_pid=$!
           trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          url=''
           for attempt in {1..40}; do
-            IFS= read -r url < ../evidence/mac-static-server.log || true
-            if [ -n "$url" ]; then break; fi
+            if IFS= read -r url < ../evidence/mac-static-server.log && [[ "$url" == http://127.0.0.1:*/Loading-museum/ ]]; then
+              break
+            fi
+            kill -0 "$server_pid"
             sleep 0.25
           done
-          test -n "${url:-}"
+          [[ "$url" == http://127.0.0.1:*/Loading-museum/ ]]
           node scripts/verify-macintosh-window-browser.mjs "$url" ../evidence/mac-additional 2>&1 | tee ../evidence/mac-additional.log
       - uses: actions/upload-artifact@v4
         if: always()
