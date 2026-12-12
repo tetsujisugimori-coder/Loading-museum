@@ -1,0 +1,48 @@
+<section id="storage" aria-labelledby="storage-heading">
+  <h2 id="storage-heading">保存状態研究室</h2>
+  <p data-storage-mode>保存環境を確認中</p>
+  <div class="storage-layout">
+    <div>
+      <label for="storage-draft">実験用の短い原稿</label>
+      <textarea id="storage-draft" rows="3" maxlength="4096" spellcheck="false"></textarea>
+      <div class="storage-controls">
+        <button type="button" data-storage-action="save">保存</button>
+        <button type="button" data-storage-action="verify">再取得して照合</button>
+        <button type="button" data-storage-action="restore">スナップショットから復元</button>
+        <button type="button" data-storage-action="reload">保存版を読み込む</button>
+      </div>
+    </div>
+    <div class="storage-indicators">
+      <p class="storage-indicator" data-storage-status data-state="unknown" role="status">状態不明</p>
+      <p data-storage-message></p>
+      <dl>
+        <dt>編集の基点</dt><dd data-storage-base>—</dd>
+        <dt>直近の保存・読取り</dt><dd data-storage-revision>—</dd>
+        <dt>記録上の保存時刻</dt><dd data-storage-time>—</dd>
+        <dt>再取得照合</dt><dd data-storage-verification>—</dd>
+      </dl>
+    </div>
+  </div>
+  <details class="storage-details">
+    <summary>故障を試す</summary>
+    <label for="storage-fault">故障条件</label>
+    <select id="storage-fault" data-storage-fault>
+      <option value="none">なし</option>
+      <option value="abort">保存途中で中断</option>
+      <option value="quota">容量不足（注入）</option>
+      <option value="write">書込み失敗（注入）</option>
+      <option value="stale">古い版から保存（既存の保存版が必要）</option>
+      <option value="readback">保存完了後の再取得失敗（注入）</option>
+      <option value="hash">復元時のハッシュ不一致（注入）</option>
+    </select>
+    <p>保存・再取得照合・復元の各操作に該当する故障だけを適用します。中断は実動作版で書込み要求後にトランザクションを取り消します。</p>
+    <button type="button" data-storage-action="compete">同じ基点の2書込みを競合させる</button>
+    <p>実動作版では、同じURLを2タブで開いてそれぞれ「保存」する方法も試せます。「保存版を読み込む」と編集欄が置き換わります。</p>
+  </details>
+  <details class="storage-details">
+    <summary>確認した範囲と内部状態を見る</summary>
+    <p>照合と保存は操作時点の観測です。端末やブラウザー領域が失われた後の復元、他の保存先と比べた最新性は未測定です。</p>
+    <ul data-storage-layers></ul>
+    <pre data-storage-observation tabindex="0"></pre>
+  </details>
+</section>

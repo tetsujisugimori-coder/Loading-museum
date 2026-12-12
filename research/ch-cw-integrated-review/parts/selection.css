@@ -1,0 +1,82 @@
+#selection .selection-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem .75rem;
+  align-items: end;
+  margin-block: .7rem;
+}
+#selection .selection-controls label {
+  display: grid;
+  gap: .2rem;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+#selection .selection-controls select,
+#selection button,
+#selection summary {
+  min-block-size: 44px;
+}
+#selection .selection-controls select {
+  max-inline-size: 100%;
+  font: inherit;
+}
+#selection .selection-set {
+  margin: .9rem 0;
+  min-inline-size: 0;
+  border: 1px solid currentColor;
+  border-radius: .6rem;
+  padding: .55rem .7rem;
+}
+#selection [data-selection-list] {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: .4rem;
+  padding: 0;
+  margin: 0;
+}
+#selection .selection-item label {
+  box-sizing: border-box;
+  display: flex;
+  gap: .65rem;
+  align-items: center;
+  border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  border-radius: .45rem;
+  min-block-size: 44px;
+  padding: .35rem .55rem;
+  cursor: pointer;
+}
+#selection .selection-item input {
+  margin: 0;
+  flex: 0 0 auto;
+}
+#selection .selection-item small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+#selection input:focus-visible,
+#selection select:focus-visible,
+#selection button:focus-visible,
+#selection summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+#selection .selection-observation summary {
+  display: flex;
+  align-items: center;
+  gap: .45em;
+  cursor: pointer;
+}
+#selection .selection-observation summary::before {
+  content: "＋";
+}
+#selection .selection-observation[open] summary::before {
+  content: "−";
+}
+#selection .selection-observation dd {
+  margin: 0 0 .45rem;
+  overflow-wrap: anywhere;
+}
+#selection [hidden] {
+  display: none !important;
+}

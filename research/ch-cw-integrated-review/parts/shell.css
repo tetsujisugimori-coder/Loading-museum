@@ -1,0 +1,69 @@
+:root {
+  color-scheme: light;
+  --background: #f2f2e9;
+  --surface: #fbfbf4;
+  --ink: #172825;
+  --muted: #52615a;
+  --line: #c2c9ba;
+  --green: #287056;
+  --green-deep: #195642;
+  --mint: #dcebe0;
+  --dark: #182e27;
+  font-family: "Hiragino Sans", "Yu Gothic UI", Meiryo, system-ui, sans-serif;
+  line-height: 1.65;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--background); color: var(--ink); }
+a { color: var(--green-deep); text-underline-offset: .24em; }
+:focus-visible { outline: 3px solid #146bb6; outline-offset: 3px; }
+button, select, input[type="text"], textarea {
+  min-height: 44px; font: inherit; color: inherit; background: var(--surface);
+  border: 1px solid #77847a; border-radius: .38rem; padding: .45rem .65rem;
+}
+button { cursor: pointer; font-weight: 650; }
+button:hover:not(:disabled) { border-color: var(--green); background: var(--mint); }
+button:disabled { color: #58635c; background: #e1e6dc; border-color: var(--line); cursor: default; }
+textarea { width: 100%; max-width: 100%; }
+pre, code { font-family: ui-monospace, Consolas, monospace; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: .75rem; background: #e7ece1; border-radius: .35rem; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: start; padding: .5rem; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.lm-skip { position: absolute; top: 0; left: .5rem; z-index: 5; transform: translateY(-115%); padding: .5rem; background: white; }
+.lm-skip:focus { transform: none; }
+.lm-mast { background: var(--dark); color: #fbfff7; }
+.lm-mast-inner, .lm-layout, .lm-footer { max-width: 1100px; margin: auto; padding-inline: clamp(1rem, 4vw, 3rem); }
+.lm-mast-inner { padding-block: 2.4rem 2.25rem; }
+.lm-wordmark { font-weight: 700; color: #b8dec7; font-size: .9rem; letter-spacing: .05em; margin: 0; }
+.lm-mast h1 { font-size: clamp(1.7rem, 5vw, 3.1rem); margin: .15rem 0 .3rem; line-height: 1.18; letter-spacing: -.025em; }
+.lm-mast p:last-child { color: #d5e6da; margin: 0; }
+.lm-layout { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: clamp(1rem, 3vw, 2.4rem); padding-block: 1.5rem 2rem; }
+.lm-nav ul { display: grid; list-style: none; margin: 0; padding: 0; gap: .3rem; }
+.lm-nav a {
+  display: flex; align-items: center; min-height: 44px; color: var(--ink);
+  text-decoration: none; border: 1px solid transparent; padding: .35rem .55rem; border-radius: .4rem;
+}
+.lm-nav a:hover { background: var(--surface); border-color: var(--line); }
+.lm-nav a[aria-current="page"] { background: var(--mint); color: var(--green-deep); font-weight: 750; border-color: #8fb39e; }
+.lm-main { min-width: 0; }
+.lm-main > section { min-width: 0; display: grid; gap: .9rem; }
+.lm-room-heading h2 { line-height: 1.25; margin: 0 0 .2rem; font-size: clamp(1.35rem, 4vw, 2.05rem); letter-spacing: -.025em; }
+.lm-room-heading p { margin: 0; }
+.lm-kicker { color: var(--green-deep); font-size: .8rem; font-weight: 750; }
+.lm-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.lm-facts { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(9rem, 100%),1fr)); gap: .7rem; margin: 0; }
+.lm-facts > div { padding: .55rem .7rem; background: var(--surface); border: 1px solid var(--line); border-radius: .45rem; }
+.lm-facts dt { color: var(--muted); font-size: .85rem; }
+.lm-facts dd { margin-inline-start: 0; margin-block: .1rem 0; font-weight: 650; }
+.lm-main details { min-width: 0; overflow-wrap: anywhere; }
+.lm-main summary { cursor: pointer; padding-block: .5rem; color: var(--green-deep); font-weight: 650; }
+.lm-main iframe { display: block; width: 100%; max-width: 100%; min-height: 28rem; border: 1px solid var(--line); border-radius: .45rem; background: var(--surface); }
+.lm-main section > p { margin: 0; }
+.lm-footer { font-size: .85rem; color: var(--muted); padding-bottom: 1.25rem; }
+.lm-footer p { border-top: 1px solid var(--line); margin: 0; padding-top: .8rem; }
+@media (max-width: 760px) {
+  .lm-layout { display: block; padding-top: .75rem; }
+  .lm-nav { margin-bottom: 1.15rem; }
+  .lm-nav ul { grid-template-columns: repeat(auto-fit,minmax(min(9rem,100%),1fr)); }
+  .lm-mast-inner { padding-block: 1.4rem; }
+}
