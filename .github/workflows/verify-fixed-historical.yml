@@ -1,12 +1,12 @@
-name: Loading Museum fixed Apple and Macintosh acceptance
+name: Loading Museum fixed Macintosh regression
 on:
   push:
-    branches: [ci/fixed-historical-m-y-20261209]
+    branches: [ci/fixed-historical-ch-cw-20261212]
     paths: ['.github/workflows/verify-fixed-historical.yml', 'tools/fixed-historical-audit/**']
 permissions:
   contents: read
 concurrency:
-  group: fixed-historical-m-y-${{ github.ref }}
+  group: fixed-historical-ch-cw-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   fixed:
@@ -19,12 +19,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - label: apple
-            ref: d4c991da206aba05436f9fa42560c408da1e7dd8
-            tree: a30cafe8b23a8d3950dfde30e616d2f331d8e537
           - label: mac
-            ref: 9716db190532b0cf437d5ee2bfa54c3ca6ce972c
-            tree: abc5183e3b9b7aa20677fbff51904bdb574f7e70
+            ref: 35b295138f977bdb40b4cd5d6c493c560afb431d
+            tree: 6b9b8f147829d1bf27b2706f41642b017f6bf201
     steps:
       - uses: actions/checkout@v4
         with:
@@ -74,6 +71,25 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/loading-audit" --no-save --no-audit playwright@1.62.1
           export PW_MODULE="$RUNNER_TEMP/loading-audit/node_modules/playwright/index.mjs"
           node harness/tools/fixed-historical-audit/guide.mjs candidate/out evidence "$LABEL" | tee evidence/browser-stdout.log
+      - name: Additional Macintosh window browser regression
+        if: ${{ !cancelled() }}
+        working-directory: candidate
+        shell: bash
+        env:
+          PW_MODULE: ${{ runner.temp }}/loading-audit/node_modules/playwright/index.mjs
+        run: |
+          set -euo pipefail
+          test -f out/index.html
+          node scripts/serve-static-export.mjs out > ../evidence/mac-static-server.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for attempt in {1..40}; do
+            IFS= read -r url < ../evidence/mac-static-server.log || true
+            if [ -n "$url" ]; then break; fi
+            sleep 0.25
+          done
+          test -n "${url:-}"
+          node scripts/verify-macintosh-window-browser.mjs "$url" ../evidence/mac-additional 2>&1 | tee ../evidence/mac-additional.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
