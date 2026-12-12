@@ -40,12 +40,14 @@ fieldset{margin:0;padding:0;border:0;min-inline-size:0}legend{font-weight:750;ma
 <label class="choice"><input type="checkbox" name="prep" value="ticket"><span class="mark" aria-hidden="true"></span><span>チケットを確認</span></label>
 <label class="choice"><input type="checkbox" name="prep" value="map"><span class="mark" aria-hidden="true"></span><span>館内マップを保存</span></label>
 <label class="choice"><input type="checkbox" name="prep" value="visit"><span class="mark" aria-hidden="true"></span><span>来館時間を決める</span></label>
+<div class="actions" aria-label="範囲選択"><label>開始 <select id="range-start"><option value="0">チケットを確認</option><option value="1">館内マップを保存</option><option value="2">来館時間を決める</option></select></label><label>終了 <select id="range-end"><option value="0">チケットを確認</option><option value="1">館内マップを保存</option><option value="2" selected>来館時間を決める</option></select></label><button id="select-range" type="button">範囲を選択</button><button id="clear-prep" type="button">準備をすべて解除</button><p class="hint">両端を含めて追加選択します。終了が開始より前でも選べます。</p></div>
 </fieldset><p class="readout" id="multi-summary" aria-live="polite" aria-atomic="true">準備：0 / 3 件</p></section>
 <section class="panel"><p class="number">02 / SINGLE-SELECT</p><h2>記念品の受取方法</h2>
 <fieldset aria-describedby="single-note"><legend>どれか1つだけ</legend><p class="field-note" id="single-note">Tabでグループに入り、矢印キーで選択を移せます。見た目が四角でも一択です。</p>
 <label class="choice"><input type="radio" name="pickup" value="desk" checked><span class="mark" aria-hidden="true"></span><span>受付で受け取る</span></label>
 <label class="choice"><input type="radio" name="pickup" value="locker"><span class="mark" aria-hidden="true"></span><span>ロッカーで受け取る</span></label>
 <label class="choice"><input type="radio" name="pickup" value="post"><span class="mark" aria-hidden="true"></span><span>郵送で受け取る</span></label>
+<button id="clear-pickup" type="button">受取方法の選択を解除</button>
 </fieldset><p class="readout" id="single-summary" aria-live="polite" aria-atomic="true">受取：受付</p></section></form>
 <section class="panel"><details class="compare live-compare"><summary>同じ選択を3案で見比べる</summary><p>下は操作欄の読み取り専用見本です。上で選ぶと、同じ選択のまま3案を比較できます。どちらの組が一択か、説明を隠して目印だけで見分けられるか試してください。</p>
 <label><input type="checkbox" id="compare-rules" checked> 選択ルールを見本に表示</label>
@@ -138,6 +140,21 @@ all.indeterminate = checkedCount &gt; 0 &amp;&amp; checkedCount &lt; itemCount;
     readout();
   });
   form.addEventListener('submit', event => event.preventDefault());
+  document.getElementById('select-range').addEventListener('click', () => {
+    const start = Number(document.getElementById('range-start').value);
+    const end = Number(document.getElementById('range-end').value);
+    const low = Math.min(start, end), high = Math.max(start, end);
+    items.forEach((item, index) => { if (index >= low && index <= high) item.checked = true; });
+    readout();
+  });
+  document.getElementById('clear-prep').addEventListener('click', () => {
+    items.forEach(item => { item.checked = false; });
+    readout();
+  });
+  document.getElementById('clear-pickup').addEventListener('click', () => {
+    form.querySelectorAll('input[name=pickup]').forEach(item => { item.checked = false; });
+    readout();
+  });
   document.getElementById('reset').addEventListener('click', () => {
     form.reset();
     readout();
