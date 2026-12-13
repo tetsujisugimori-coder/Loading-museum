@@ -1,0 +1,92 @@
+name: DN–EC fixed Macintosh regression
+on:
+  push:
+    branches: [ci/dnec-macintosh-20261213]
+    paths: [.github/workflows/verify-macintosh-dnec.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  macintosh:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    container:
+      image: mcr.microsoft.com/playwright:v1.62.1-noble@sha256:dcc5531e97840b9b5e794f2814476b21571c5124a3fca2267d73041f56e7580e
+      options: --user 1001 --ipc=host
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 3be6d1a20aca20005ce82bf1e8345a1b479ff9cb
+          path: old
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: b9ce5f5462594a45d1e9ff7784ebed22bbc84ace
+          path: fixed
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.22.3
+      - name: Check both fixed trees and build both exports
+        shell: bash
+        run: |
+          set -euo pipefail
+          git -C old show -s --format='%H %T'
+          git -C fixed show -s --format='%H %T'
+          test "$(git -C old rev-parse HEAD^{tree})" = '955b166a07561885fa495fc0c7c5d6ada0cc107c'
+          test "$(git -C fixed rev-parse HEAD^{tree})" = '0532e6d1d9cd20a80355edec9857b256a6237cf0'
+          test -z "$(git -C old status --porcelain)"
+          test -z "$(git -C fixed status --porcelain)"
+          npm --prefix old ci --no-audit --no-fund
+          npm --prefix old run build
+          npm --prefix fixed ci --no-audit --no-fund
+          npm --prefix fixed run build
+      - name: Rendered export, window model, and exhibit regression
+        working-directory: fixed
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --experimental-strip-types --test tests/rendered-html.test.mjs tests/macintosh-interaction-state.test.mjs
+          node node_modules/vitest/vitest.mjs run --maxWorkers=2 tests/macintosh-system-choice.test.tsx tests/historical-motion-collections.test.tsx tests/dialup-bbs-registration.test.ts
+      - name: Compare first input on both frozen exports
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/dnec-audit" --no-save --no-audit --no-fund playwright@1.62.1
+          export PW_MODULE="$RUNNER_TEMP/dnec-audit/node_modules/playwright/index.mjs"
+          run_input() (
+            set -euo pipefail
+            version="$1"
+            log="$RUNNER_TEMP/$version-server.log"
+            : > "$log"
+            node "fixed/scripts/serve-static-export.mjs" "$version/out" > "$log" 2>&1 &
+            pid=$!
+            trap 'kill "$pid" 2>/dev/null || true; cat "$log"' EXIT
+            url=''
+            for attempt in {1..40}; do
+              if IFS= read -r url < "$log" && [[ "$url" == http://127.0.0.1:*/Loading-museum/ ]]; then break; fi
+              kill -0 "$pid"
+              sleep 0.25
+            done
+            [[ "$url" == http://127.0.0.1:*/Loading-museum/ ]]
+            node fixed/scripts/verify-macintosh-first-action.mjs "$url" "$RUNNER_TEMP/$version-first.jsonl" webkit direct
+            if [[ "$version" == fixed ]]; then
+              node fixed/scripts/verify-macintosh-window-browser.mjs "$url" "$RUNNER_TEMP/dnec-controls"
+            fi
+          )
+          run_input old
+          run_input fixed
+          node --input-type=module - "$RUNNER_TEMP" <<'JS'
+          import assert from 'node:assert/strict';
+          import { readFileSync } from 'node:fs';
+          for (const version of ['old', 'fixed']) {
+            const rows = readFileSync(`${process.argv[2]}/${version}-first.jsonl`, 'utf8').trim().split('\n').map(JSON.parse).filter(row => row.gesture);
+            const pass = rows.filter(row => row.pass).length;
+            console.log(JSON.stringify({ version, tested: rows.length, pass, failed: rows.length - pass }));
+            assert.equal(rows.length, 48);
+            if (version === 'fixed') assert.equal(pass, rows.length);
+          }
+          JS
