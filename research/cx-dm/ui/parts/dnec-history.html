@@ -1,0 +1,11 @@
+<section aria-labelledby="dnec-alto-title">
+  <h3 id="dnec-alto-title">Altoの矩形転送と処理表示</h3>
+  <p>固定の12画素を使う技術解説の適用試作。画素処理数と実際に値が変わった画素数を比較します。</p>
+  <label for="dnec-alto-mode">演算</label>
+  <select id="dnec-alto-mode"><option>Replace</option><option>OR</option><option>XOR</option></select>
+  <button type="button" id="dnec-alto-step">次の画素を転送</button>
+  <button type="button" id="dnec-alto-reset">初期化</button>
+  <progress id="dnec-alto-progress" aria-label="転送した画素数" max="12" value="0"></progress>
+  <p id="dnec-alto-status" role="status"></p>
+  <pre id="dnec-alto-pixels" aria-label="転送元と転送先のビット列"></pre>
+</section>

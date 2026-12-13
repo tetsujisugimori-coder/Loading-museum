@@ -1,0 +1,23 @@
+<section aria-labelledby="dnec-fault-title">
+  <h3 id="dnec-fault-title">故障の発生から回復まで</h3>
+  <label for="dnec-fault-case">試験条件</label>
+  <select id="dnec-fault-case"></select>
+  <fieldset id="dnec-fault-mode">
+    <legend>比較する状態</legend>
+    <label><input type="radio" name="dnec-fault-mode" value="0" checked> 正常</label>
+    <label><input type="radio" name="dnec-fault-mode" value="1"> 異常</label>
+    <label><input type="radio" name="dnec-fault-mode" value="2"> 改善</label>
+  </fieldset>
+  <p id="dnec-fault-result" role="status"></p>
+  <dl id="dnec-fault-detail" class="lm-facts"></dl>
+  <p>描画と押下座標の関係は、<a href="#motion" data-lm-destination="motion">モーション研究室</a>で操作できます。</p>
+</section>
+<section aria-labelledby="dnec-assist-title">
+  <h3 id="dnec-assist-title">アシスタントが介入する条件</h3>
+  <label for="dnec-assist-case">観測条件</label>
+  <select id="dnec-assist-case"></select>
+  <label><input type="checkbox" id="dnec-assist-deny"> このセッションの提案を拒否する</label>
+  <button type="button" id="dnec-assist-observe">観測する</button>
+  <button type="button" id="dnec-assist-dismiss" disabled>提案を閉じる</button>
+  <p id="dnec-assist-state" role="status">合成教材。助言の表示だけを試します。</p>
+</section>

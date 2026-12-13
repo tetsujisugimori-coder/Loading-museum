@@ -1,0 +1,73 @@
+<section id="d6-components" aria-labelledby="d6-components-title">
+  <h3 id="d6-components-title">第6次 共通UI比較教材</h3>
+  <p>教材は合成データで動作します。選択の確定と保存の操作は教材内で再現します。</p>
+
+  <section id="d6-selection" aria-labelledby="d6-selection-title">
+    <h4 id="d6-selection-title">Selection　選択した版と確定する版</h4>
+    <div class="d6-tools">
+      <label for="d6-selection-mode">選択方式</label>
+      <select id="d6-selection-mode"><option value="multiple">複数</option><option value="single">単一</option></select>
+    </div>
+    <fieldset>
+      <legend>処理する対象</legend>
+      <label class="d6-choice"><input type="checkbox" id="d6-select-all"> 選択可能な対象をすべて選ぶ</label>
+      <p id="d6-all-reason" hidden>全選択は複数選択で利用できます。</p>
+      <div id="d6-selection-list"></div>
+    </fieldset>
+    <div class="d6-tools">
+      <button type="button" id="d6-selection-clear">選択を取り消す</button>
+      <button type="button" id="d6-selection-restore">過去の選択を復元</button>
+      <button type="button" id="d6-selection-confirm" aria-describedby="d6-selection-status">現在の選択を確定</button>
+    </div>
+    <p id="d6-selection-status" role="status" aria-atomic="true"></p>
+    <p id="d6-selection-receipt" role="status">確定記録なし</p>
+    <ul id="d6-selection-diff" aria-label="選択時と現在の対象の差"></ul>
+    <details>
+      <summary>選択後に対象を変更する</summary>
+      <div class="d6-tools">
+        <button type="button" id="d6-selection-add">試験票Dを追加</button>
+        <button type="button" id="d6-selection-version">試験票Aの世代を更新</button>
+        <button type="button" id="d6-selection-remove">試験票Aを消失させる</button>
+        <button type="button" id="d6-selection-block">試験票Bの許可を切り替える</button>
+        <button type="button" id="d6-selection-reset">教材を初期化</button>
+      </div>
+    </details>
+  </section>
+
+  <section id="d6-progress" aria-labelledby="d6-progress-title">
+    <h4 id="d6-progress-title">Progress　同じ処理率を比較する</h4>
+    <div class="d6-tools">
+      <label for="d6-progress-case">比較する状態</label>
+      <select id="d6-progress-case"></select>
+      <label for="d6-progress-view">表示方式</label>
+      <select id="d6-progress-view">
+        <option value="overview">概要と詳細展開</option>
+        <option value="bar">プログレスバー</option>
+        <option value="steps">段階表示</option>
+        <option value="list">状態一覧</option>
+      </select>
+    </div>
+    <p id="d6-progress-status" role="status" aria-atomic="true"></p>
+    <div id="d6-progress-bar"><progress id="d6-progress-rate" max="100" aria-label="処理進捗率"></progress></div>
+    <ol id="d6-progress-steps" aria-label="現在の処理段階" hidden>
+      <li>処理</li><li>生成・照合</li><li>判定</li>
+    </ol>
+    <dl id="d6-progress-list" class="d6-facts" hidden></dl>
+    <details id="d6-progress-detail">
+      <summary>12の観測項目</summary>
+      <dl id="d6-progress-axes" class="d6-facts"></dl>
+    </details>
+    <p id="d6-progress-limits"></p>
+  </section>
+
+  <section id="d6-storage" aria-labelledby="d6-storage-title">
+    <h4 id="d6-storage-title">保存状態　書込みから復旧まで</h4>
+    <div class="d6-tools">
+      <label for="d6-storage-case">比較する保存状態</label>
+      <select id="d6-storage-case"></select>
+      <button type="button" id="d6-storage-next">正常な保存を一段進める</button>
+    </div>
+    <p id="d6-storage-status" role="status" aria-atomic="true"></p>
+    <dl id="d6-storage-layers" class="d6-facts"></dl>
+  </section>
+</section>

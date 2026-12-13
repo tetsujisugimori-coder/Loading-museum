@@ -23,11 +23,11 @@
     return location.hash.slice(1);
   }
 
-  for (const link of links) {
+  for (const link of [...links, ...document.querySelectorAll("[data-lm-destination]")]) {
     link.addEventListener("click", event => {
       if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.button !== 0) return;
       event.preventDefault();
-      const id = link.dataset.lmRoom;
+      const id = link.dataset.lmRoom ?? link.dataset.lmDestination;
       if (roomFromLocation() !== id) history.pushState(null, "", "#" + id);
       showRoom(id, true);
     });
