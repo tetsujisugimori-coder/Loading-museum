@@ -1,0 +1,17 @@
+#d6-components { min-width: 0; }
+#d6-components > section + section { margin-block-start: 1.5rem; }
+#d6-components fieldset { min-width: 0; margin: .7rem 0; border: 1px solid var(--line, #c2c9ba); }
+#d6-components h4 { font-size: 1.15rem; margin: .25rem 0 .6rem; }
+#d6-components .d6-tools { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+#d6-components .d6-choice { display: flex; align-items: center; gap: .5rem; min-height: 44px; }
+#d6-components .d6-choice input { flex: none; inline-size: 1.25rem; block-size: 1.25rem; }
+#d6-components .d6-choice span { overflow-wrap: anywhere; }
+#d6-selection-diff:empty { display: none; }
+#d6-selection-receipt { color: var(--muted, #52615a); }
+#d6-progress-rate { inline-size: 100%; block-size: 1.5rem; accent-color: var(--green, #287056); }
+#d6-progress-steps { display: flex; flex-wrap: wrap; gap: .6rem 2rem; padding-inline-start: 1.6rem; }
+#d6-progress-steps [aria-current="step"] { font-weight: 750; text-decoration: underline; text-underline-offset: .2em; }
+#d6-components .d6-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr)); gap: .5rem; }
+#d6-components .d6-facts > div { padding: .5rem .65rem; border: 1px solid var(--line, #c2c9ba); border-radius: .4rem; background: var(--surface, #fbfbf4); }
+#d6-components .d6-facts dt { color: var(--muted, #52615a); font-size: .9rem; }
+#d6-components .d6-facts dd { margin-inline-start: 0; overflow-wrap: anywhere; }

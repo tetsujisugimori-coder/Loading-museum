@@ -1,0 +1,2254 @@
+<!DOCTYPE html><html lang="ja" data-lm-mode="standalone" data-storage-mode="synthetic"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';connect-src 'none';base-uri 'none';form-action 'none'"><title>Loading Museum 統合確認室 DN〜EC</title><style>:root {
+  color-scheme: light;
+  --background: #f2f2e9;
+  --surface: #fbfbf4;
+  --ink: #172825;
+  --muted: #52615a;
+  --line: #c2c9ba;
+  --green: #287056;
+  --green-deep: #195642;
+  --mint: #dcebe0;
+  --dark: #182e27;
+  font-family: "Hiragino Sans", "Yu Gothic UI", Meiryo, system-ui, sans-serif;
+  line-height: 1.65;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--background); color: var(--ink); }
+a { color: var(--green-deep); text-underline-offset: .24em; }
+:focus-visible { outline: 3px solid #146bb6; outline-offset: 3px; }
+button, select, input[type="text"], textarea {
+  min-height: 44px; font: inherit; color: inherit; background: var(--surface);
+  border: 1px solid #77847a; border-radius: .38rem; padding: .45rem .65rem;
+}
+button { cursor: pointer; font-weight: 650; }
+button:hover:not(:disabled) { border-color: var(--green); background: var(--mint); }
+button:disabled { color: #58635c; background: #e1e6dc; border-color: var(--line); cursor: default; }
+textarea { width: 100%; max-width: 100%; }
+pre, code { font-family: ui-monospace, Consolas, monospace; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: .75rem; background: #e7ece1; border-radius: .35rem; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: start; padding: .5rem; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.lm-skip { position: absolute; top: 0; left: .5rem; z-index: 5; transform: translateY(-115%); padding: .5rem; background: white; }
+.lm-skip:focus { transform: none; }
+.lm-mast { background: var(--dark); color: #fbfff7; }
+.lm-mast-inner, .lm-layout, .lm-footer { max-width: 1100px; margin: auto; padding-inline: clamp(1rem, 4vw, 3rem); }
+.lm-mast-inner { padding-block: 2.4rem 2.25rem; }
+.lm-wordmark { font-weight: 700; color: #b8dec7; font-size: .9rem; letter-spacing: .05em; margin: 0; }
+.lm-mast h1 { font-size: clamp(1.7rem, 5vw, 3.1rem); margin: .15rem 0 .3rem; line-height: 1.18; letter-spacing: -.025em; }
+.lm-mast p:last-child { color: #d5e6da; margin: 0; }
+.lm-layout { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: clamp(1rem, 3vw, 2.4rem); padding-block: 1.5rem 2rem; }
+.lm-nav ul { display: grid; list-style: none; margin: 0; padding: 0; gap: .3rem; }
+.lm-nav a {
+  display: flex; align-items: center; min-height: 44px; color: var(--ink);
+  text-decoration: none; border: 1px solid transparent; padding: .35rem .55rem; border-radius: .4rem;
+}
+.lm-nav a:hover { background: var(--surface); border-color: var(--line); }
+.lm-nav a[aria-current="page"] { background: var(--mint); color: var(--green-deep); font-weight: 750; border-color: #8fb39e; }
+.lm-main { min-width: 0; }
+.lm-main > section { min-width: 0; display: grid; gap: .9rem; }
+.lm-room-heading h2 { line-height: 1.25; margin: 0 0 .2rem; font-size: clamp(1.35rem, 4vw, 2.05rem); letter-spacing: -.025em; }
+.lm-room-heading p { margin: 0; }
+.lm-kicker { color: var(--green-deep); font-size: .8rem; font-weight: 750; }
+.lm-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.lm-facts { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(9rem, 100%),1fr)); gap: .7rem; margin: 0; }
+.lm-facts > div { padding: .55rem .7rem; background: var(--surface); border: 1px solid var(--line); border-radius: .45rem; }
+.lm-facts dt { color: var(--muted); font-size: .85rem; }
+.lm-facts dd { margin-inline-start: 0; margin-block: .1rem 0; font-weight: 650; }
+.lm-main details { min-width: 0; overflow-wrap: anywhere; }
+.lm-main summary { cursor: pointer; padding-block: .5rem; color: var(--green-deep); font-weight: 650; }
+.lm-main iframe { display: block; width: 100%; max-width: 100%; min-height: 28rem; border: 1px solid var(--line); border-radius: .45rem; background: var(--surface); }
+.lm-main section > p { margin: 0; }
+.lm-footer { font-size: .85rem; color: var(--muted); padding-bottom: 1.25rem; }
+.lm-footer p { border-top: 1px solid var(--line); margin: 0; padding-top: .8rem; }
+@media (max-width: 760px) {
+  .lm-layout { display: block; padding-top: .75rem; }
+  .lm-nav { margin-bottom: 1.15rem; }
+  .lm-nav ul { grid-template-columns: repeat(auto-fit,minmax(min(9rem,100%),1fr)); }
+  .lm-mast-inner { padding-block: 1.4rem; }
+}
+
+
+
+
+#d6-components { min-width: 0; }
+#d6-components > section + section { margin-block-start: 1.5rem; }
+#d6-components fieldset { min-width: 0; margin: .7rem 0; border: 1px solid var(--line, #c2c9ba); }
+#d6-components h4 { font-size: 1.15rem; margin: .25rem 0 .6rem; }
+#d6-components .d6-tools { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+#d6-components .d6-choice { display: flex; align-items: center; gap: .5rem; min-height: 44px; }
+#d6-components .d6-choice input { flex: none; inline-size: 1.25rem; block-size: 1.25rem; }
+#d6-components .d6-choice span { overflow-wrap: anywhere; }
+#d6-selection-diff:empty { display: none; }
+#d6-selection-receipt { color: var(--muted, #52615a); }
+#d6-progress-rate { inline-size: 100%; block-size: 1.5rem; accent-color: var(--green, #287056); }
+#d6-progress-steps { display: flex; flex-wrap: wrap; gap: .6rem 2rem; padding-inline-start: 1.6rem; }
+#d6-progress-steps [aria-current="step"] { font-weight: 750; text-decoration: underline; text-underline-offset: .2em; }
+#d6-components .d6-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr)); gap: .5rem; }
+#d6-components .d6-facts > div { padding: .5rem .65rem; border: 1px solid var(--line, #c2c9ba); border-radius: .4rem; background: var(--surface, #fbfbf4); }
+#d6-components .d6-facts dt { color: var(--muted, #52615a); font-size: .9rem; }
+#d6-components .d6-facts dd { margin-inline-start: 0; overflow-wrap: anywhere; }
+
+#selection .selection-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem .75rem;
+  align-items: end;
+  margin-block: .7rem;
+}
+#selection .selection-controls label {
+  display: grid;
+  gap: .2rem;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+#selection .selection-controls select,
+#selection button,
+#selection summary {
+  min-block-size: 44px;
+}
+#selection .selection-controls select {
+  max-inline-size: 100%;
+  font: inherit;
+}
+#selection .selection-set {
+  margin: .9rem 0;
+  min-inline-size: 0;
+  border: 1px solid currentColor;
+  border-radius: .6rem;
+  padding: .55rem .7rem;
+}
+#selection [data-selection-list] {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: .4rem;
+  padding: 0;
+  margin: 0;
+}
+#selection .selection-item label {
+  box-sizing: border-box;
+  display: flex;
+  gap: .65rem;
+  align-items: center;
+  border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  border-radius: .45rem;
+  min-block-size: 44px;
+  padding: .35rem .55rem;
+  cursor: pointer;
+}
+#selection .selection-item input {
+  margin: 0;
+  flex: 0 0 auto;
+}
+#selection .selection-item small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+#selection input:focus-visible,
+#selection select:focus-visible,
+#selection button:focus-visible,
+#selection summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+#selection .selection-observation summary {
+  display: flex;
+  align-items: center;
+  gap: .45em;
+  cursor: pointer;
+}
+#selection .selection-observation summary::before {
+  content: "＋";
+}
+#selection .selection-observation[open] summary::before {
+  content: "−";
+}
+#selection .selection-observation dd {
+  margin: 0 0 .45rem;
+  overflow-wrap: anywhere;
+}
+#selection [hidden] {
+  display: none !important;
+}
+
+
+.lm-progress-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+  gap: .85rem;
+}
+.lm-progress-controls label { display: grid; gap: .3rem; }
+.lm-progress-controls select { width: 100%; }
+.lm-progress-status {
+  min-height: 11rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: var(--surface);
+}
+.lm-progress-status [role="status"] { font-size: 1.25rem; font-weight: 700; margin: 0; }
+.lm-progress-status p { margin: .35rem 0; }
+.lm-progress-status progress { accent-color: var(--green); min-width: 8rem; width: 60%; }
+.lm-progress-status output { font-variant-numeric: tabular-nums; font-weight: 700; }
+.lm-progress-steps { padding-left: 1.5rem; }
+.lm-progress-steps [aria-current] { font-weight: 800; color: var(--green-deep); }
+[data-pg-visual="multi"] .lm-progress-steps {
+  display: flex; gap: .5rem; flex-wrap: wrap; list-style: none; padding: 0;
+}
+[data-pg-visual="multi"] .lm-progress-steps li { border: 1px solid var(--line); border-radius: .5rem; padding: .4rem .6rem; }
+.lm-spinner { display: block; margin: .65rem .1rem; width: 1.35rem; height: 1.35rem; border: 3px solid var(--line); border-top-color: var(--green); border-radius: 50%; animation: lm-spin .95s linear infinite; }
+.lm-dots { display: flex; gap: .32rem; margin: .65rem .1rem; }
+.lm-dots i { width: .5rem; height: .5rem; border-radius: 50%; background: var(--green); animation: lm-pulse 1.1s ease-in-out infinite alternate; }
+.lm-dots i:nth-child(2) { animation-delay: .17s; }
+.lm-dots i:nth-child(3) { animation-delay: .34s; }
+@keyframes lm-spin { to { transform: rotate(360deg); } }
+@keyframes lm-pulse { from { opacity: .4; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .lm-spinner, .lm-dots i { animation: none; }
+}
+
+
+#storage .storage-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+}
+
+#storage .storage-layout label,
+#storage .storage-details label {
+  display: block;
+  font-weight: 620;
+  margin-block-end: .35rem;
+}
+
+#storage textarea,
+#storage select {
+  background: var(--paper, #fffdf8);
+  color: var(--ink, #242925);
+  box-sizing: border-box;
+  border: 1px solid #818b83;
+  border-radius: .4rem;
+}
+
+#storage textarea {
+  display: block;
+  padding: .65rem;
+  resize: vertical;
+  width: 100%;
+  font: inherit;
+  font-size: 1rem;
+}
+
+#storage select {
+  width: min(100%, 24rem);
+  min-height: 44px;
+  margin-block: .2rem .4rem;
+  font: inherit;
+}
+
+#storage .storage-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin-block-start: .65rem;
+}
+
+#storage button {
+  min-height: 44px;
+  font: inherit;
+}
+
+#storage .storage-indicators {
+  padding: .75rem 1rem;
+  background: #ebeee6;
+  color: #202b24;
+  border-radius: .6rem;
+}
+
+#storage .storage-indicator {
+  margin: 0;
+  font-size: 1.15em;
+  font-weight: 750;
+}
+
+#storage .storage-indicator[data-state="failed"],
+#storage .storage-indicator[data-state="conflict"] {
+  color: #8b2115;
+}
+
+#storage .storage-indicators dl {
+  display: grid;
+  grid-template-columns: fit-content(45%) minmax(0, 1fr);
+  gap: .3rem .75rem;
+  margin-block-end: 0;
+}
+
+#storage .storage-indicators dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+#storage .storage-details {
+  border-top: 1px solid #babfb0;
+  margin-block-start: .9rem;
+  padding-block-start: .65rem;
+}
+
+#storage summary {
+  font-weight: 650;
+  cursor: pointer;
+}
+
+#storage .storage-details p {
+  margin-block: .55rem .65rem;
+}
+
+#storage [data-storage-observation] {
+  padding: .7rem;
+  background: #202b24;
+  color: #eff2e8;
+  border-radius: .5rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+
+.dnec-motion-stage { position: relative; height: 9rem; margin-block: 1rem; background: #e8edf0; border: 1px solid #66737d; }
+.dnec-motion-stage span { position: absolute; inset-inline-start: 1rem; }
+#dnec-motion-bar { top: 4.5rem; border: 1px solid #1d2a33; background: white; width: 10rem; padding: .3rem; text-align: center; }
+#dnec-motion-bar[data-shifted="true"] { top: 1rem; }
+#dnec-motion-point { top: 4.9rem; inset-inline-start: 5.6rem; color: #95180c; font-weight: 900; }
+
+
+#tests .tests-table-frame {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+#tests table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: start;
+}
+
+#tests th,
+#tests td {
+  padding: .5rem;
+  border-block-end: 1px solid currentColor;
+  text-align: start;
+  vertical-align: top;
+}
+
+#tests [data-tests-state="FAIL"] {
+  font-weight: bold;
+}
+
+
+
+
+:root{color-scheme:light} section>section{min-width:0;margin-block:1.3rem;padding:.85rem 0;border-top:1px solid #becbd1} .lm-main{min-width:0;overflow-wrap:anywhere} .lm-main pre{max-width:100%;overflow:auto} .lm-main select{max-width:100%} button,select{min-height:44px} .lm-main details{margin-block:1rem} .lm-main .tests-table-frame{overflow:auto;max-width:100%}</style></head><body><a class="lm-skip" href="#lm-main">内容へ移動</a><header class="lm-mast"><div class="lm-mast-inner"><p class="lm-wordmark">Loading Museum / DN〜EC</p><h1>統合確認室</h1><p>歴史展示を起点に、工房で部品を操作し、研究室で故障・互換性・証拠を調べる7室です。</p></div></header><div class="lm-layout"><nav class="lm-nav" aria-label="研究施設"><ul><li><a data-lm-room="exhibits" href="#exhibits">歴史展示室</a></li><li><a data-lm-room="workshop" href="#workshop">UI部品工房</a></li><li><a data-lm-room="motion" href="#motion">モーション研究室</a></li><li><a data-lm-room="faults" href="#faults">故障実験室</a></li><li><a data-lm-room="testroom" href="#testroom">互換性試験室</a></li><li><a data-lm-room="evidenceroom" href="#evidenceroom">証拠閲覧室</a></li><li><a data-lm-room="acceptance" href="#acceptance">統合管理室</a></li></ul></nav><main id="lm-main" class="lm-main" tabindex="-1"><noscript><p>操作にはJavaScriptが必要です。</p></noscript><section id="exhibits" aria-labelledby="exhibits-title"><h2 id="exhibits-title">歴史展示室</h2><p>四つの固定展示と技術史の所蔵資料を照合します。本HTMLに実展示一式は入っていません。</p><section id="history" aria-labelledby="history-title">
+  <h2 id="history-title">歴史展示室</h2>
+  <p>画面の変化と、操作が内部の状態をどう変えるかを見比べる4つの展示です。このHTMLは研究確認版です。各固定展示の操作は、動作版の固定ファイルから確認します。</p>
+  <ul>
+    <li><strong>Xerox Alto／BitBLT</strong>　矩形の転送元と転送先を指定し、置換・OR・XORで変わる画素を観察します。<a href="https://github.com/tetsujisugimori-coder/Loading-museum/tree/7ce881c5e129a50b94df08c6ec35e229cb23122a/docs/historical-motion-collections/phase2/alto-bitblt">固定版 #101 の解説</a></li>
+    <li><strong>BBS／ANSI</strong>　受信途中と完了を比べ、命令がそろった時点の描画、コマの切替、点滅を観察します。<a href="https://github.com/tetsujisugimori-coder/Loading-museum/pull/102">固定版 #102 の解説</a></li>
+    <li><strong>Apple I／II</strong>　入門ツアーの6章と、章本文・操作展示・詳しい解説の対応を観察します。<a href="https://github.com/tetsujisugimori-coder/Loading-museum/pull/103">固定版 #103 の解説</a></li>
+    <li><strong>Macintosh</strong>　二つの窓の前後関係、ドラッグ中の点線、確定や取り消しで変わる位置と解説を観察します。<a href="https://github.com/tetsujisugimori-coder/Loading-museum/blob/35b295138f977bdb40b4cd5d6c493c560afb431d/docs/historical-motion-collections/macintosh-window-regression.md">固定版 #104 の修正記録</a></li>
+  </ul>
+  <details><summary>歴史資料と再現範囲</summary><p>1973年のAltoはXerox PARCの研究機、1983年のLisaと1984年のMacintoshはAppleの別製品です。入力機器、ビットマップ画面、ウィンドウ操作という共通点はありますが、相互に同じ操作やOSとは見なしません。</p><p><a href="https://computerhistory.org/exhibits/hello-the-mac-at-40/">Computer History Museum：MacintoshとLisa</a>・<a href="https://www.computerhistory.org/revolution/input-output/14/347/1520">収蔵記録：Xerox Alto</a>。BBSとApple I／IIは当館の解説につなぎ、史料・実機・展示の再現を混同しません。</p></details><p><a href="#testroom">共通試験室へ</a></p>
+</section>
+
+<section aria-labelledby="dnec-alto-title">
+  <h3 id="dnec-alto-title">Altoの矩形転送と処理表示</h3>
+  <p>固定の12画素を使う技術解説の適用試作。画素処理数と実際に値が変わった画素数を比較します。</p>
+  <label for="dnec-alto-mode">演算</label>
+  <select id="dnec-alto-mode"><option>Replace</option><option>OR</option><option>XOR</option></select>
+  <button type="button" id="dnec-alto-step">次の画素を転送</button>
+  <button type="button" id="dnec-alto-reset">初期化</button>
+  <progress id="dnec-alto-progress" aria-label="転送した画素数" max="12" value="0"></progress>
+  <p id="dnec-alto-status" role="status"></p>
+  <pre id="dnec-alto-pixels" aria-label="転送元と転送先のビット列"></pre>
+</section>
+</section><section id="workshop" aria-labelledby="workshop-title"><h2 id="workshop-title">UI部品工房</h2><p>選択・処理進捗・保存の状態が一致しない実例を、合成データで試せます。</p><section id="d6-components" aria-labelledby="d6-components-title">
+  <h3 id="d6-components-title">第6次 共通UI比較教材</h3>
+  <p>教材は合成データで動作します。選択の確定と保存の操作は教材内で再現します。</p>
+
+  <section id="d6-selection" aria-labelledby="d6-selection-title">
+    <h4 id="d6-selection-title">Selection　選択した版と確定する版</h4>
+    <div class="d6-tools">
+      <label for="d6-selection-mode">選択方式</label>
+      <select id="d6-selection-mode"><option value="multiple">複数</option><option value="single">単一</option></select>
+    </div>
+    <fieldset>
+      <legend>処理する対象</legend>
+      <label class="d6-choice"><input type="checkbox" id="d6-select-all"> 選択可能な対象をすべて選ぶ</label>
+      <p id="d6-all-reason" hidden>全選択は複数選択で利用できます。</p>
+      <div id="d6-selection-list"></div>
+    </fieldset>
+    <div class="d6-tools">
+      <button type="button" id="d6-selection-clear">選択を取り消す</button>
+      <button type="button" id="d6-selection-restore">過去の選択を復元</button>
+      <button type="button" id="d6-selection-confirm" aria-describedby="d6-selection-status">現在の選択を確定</button>
+    </div>
+    <p id="d6-selection-status" role="status" aria-atomic="true"></p>
+    <p id="d6-selection-receipt" role="status">確定記録なし</p>
+    <ul id="d6-selection-diff" aria-label="選択時と現在の対象の差"></ul>
+    <details>
+      <summary>選択後に対象を変更する</summary>
+      <div class="d6-tools">
+        <button type="button" id="d6-selection-add">試験票Dを追加</button>
+        <button type="button" id="d6-selection-version">試験票Aの世代を更新</button>
+        <button type="button" id="d6-selection-remove">試験票Aを消失させる</button>
+        <button type="button" id="d6-selection-block">試験票Bの許可を切り替える</button>
+        <button type="button" id="d6-selection-reset">教材を初期化</button>
+      </div>
+    </details>
+  </section>
+
+  <section id="d6-progress" aria-labelledby="d6-progress-title">
+    <h4 id="d6-progress-title">Progress　同じ処理率を比較する</h4>
+    <div class="d6-tools">
+      <label for="d6-progress-case">比較する状態</label>
+      <select id="d6-progress-case"></select>
+      <label for="d6-progress-view">表示方式</label>
+      <select id="d6-progress-view">
+        <option value="overview">概要と詳細展開</option>
+        <option value="bar">プログレスバー</option>
+        <option value="steps">段階表示</option>
+        <option value="list">状態一覧</option>
+      </select>
+    </div>
+    <p id="d6-progress-status" role="status" aria-atomic="true"></p>
+    <div id="d6-progress-bar"><progress id="d6-progress-rate" max="100" aria-label="処理進捗率"></progress></div>
+    <ol id="d6-progress-steps" aria-label="現在の処理段階" hidden>
+      <li>処理</li><li>生成・照合</li><li>判定</li>
+    </ol>
+    <dl id="d6-progress-list" class="d6-facts" hidden></dl>
+    <details id="d6-progress-detail">
+      <summary>12の観測項目</summary>
+      <dl id="d6-progress-axes" class="d6-facts"></dl>
+    </details>
+    <p id="d6-progress-limits"></p>
+  </section>
+
+  <section id="d6-storage" aria-labelledby="d6-storage-title">
+    <h4 id="d6-storage-title">保存状態　書込みから復旧まで</h4>
+    <div class="d6-tools">
+      <label for="d6-storage-case">比較する保存状態</label>
+      <select id="d6-storage-case"></select>
+      <button type="button" id="d6-storage-next">正常な保存を一段進める</button>
+    </div>
+    <p id="d6-storage-status" role="status" aria-atomic="true"></p>
+    <dl id="d6-storage-layers" class="d6-facts"></dl>
+  </section>
+</section>
+<section id="selection" aria-labelledby="selection-title">
+  <h2 id="selection-title">Selection研究室</h2>
+  <p>表示の並びや絞り込みが変わっても、選択は項目のIDに結び付きます。非表示の選択は件数欄で確認できます。</p>
+  <div class="selection-controls">
+    <label>選び方
+      <select data-selection-control="mode">
+        <option value="multiple">複数選ぶ</option>
+        <option value="single">一つだけ選ぶ</option>
+      </select>
+    </label>
+    <label>分類で絞る
+      <select data-selection-control="filter">
+        <option value="all">すべて</option>
+        <option value="exhibit">展示</option>
+        <option value="test">試験</option>
+        <option value="evidence">証拠</option>
+      </select>
+    </label>
+    <label>並べ替え
+      <select data-selection-control="sort">
+        <option value="original">登録順</option>
+        <option value="ascending">ID昇順</option>
+        <option value="descending">ID降順</option>
+      </select>
+    </label>
+  </div>
+  <fieldset class="selection-set">
+    <legend>項目</legend>
+    <p data-selection-empty hidden>この分類の表示項目はありません。</p>
+    <ul data-selection-list></ul>
+  </fieldset>
+  <p data-selection-count role="status" aria-atomic="true"></p>
+  <div class="selection-controls" role="group" aria-label="一括操作">
+    <button type="button" data-selection-action="all-visible">表示中をすべて選択</button>
+    <button type="button" data-selection-action="all">全項目を選択</button>
+    <button type="button" data-selection-action="invert-visible">表示中を反転</button>
+    <button type="button" data-selection-action="clear">すべて解除</button>
+    <button type="button" data-selection-action="undo">選択変更を取り消す</button>
+  </div>
+  <fieldset class="selection-set" data-selection-range>
+    <legend>範囲を追加する</legend>
+    <p id="selection-range-help">現在の表示順で、開始から終了までの両端を含みます。キーボードやマウスでは、先に一項目を操作してから Shift を押しながら別の項目を選ぶこともできます。</p>
+    <div class="selection-controls">
+      <label>開始 <select data-selection-control="start" aria-describedby="selection-range-help"></select></label>
+      <label>終了 <select data-selection-control="end" aria-describedby="selection-range-help"></select></label>
+      <button type="button" data-selection-action="range">範囲を選択</button>
+    </div>
+  </fieldset>
+  <div class="selection-apply">
+    <p>確認処理には非表示の選択も含まれます。</p>
+    <button type="button" data-selection-action="apply">選択を確認処理へ渡す</button>
+    <p data-selection-applied role="status" aria-atomic="true">確認処理はまだ実行されていません。</p>
+  </div>
+  <details class="selection-observation">
+    <summary>表示と内部の選択IDを照合する</summary>
+    <dl>
+      <dt>表示中で選択済みのID</dt>
+      <dd data-selection-visible>—</dd>
+      <dt>内部で選択済みの全ID</dt>
+      <dd data-selection-internal>—</dd>
+      <dt>非表示で選択済みのID</dt>
+      <dd data-selection-hidden>—</dd>
+    </dl>
+    <p>並べ替えや絞り込みの操作は表示を変更します。選択の取り消しは選択内容と選び方に適用されます。</p>
+  </details>
+</section>
+
+<section id="progress" aria-labelledby="progress-title">
+  <header class="lm-room-heading">
+    <p class="lm-kicker">進捗表示</p>
+    <h2 id="progress-title">処理の進み具合を確かめる</h2>
+    <p>実験データを1件ずつ検査します。処理件数、結果照合、保存を個別に観察できます。</p>
+  </header>
+  <p><strong>見どころ：</strong>「結果の照合で失敗」を選び、開始すると処理件数が100%になっても結果は不一致です。保存は別軸です。所要時間はモデル値です。</p><div class="lm-progress-controls">
+    <label>件数の扱い
+      <select data-pg-setting="mode">
+        <option value="known">全件数が既知</option>
+        <option value="unknown">全件数が最後まで不明</option>
+      </select>
+    </label>
+    <label>進捗表現
+      <select data-pg-setting="visual">
+        <option value="bar">進捗バー</option>
+        <option value="spinner">スピナー</option>
+        <option value="dots">点群</option>
+        <option value="steps">段階表示</option>
+        <option value="multi">複数工程</option>
+        <option value="count">件数のみ</option>
+      </select>
+    </label>
+    <label>実験の条件
+      <select data-pg-setting="scenario">
+        <option value="normal">通常</option>
+        <option value="wait">途中で応答を待つ</option>
+        <option value="fail">故障対照：途中で処理失敗</option>
+        <option value="verification-fail">故障対照：結果照合に失敗</option>
+      </select>
+    </label>
+  </div>
+  <div class="lm-actions">
+    <button type="button" data-pg-action="start">開始</button>
+    <button type="button" data-pg-action="pause" disabled>一時停止</button>
+    <button type="button" data-pg-action="resume" disabled>再開</button>
+    <button type="button" data-pg-action="cancel" disabled>取消</button>
+    <button type="button" data-pg-action="retry" disabled>再試行</button>
+  </div>
+  <div class="lm-progress-status">
+    <p role="status" aria-atomic="true" data-progress-phase>待機中</p>
+    <p data-progress-count>処理済み 0件</p>
+    <p data-progress-basis>開始すると処理件数を表示します。</p>
+    <div data-progress-percent hidden>
+      <label>処理済み割合 <progress value="0" max="30"></progress></label>
+      <output data-pg-percent-text></output>
+    </div>
+    <div data-pg-unknown-bar hidden><progress aria-label="処理中、全件数不明"></progress></div>
+    <span class="lm-spinner" data-pg-spinner hidden aria-hidden="true"></span>
+    <span class="lm-dots" data-pg-dots hidden aria-hidden="true"><i></i><i></i><i></i></span>
+    <ol class="lm-progress-steps" data-pg-steps hidden aria-label="処理工程">
+      <li data-pg-step="run">処理</li><li data-pg-step="verify">結果照合</li><li data-pg-step="result">結果参照</li>
+    </ol>
+  </div>
+  <dl class="lm-facts">
+    <div><dt>結果照合</dt><dd data-pg-verification>未実施</dd></div>
+    <div><dt>保存</dt><dd data-pg-saved>未実施</dd></div>
+    <div><dt>結果</dt><dd data-pg-result>未生成</dd></div>
+  </dl>
+  <details><summary>観察方法と技術解説</summary>
+    <p>件数を取得できる場合は「処理済み件数 ÷ 全件数」で計算します。件数不明の間は件数と活動の目印を表示します。応答待ちの間は処理済み件数を維持します。100%に到達した後、別の処理で結果を検算します。この実験の結果は画面内のメモリーに保持します。</p>
+    <p>点群は活動を伝えるための表現です。Geminiで観察された点群や段階表示を比較の参考にしています。<a href="https://github.com/tetsujisugimori-coder/Loading-museum/issues/118">研究 Issue #118</a></p>
+    <pre data-pg-inspector aria-label="進捗の内部状態"></pre>
+  </details>
+</section>
+
+<section id="storage" aria-labelledby="storage-heading">
+  <h2 id="storage-heading">保存状態研究室</h2>
+  <p data-storage-mode>保存環境を確認中</p>
+  <div class="storage-layout">
+    <div>
+      <label for="storage-draft">実験用の短い原稿</label>
+      <textarea id="storage-draft" rows="3" maxlength="4096" spellcheck="false"></textarea>
+      <div class="storage-controls">
+        <button type="button" data-storage-action="save">保存</button>
+        <button type="button" data-storage-action="verify">再取得して照合</button>
+        <button type="button" data-storage-action="restore">スナップショットから復元</button>
+        <button type="button" data-storage-action="reload">保存版を読み込む</button>
+      </div>
+    </div>
+    <div class="storage-indicators">
+      <p class="storage-indicator" data-storage-status data-state="unknown" role="status">状態不明</p>
+      <p data-storage-message></p>
+      <dl>
+        <dt>編集の基点</dt><dd data-storage-base>—</dd>
+        <dt>直近の保存・読取り</dt><dd data-storage-revision>—</dd>
+        <dt>記録上の保存時刻</dt><dd data-storage-time>—</dd>
+        <dt>再取得照合</dt><dd data-storage-verification>—</dd>
+      </dl>
+    </div>
+  </div>
+  <details class="storage-details">
+    <summary>故障を試す</summary>
+    <label for="storage-fault">故障条件</label>
+    <select id="storage-fault" data-storage-fault>
+      <option value="none">なし</option>
+      <option value="abort">保存途中で中断</option>
+      <option value="quota">容量不足（注入）</option>
+      <option value="write">書込み失敗（注入）</option>
+      <option value="stale">古い版から保存（既存の保存版が必要）</option>
+      <option value="readback">保存完了後の再取得失敗（注入）</option>
+      <option value="hash">復元時のハッシュ不一致（注入）</option>
+    </select>
+    <p>保存・再取得照合・復元の各操作に該当する故障だけを適用します。中断は実動作版で書込み要求後にトランザクションを取り消します。</p>
+    <button type="button" data-storage-action="compete">同じ基点の2書込みを競合させる</button>
+    <p>実動作版では、同じURLを2タブで開いてそれぞれ「保存」する方法も試せます。「保存版を読み込む」と編集欄が置き換わります。</p>
+  </details>
+  <details class="storage-details">
+    <summary>確認した範囲と内部状態を見る</summary>
+    <p>照合と保存は操作時点の観測です。端末やブラウザー領域が失われた後の復元、他の保存先と比べた最新性は未測定です。</p>
+    <ul data-storage-layers></ul>
+    <pre data-storage-observation tabindex="0"></pre>
+  </details>
+</section>
+
+</section><section id="motion" aria-labelledby="motion-title"><h2 id="motion-title">モーション研究室</h2><p>描画直後の入力と、操作する対象が安定したときの入力を比較します。</p><section aria-labelledby="dnec-motion-title">
+  <h3 id="dnec-motion-title">初回押下で座標がずれる条件</h3>
+  <p>合成教材。観測時点の座標で押す操作を、表示の移動がある場合と比べます。</p>
+  <label><input type="checkbox" id="dnec-motion-shift" checked> 押下前にタイトルバーが移動する</label>
+  <div class="dnec-motion-stage" aria-hidden="true"><span id="dnec-motion-bar">Read Me</span><span id="dnec-motion-point">＋</span></div>
+  <button type="button" id="dnec-motion-aim">タイトル中央を記録</button>
+  <button type="button" id="dnec-motion-press" disabled>記録位置を押下</button>
+  <p id="dnec-motion-state" role="status">タイトル中央を記録してください。</p>
+</section>
+</section><section id="faults" aria-labelledby="faults-title"><h2 id="faults-title">故障実験室</h2><p>同じ条件で正常・異常・改善を切り替えます。各状態は合成教材です。</p><section aria-labelledby="dnec-fault-title">
+  <h3 id="dnec-fault-title">故障の発生から回復まで</h3>
+  <label for="dnec-fault-case">試験条件</label>
+  <select id="dnec-fault-case"></select>
+  <fieldset id="dnec-fault-mode">
+    <legend>比較する状態</legend>
+    <label><input type="radio" name="dnec-fault-mode" value="0" checked> 正常</label>
+    <label><input type="radio" name="dnec-fault-mode" value="1"> 異常</label>
+    <label><input type="radio" name="dnec-fault-mode" value="2"> 改善</label>
+  </fieldset>
+  <p id="dnec-fault-result" role="status"></p>
+  <dl id="dnec-fault-detail" class="lm-facts"></dl>
+  <p>描画と押下座標の関係は、<a href="#motion" data-lm-destination="motion">モーション研究室</a>で操作できます。</p>
+</section>
+<section aria-labelledby="dnec-assist-title">
+  <h3 id="dnec-assist-title">アシスタントが介入する条件</h3>
+  <label for="dnec-assist-case">観測条件</label>
+  <select id="dnec-assist-case"></select>
+  <label><input type="checkbox" id="dnec-assist-deny"> このセッションの提案を拒否する</label>
+  <button type="button" id="dnec-assist-observe">観測する</button>
+  <button type="button" id="dnec-assist-dismiss" disabled>提案を閉じる</button>
+  <p id="dnec-assist-state" role="status">合成教材。助言の表示だけを試します。</p>
+</section>
+<section id="tests" aria-labelledby="tests-title">
+  <h2 id="tests-title">故障実験室</h2>
+  <p>正常な記録を受け入れ、食い違いのある記録を検出できるか確かめます。合成試験は展示の試験原票を書き換えません。</p>
+  <h3>合成対照</h3>
+  <button type="button" data-tests-fixtures>正常対照と故障対照を実行</button>
+  <p data-tests-fixture-status role="status">NOT_TESTED</p>
+  <div class="tests-table-frame">
+    <table>
+      <thead><tr><th scope="col">確認項目</th><th scope="col">正常対照</th><th scope="col">故障対照</th></tr></thead>
+      <tbody data-tests-rows></tbody>
+    </table>
+  </div>
+  <h3>実画面の観測</h3>
+  <p>各研究室を操作してから実行すると、画面の表示とその時点の内部値を照合します。</p>
+  <button type="button" data-tests-live>現在の表示と内部値を照合</button>
+  <ul data-tests-live-results aria-live="polite"><li>NOT_TESTED</li></ul>
+</section>
+
+<section aria-labelledby="cx-fault-title"><h3 id="cx-fault-title">12条件を一つずつ操作する</h3><p>ここは追加の合成教材です。先行の記録照合24件とは別で、実通信・原証拠・実保存先は変えません。</p><label for="cx-fault">故障条件</label><select id="cx-fault"></select> <button id="cx-fault-mode" type="button" aria-pressed="true">同条件の正常対照へ</button><p id="cx-fault-answer" role="status"></p><dl class="lm-facts" id="cx-fault-state"></dl></section></section><section id="testroom" aria-labelledby="testroom-title"><h2 id="testroom-title">互換性試験室</h2><p>クラウド試験は実機操作の代わりにしません。</p><section id="iphone" aria-labelledby="iphone-title">
+  <h3 id="iphone-title">iPhone Safariの共通試験</h3>
+  <ol>
+    <li>Windows ZIPを展開します。ギャラリアとiPhoneを家庭内の同じWi-Fiにつなぎ、<code>START-LOADING-MUSEUM-LAN.cmd</code> を起動します。PCのプライベートIPv4を入力し、表示URLをiPhoneのSafariで開きます。PCだけで確認する場合は <code>START-LOADING-MUSEUM.cmd</code> を使います。</li>
+    <li>展示、試験項目、試行番号を選び、「展示を開く」を押します。初回入力の比較はMacintoshの「DN〜EC修正前」「DN〜EC修正候補」で同じDN01・DN02を試します。</li>
+    <li>Safariの戻る操作で試験票に戻ります。実際の表示と判定を記録し、最後に「JSONを出力」で控えを保存します。押し直した結果は別の試行へ記録します。</li>
+  </ol>
+  <p>未実施の行はNOT_TESTEDです。物理iPhoneの結果とWindowsブラウザー、クラウドWebKitの結果は個別の試験票で扱います。</p>
+</section>
+<label for="cx-target">試験対象</label><select id="cx-target"><option value="alto">#101 Alto / BitBLT</option><option value="bbs">#102 BBS / ANSI</option><option value="apple">#103 Apple I / II</option><option value="mac">#104 Macintosh</option></select><div id="cx-test" role="status"></div><p>この画面に登録された観察項目は比較用です。正式な記録は対象の固定版・試行番号・実機を識別できる試験票へ。</p></section><section id="evidenceroom" aria-labelledby="evidenceroom-title"><h2 id="evidenceroom-title">証拠閲覧室</h2><p>原証拠、取得の経路、正式保全の認定は別々に確認します。</p><section id="evidence" aria-labelledby="evidence-title">
+  <header class="lm-room-heading">
+    <p class="lm-kicker">証拠閲覧</p>
+    <h2 id="evidence-title">固定版と試験結果を照合する</h2>
+    <p>試験を動かしたコミットと、実際に試した展示のコミットを照合してから結果を読みます。</p>
+  </header>
+  <dl class="lm-facts">
+    <div><dt>既存展示の実機判定</dt><dd>現固定版の試験票は未試験</dd></div>
+    <div><dt>原証拠3件</dt><dd>既存の正式保全記録あり</dd></div>
+    <div><dt>この画面の試験</dt><dd>故障実験室で実行</dd></div>
+  </dl>
+  <ul>
+    <li><a href="https://github.com/tetsujisugimori-coder/Loading-museum/actions/runs/48236119348">Apple現行版・Macintosh旧版の特設CI Run</a></li>
+    <li><a href="https://github.com/tetsujisugimori-coder/Loading-museum/issues/100#issuecomment-7652560728">原証拠3件の既存正式保全記録</a></li>
+    <li><a href="https://github.com/tetsujisugimori-coder/Loading-museum/issues/107#issuecomment-7653067146">所有者承認と審査の範囲</a></li>
+  </ul>
+  <p>先行3件は既存の限定範囲の原証拠です。第CX〜DMの新たな正式CI・保全成立を意味しません。保存先へのアクセスは既存の所有者権限に従います。</p>
+</section>
+
+</section><section id="acceptance" aria-labelledby="acceptance-title"><h2 id="acceptance-title">統合管理室</h2><p>展示の受入は、部品研究の進捗と別に判断します。</p><p>展示の限定完成・正式受入はHOLDです。PC実ブラウザー、物理iPhone、正式CI、独立審査、原証拠を個別に確認します。</p><label for="cx-review">展示候補</label><select id="cx-review"><option value="alto">#101 Alto / BitBLT</option><option value="bbs">#102 BBS / ANSI</option><option value="apple">#103 Apple I / II</option><option value="mac">#104 Macintosh</option></select><div id="cx-gate" role="status"></div><h3>共同研究</h3><ul><li>Intelligent UI Museum：対話内のUI選択とユーザー承認。</li><li>Execution Trust Lab：実行主体、対象同一性と観測鮮度。</li><li>Storage Reliability Lab：保存競合、巻き戻り、復旧。</li><li>git-preservation-gate：原証拠と保全。</li><li>WebKit Compatibility Lab：描画、座標とイベント受付。</li></ul></section></main></div><footer class="lm-footer"><p>Loading Museum · DN〜EC オフライン研究版</p></footer><script>
+(() => {
+  const source = Array.from('101101010101', Number);
+  const original = Array.from('110010101001', Number);
+  const mode = document.querySelector('#dnec-alto-mode');
+  const step = document.querySelector('#dnec-alto-step');
+  const progress = document.querySelector('#dnec-alto-progress');
+  const status = document.querySelector('#dnec-alto-status');
+  const pixels = document.querySelector('#dnec-alto-pixels');
+  let count = 0;
+  let result = original.slice();
+  function render() {
+    progress.value = count;
+    status.textContent = `転送 ${count} / ${source.length} 画素、変更 ${result.filter((bit, i) => bit !== original[i]).length} 画素。`;
+    pixels.textContent = `転送元  ${source.join(' ')}\n転送先  ${result.join(' ')}`;
+    step.disabled = count === source.length;
+  }
+  function reset() { count = 0; result = original.slice(); render(); }
+  step.addEventListener('click', () => {
+    const a = source[count];
+    const b = original[count];
+    result[count] = { Replace: a, OR: a | b, XOR: a ^ b }[mode.value];
+    count++;
+    render();
+  });
+  document.querySelector('#dnec-alto-reset').addEventListener('click', reset);
+  mode.addEventListener('change', reset);
+  render();
+})();
+
+(() => {
+  "use strict";
+  const root = document.getElementById("d6-components");
+  if (!root) return;
+
+  const get = (id) => root.querySelector(`#d6-${id}`);
+  const setOptions = (select, labels) => {
+    select.replaceChildren(...labels.map((label, index) => new Option(label, String(index))));
+  };
+  function renderFacts(list, pairs) {
+    list.replaceChildren(...pairs.map(([name, value]) => {
+      const row = document.createElement("div");
+      const term = document.createElement("dt");
+      const description = document.createElement("dd");
+      term.textContent = name;
+      description.textContent = value;
+      row.append(term, description);
+      return row;
+    }));
+  }
+
+  const selectionMode = get("selection-mode");
+  const selectAll = get("select-all");
+  const list = get("selection-list");
+  const selected = new Map();
+  const today = () => new Map([
+    ["A", { generation: 1, present: true }],
+    ["B", { generation: 1, present: true }],
+    ["C", { generation: 2, present: true, reason: "閲覧のみに許可された対象" }],
+    ["D", { generation: 1, present: false }],
+  ]);
+  let catalog = today();
+  const oldSelection = new Map([["A", 0], ["C", 1]]);
+  const rows = new Map();
+
+  for (const id of catalog.keys()) {
+    const label = document.createElement("label");
+    label.className = "d6-choice";
+    const input = document.createElement("input");
+    const text = document.createElement("span");
+    label.append(input, text);
+    list.append(label);
+    rows.set(id, { label, input, text });
+
+    input.addEventListener("change", () => {
+      if (selectionMode.value === "single") selected.clear();
+      if (input.checked) selected.set(id, catalog.get(id).generation);
+      else selected.delete(id);
+      renderSelection();
+    });
+  }
+
+  function usableIds() {
+    return [...catalog].filter(([, item]) => item.present && !item.reason).map(([id]) => id);
+  }
+
+  function selectionDifferences() {
+    return [...selected].flatMap(([id, generation]) => {
+      const current = catalog.get(id);
+      const notes = [];
+      if (!current?.present) notes.push("現在は消失");
+      if (current?.present && generation !== current.generation) notes.push(`現在は世代 ${current.generation}`);
+      if (current?.present && current.reason) notes.push(current.reason);
+      return notes.length ? [`試験票${id}（選択時は世代 ${generation}） → ${notes.join("、")}`] : [];
+    });
+  }
+
+  function renderSelection() {
+    const single = selectionMode.value === "single";
+    const eligible = usableIds();
+    const currentSelected = eligible.filter((id) => selected.has(id)).length;
+    const differences = selectionDifferences();
+    for (const [id, { label, input, text }] of rows) {
+      const item = catalog.get(id);
+      const inputType = single ? "radio" : "checkbox";
+      if (input.type !== inputType) input.type = inputType;
+      input.name = single ? "d6-selection-rows" : `d6-selection-${id}`;
+      label.hidden = !item.present;
+      input.disabled = Boolean(item.reason);
+      input.checked = selected.has(id);
+      text.textContent = `試験票${id} · 世代 ${item.generation}${item.reason ? `（選択不可：${item.reason}）` : ""}`;
+    }
+    selectAll.checked = eligible.length > 0 && currentSelected === eligible.length;
+    selectAll.indeterminate = currentSelected > 0 && currentSelected < eligible.length;
+    selectAll.disabled = single || eligible.length === 0;
+    get("all-reason").hidden = !single;
+    get("selection-clear").disabled = selected.size === 0;
+    get("selection-confirm").disabled = selected.size === 0 || differences.length > 0;
+    get("selection-add").disabled = catalog.get("D").present;
+    get("selection-version").disabled = !catalog.get("A").present;
+    get("selection-remove").disabled = !catalog.get("A").present;
+    get("selection-status").textContent = differences.length
+      ? `${selected.size} 件を選択。確定 HOLD。差のある対象を確認して選び直してください。`
+      : `${selected.size} 件を選択。${selected.size ? "確定時に世代を再照合します。" : "対象を選ぶと確定できます。"}`;
+    get("selection-diff").replaceChildren(...differences.map((difference) => {
+      const row = document.createElement("li");
+      row.textContent = difference;
+      return row;
+    }));
+  }
+
+  selectionMode.addEventListener("change", () => {
+    if (selectionMode.value === "single" && selected.size > 1) {
+      const first = selected.entries().next().value;
+      selected.clear();
+      selected.set(...first);
+    }
+    renderSelection();
+  });
+  selectAll.addEventListener("change", () => {
+    selected.clear();
+    if (selectAll.checked) {
+      for (const id of usableIds()) selected.set(id, catalog.get(id).generation);
+    }
+    renderSelection();
+  });
+  const selectionActions = {
+    clear: () => selected.clear(),
+    restore: () => {
+      selected.clear();
+      selectionMode.value = "multiple";
+      for (const [id, generation] of oldSelection) selected.set(id, generation);
+    },
+    confirm: () => {
+      if (selected.size && !selectionDifferences().length) {
+        const receipt = [...selected].map(([id, generation]) => `試験票${id}・世代 ${generation}`);
+        get("selection-receipt").textContent = `確定記録 ${receipt.join("、")}`;
+      }
+    },
+    add: () => { catalog.get("D").present = true; },
+    version: () => { catalog.get("A").generation += 1; },
+    remove: () => { catalog.get("A").present = false; },
+    block: () => {
+      const item = catalog.get("B");
+      item.reason = item.reason ? undefined : "確定権限が取り消された対象";
+    },
+    reset: () => {
+      selected.clear();
+      catalog = today();
+      selectionMode.value = "multiple";
+      get("selection-receipt").textContent = "確定記録なし";
+    },
+  };
+  for (const [action, update] of Object.entries(selectionActions)) {
+    get(`selection-${action}`).addEventListener("click", () => {
+      update();
+      renderSelection();
+    });
+  }
+  renderSelection();
+
+  const complete = {
+    rate: 100, actor: "合成ワーカー A／試行 1", outcome: "正常完了", artifact: "成果物を生成済み",
+    identity: "PASS（生成時の版と現在の版が一致）", storage: "保存照合 PASS", review: "独立審査 PASS",
+    available: "利用可能", accepted: "正式受入 PASS", clock: "21:00:00 JST（教材内の現在観測）",
+    communication: "接続中", lifecycle: "完了", step: 2,
+  };
+  const running = {
+    ...complete, rate: 65, outcome: "実行中", artifact: "一部のみ生成", identity: "未照合", storage: "未保存",
+    review: "NOT_TESTED", available: "保留", accepted: "HOLD", lifecycle: "実行中", step: 0,
+  };
+  const progressCases = [
+    ["100%・正常完了", complete],
+    ["100%・成果物照合FAIL", { ...complete, identity: "FAIL（版の照合に失敗）", storage: "HOLD", review: "HOLD", available: "利用停止", accepted: "HOLD", step: 1 }],
+    ["100%・保存HOLD", { ...complete, storage: "HOLD（保存先で未読戻し）", available: "確認用のみ", accepted: "HOLD", step: 2 }],
+    ["100%・正式受入HOLD", { ...complete, accepted: "HOLD（承認待ち）" }],
+    ["65%・正常実行中", running],
+    ["65%・通信途絶", { ...running, outcome: "現在の結果 UNKNOWN", clock: "20:59:20 JST（40秒前の最終観測）", communication: "通信途絶", lifecycle: "現在の運転状態 UNKNOWN" }],
+    ["65%・停止確認済み", { ...running, outcome: "完了前に停止", lifecycle: "停止通知を確認済み" }],
+    ["総量不明", { ...running, rate: null, artifact: "25件を処理済み、総数 UNKNOWN" }],
+    ["古い観測結果", { ...complete, outcome: "前回は正常完了", identity: "前回 PASS・最新 UNKNOWN", clock: "20:30:00 JST（30分前の観測）", available: "最新性未確認", accepted: "前の版のみ PASS", communication: "接続中・更新待ち" }],
+    ["再試行・部分成功", { ...running, rate: 100, actor: "合成ワーカー B／試行 2", outcome: "部分成功（10件中8件）", artifact: "8件を生成", identity: "生成済みの8件を照合", storage: "8件の暫定退避", available: "照合済み8件のみ", lifecycle: "再試行終了", step: 2 }],
+    ["完了後に成果物が変更", { ...complete, artifact: "完了時の世代 1 → 現在は世代 2", identity: "FAIL（確定後に世代が変化）", storage: "世代1のみ保存済み", review: "世代1のみ PASS", available: "現行版の利用を保留", accepted: "世代2は HOLD", step: 1 }],
+  ];
+  const progressAxes = [
+    ["処理進捗率", "rate"], ["処理主体", "actor"], ["処理結果", "outcome"], ["成果物の生成", "artifact"],
+    ["同一性・照合", "identity"], ["保存", "storage"], ["独立審査", "review"], ["利用可能性", "available"],
+    ["正式受入", "accepted"], ["最終観測・鮮度", "clock"], ["通信", "communication"], ["停止・中断・再開", "lifecycle"],
+  ];
+  const progressCase = get("progress-case");
+  const progressView = get("progress-view");
+  setOptions(progressCase, progressCases.map(([label]) => label));
+
+  function renderProgress() {
+    const [, state] = progressCases[Number(progressCase.value)];
+    const view = progressView.value;
+    const rate = state.rate === null ? "総量不明" : `${state.rate}%`;
+    const progress = get("progress-rate");
+    if (state.rate === null) progress.removeAttribute("value");
+    else progress.value = state.rate;
+    get("progress-status").textContent = view === "bar"
+      ? `処理率 ${rate}`
+      : `処理率 ${rate} · ${state.outcome} · ${state.available} · ${state.communication}`;
+    get("progress-bar").hidden = !["overview", "bar"].includes(view);
+    get("progress-steps").hidden = view !== "steps";
+    get("progress-list").hidden = view !== "list";
+    get("progress-detail").hidden = view !== "overview";
+    for (const [index, item] of [...get("progress-steps").children].entries()) {
+      if (index === state.step) item.setAttribute("aria-current", "step");
+      else item.removeAttribute("aria-current");
+    }
+    const values = progressAxes.map(([label, key]) => [label, key === "rate" ? rate : state[key]]);
+    renderFacts(get("progress-axes"), values);
+    renderFacts(get("progress-list"), values);
+    get("progress-limits").textContent = {
+      overview: "概要には判断に必要な情報を表示します。全項目は詳細から確認できます。",
+      bar: "バーで読み取れるのは処理率です。表示方式を切り替えると他の項目も読めます。",
+      steps: "処理がどの段階にあるかを示します。照合・保全・受入の結果は状態一覧で読めます。",
+      list: "処理率・結果・状態・来歴を並べて比較します。",
+    }[view];
+  }
+  progressCase.addEventListener("change", renderProgress);
+  progressView.addEventListener("change", renderProgress);
+  renderProgress();
+
+  const storageLayers = ["完全性", "整合性", "原子性", "永続性", "最新性", "復旧可能性"];
+  const unknown = "UNKNOWN";
+  const untested = "NOT_TESTED";
+  const storageCases = [
+    ["編集中", "下書き世代2を編集中。永続先の観測は行っていません。"],
+    ["保存要求済み", "世代2の保存を要求。受付番号が発行されました。"],
+    ["書込み中", "世代2へ書込み中。コミットはまだ観測されていません。"],
+    ["書込み完了", "ストレージがコミットを返しました。別読取りでの確認を待っています。", [unknown, unknown, "コミット応答あり"]],
+    ["読戻し照合済み", "独立した読取り操作で世代2の内容・索引を照合しました。", ["PASS", "PASS", "コミット応答あり"]],
+    ["永続性確認", "隔離した再起動モデルで世代2の読戻しを確認しました。", ["PASS", "PASS", "コミット応答あり", "再起動の合成対照 PASS"]],
+    ["最新性確認", "当初の確認版、確定直前の現行版、読戻した世代が一致しました。", ["PASS", "PASS", "コミット応答あり", "再起動の合成対照 PASS", "世代2 PASS"]],
+    ["復旧可能性確認", "復元コピーを別領域で照合しました。", ["PASS", "PASS", "故障対照 PASS", "再起動の合成対照 PASS", "世代2 PASS", "隔離復元の合成対照 PASS"]],
+    ["暫定退避", "原物コピーを期限つきで退避しました。長期保全は審査待ちです。", ["退避コピー PASS", "PASS", untested, "長期保持 HOLD", "元の現行世代 UNKNOWN", "復元未試験"]],
+    ["正式長期保全", "認定先から別担当が直接再取得し、全バイト・保持条件・復元経路を確認した想定例です。", ["PASS", "PASS", untested, "認定された保持条件 PASS", "受領票の対象版 PASS", "独立復元 PASS"]],
+    ["保存競合", "別タブで世代3を確定。古い世代2の保存は保留し、双方の候補を保持します。", ["候補を別保管", "確定 HOLD", "古い上書きを拒否", unknown, "FAIL（比較時と確定時が不一致）", "双方の候補が存在"]],
+    ["巻き戻り疑い", "世代3の保存表示に対し、再読込みは世代2を返しました。", ["世代2の完全性のみ PASS", "世代の照合 FAIL", untested, "世代3の永続性 UNKNOWN", "FAIL（旧世代2）", "復元元の確認待ち"]],
+    ["保存状態不明", "応答・再取得の観測が得られず、世代と保存状態はUNKNOWNです。", [unknown, unknown, unknown, unknown, unknown, unknown]],
+  ];
+  const storageCase = get("storage-case");
+  const storageNext = get("storage-next");
+  setOptions(storageCase, storageCases.map(([label]) => label));
+
+  function renderStorage() {
+    const [label, detail, outcomes = []] = storageCases[Number(storageCase.value)];
+    get("storage-status").textContent = `${label} · ${detail}`;
+    renderFacts(get("storage-layers"), storageLayers.map((layer, index) => [layer, outcomes[index] ?? untested]));
+    storageNext.textContent = Number(storageCase.value) < 7 ? "正常な保存を一段進める" : "正常な保存を最初から試す";
+  }
+  storageCase.addEventListener("change", renderStorage);
+  storageNext.addEventListener("click", () => {
+    const index = Number(storageCase.value);
+    storageCase.value = String(index < 7 ? index + 1 : 0);
+    renderStorage();
+  });
+  renderStorage();
+})();
+
+(() => {
+  "use strict";
+
+  const root = document.getElementById("selection");
+  if (!root || root.hasAttribute("data-selection-ready")) return;
+
+  const items = [
+    { id: "ex-mac", label: "Macintoshのウィンドウ", group: "exhibit" },
+    { id: "ts-cancel", label: "操作取消の試験", group: "test" },
+    { id: "ev-ci", label: "正式CIの記録", group: "evidence" },
+    { id: "ex-apple", label: "Apple端末の操作", group: "exhibit" },
+    { id: "ev-local", label: "ローカル試験の記録", group: "evidence" },
+    { id: "ts-touch", label: "タッチ操作の試験", group: "test" },
+    { id: "ex-alto", label: "Altoの矩形転送", group: "exhibit" }
+  ];
+  const byId = new Map(items.map(item => [item.id, item]));
+  const controls = Object.fromEntries(
+    [...root.querySelectorAll("[data-selection-control]")].map(el => [el.dataset.selectionControl, el])
+  );
+  const buttons = Object.fromEntries(
+    [...root.querySelectorAll("[data-selection-action]")].map(el => [el.dataset.selectionAction, el])
+  );
+  const list = root.querySelector("[data-selection-list]");
+  const count = root.querySelector("[data-selection-count]");
+  const applied = root.querySelector("[data-selection-applied]");
+  const empty = root.querySelector("[data-selection-empty]");
+  const rangeControls = root.querySelector("[data-selection-range]");
+  const rows = new Map();
+
+  let selected = new Set();
+  let visible = items.map(item => item.id);
+  let lastApplied = [];
+  let mode = controls.mode.value;
+  let anchor = null;
+  let undo = null;
+
+  for (const item of items) {
+    const row = document.createElement("li");
+    row.className = "selection-item";
+    const label = document.createElement("label");
+    const input = document.createElement("input");
+    input.type = "checkbox";
+    input.dataset.itemId = item.id;
+    input.value = item.id;
+    const text = document.createElement("span");
+    text.append(document.createTextNode(item.label));
+    const id = document.createElement("small");
+    id.textContent = item.id;
+    text.append(id);
+    label.append(input, text);
+    row.append(label);
+    rows.set(item.id, { row, input });
+  }
+
+  function canonicalIds(ids) {
+    return items.filter(item => ids.has(item.id)).map(item => item.id);
+  }
+
+  function showIds(selector, ids) {
+    root.querySelector(selector).textContent = ids.join("、") || "—";
+  }
+
+  function renderSelection() {
+    controls.mode.value = mode;
+    const single = mode === "single";
+    for (const [id, { input }] of rows) {
+      const type = single ? "radio" : "checkbox";
+      if (input.type !== type) {
+        input.type = type;
+        input.name = single ? "loading-museum-selection-single" : "";
+      }
+      input.checked = selected.has(id);
+    }
+
+    const checkedInView = [...list.querySelectorAll("input[data-item-id]:checked")]
+      .map(input => input.dataset.itemId);
+    const hiddenIds = canonicalIds(selected).filter(id => !visible.includes(id));
+    const message = `選択 ${selected.size}件（表示中 ${checkedInView.length}件、非表示 ${hiddenIds.length}件）`;
+    if (count.textContent !== message) count.textContent = message;
+    showIds("[data-selection-visible]", checkedInView);
+    showIds("[data-selection-internal]", canonicalIds(selected));
+    showIds("[data-selection-hidden]", hiddenIds);
+    buttons["all-visible"].disabled = single || visible.length === 0;
+    buttons.all.disabled = single;
+    buttons["invert-visible"].disabled = single || visible.length === 0;
+    buttons.clear.disabled = selected.size === 0;
+    buttons.undo.disabled = undo === null;
+    buttons.apply.disabled = selected.size === 0;
+    rangeControls.disabled = single || visible.length === 0;
+  }
+
+  function update(next, nextAnchor = anchor, nextMode = mode) {
+    const changed = nextMode !== mode || next.size !== selected.size ||
+      [...next].some(id => !selected.has(id));
+    if (changed) undo = { selected, anchor, mode };
+    selected = next;
+    anchor = nextAnchor;
+    mode = nextMode;
+    renderSelection();
+  }
+
+  function updateRangeOption(control, fallback) {
+    const previous = control.value;
+    const options = visible.map(id => new Option(byId.get(id).label, id));
+    control.replaceChildren(...options);
+    control.value = visible.includes(previous) ? previous : fallback;
+  }
+
+  function updateView() {
+    const filter = controls.filter.value;
+    const sort = controls.sort.value;
+    visible = items.filter(item => filter === "all" || item.group === filter).map(item => item.id);
+    if (sort === "ascending") visible.sort();
+    if (sort === "descending") visible.sort().reverse();
+    list.replaceChildren(...visible.map(id => rows.get(id).row));
+    empty.hidden = visible.length !== 0;
+    updateRangeOption(controls.start, visible[0] ?? "");
+    updateRangeOption(controls.end, visible.at(-1) ?? "");
+    renderSelection();
+  }
+
+  function addRange(first, last) {
+    const from = visible.indexOf(first);
+    const to = visible.indexOf(last);
+    if (from < 0 || to < 0) return;
+    const interval = visible.slice(Math.min(from, to), Math.max(from, to) + 1);
+    update(new Set([...selected, ...interval]), first);
+  }
+
+  list.addEventListener("click", event => {
+    const input = event.target.closest("input[data-item-id]");
+    if (!input) return;
+    const id = input.dataset.itemId;
+    if (mode === "single") {
+      update(new Set([id]), id);
+    } else if (event.shiftKey && visible.includes(anchor)) {
+      addRange(anchor, id);
+    } else {
+      const next = new Set(selected);
+      if (input.checked) next.add(id);
+      else next.delete(id);
+      update(next, id);
+    }
+  });
+
+  list.addEventListener("change", event => {
+    const id = event.target.dataset.itemId;
+    if (mode === "single" && id && event.target.checked && !selected.has(id)) {
+      update(new Set([id]), id);
+    }
+  });
+
+  list.addEventListener("keydown", event => {
+    const id = event.target.dataset.itemId;
+    if (mode === "multiple" && id && event.key === " " && event.shiftKey && visible.includes(anchor)) {
+      event.preventDefault();
+      addRange(anchor, id);
+    }
+  });
+
+  controls.mode.addEventListener("change", () => {
+    const nextMode = controls.mode.value;
+    const kept = selected.has(anchor) ? anchor : canonicalIds(selected)[0];
+    const next = nextMode === "single" && kept ? new Set([kept]) : new Set(selected);
+    update(next, kept ?? null, nextMode);
+  });
+  controls.filter.addEventListener("change", updateView);
+  controls.sort.addEventListener("change", updateView);
+
+  buttons["all-visible"].addEventListener("click", () => update(new Set([...selected, ...visible])));
+  buttons.all.addEventListener("click", () => update(new Set(byId.keys())));
+  buttons["invert-visible"].addEventListener("click", () => {
+    const next = new Set(selected);
+    for (const id of visible) {
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+    }
+    update(next);
+  });
+  buttons.clear.addEventListener("click", () => update(new Set(), null));
+  buttons.range.addEventListener("click", () => addRange(controls.start.value, controls.end.value));
+  buttons.undo.addEventListener("click", () => {
+    if (!undo) return;
+    ({ selected, anchor, mode } = undo);
+    undo = null;
+    renderSelection();
+  });
+  buttons.apply.addEventListener("click", () => {
+    lastApplied = canonicalIds(selected);
+    applied.textContent = `最後に確認処理へ渡した ${lastApplied.length}件（${lastApplied.join("、")}）`;
+  });
+
+  window.loadingMuseumSelection = Object.freeze({
+    snapshot: () => ({
+      mode,
+      selectedIds: canonicalIds(selected),
+      visibleIds: [...visible],
+      actionIds: [...lastApplied]
+    })
+  });
+  updateView();
+  root.setAttribute("data-selection-ready", "");
+})();
+
+
+(() => {
+  "use strict";
+  const room = document.querySelector("#progress");
+  if (!room) return;
+
+  const phases = {
+    idle: "待機中", running: "処理中", waiting: "応答を待っています",
+    paused: "一時停止中", verifying: "結果を照合中", success: "処理と結果照合が完了",
+    failed: "処理に失敗", mismatch: "結果の照合に失敗", cancelled: "取り消しました"
+  };
+  const verificationLabels = {pending: "未実施", checking: "照合中", passed: "一致", failed: "不一致"};
+  const count = 30;
+  let timer = null;
+  let generation = 0;
+  let resumePhase = "running";
+  let phaseBeforeWait = "running";
+  let items = [];
+  let expectedChecksum = null;
+  let state = initialState("known");
+  const controls = Object.fromEntries(
+    Array.from(room.querySelectorAll("[data-pg-setting]"), node => [node.dataset.pgSetting, node])
+  );
+  const buttons = Object.fromEntries(
+    Array.from(room.querySelectorAll("[data-pg-action]"), node => [node.dataset.pgAction, node])
+  );
+  const display = selector => room.querySelector(selector);
+  const phaseLine = display("[data-progress-phase]");
+
+  function initialState(mode) {
+    return {phase: "idle", completed: 0, total: mode === "known" ? count : null, mode,
+      verification: "pending", saved: false, attempt: generation, checksum: 0};
+  }
+
+  function schedule(ms, callback) {
+    const token = generation;
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      if (token === generation) callback();
+    }, ms);
+  }
+
+  function recordValue(index) {
+    return ((index * 71) % 103) + 1;
+  }
+
+  function start(scenario = controls.scenario.value) {
+    clearTimeout(timer);
+    generation += 1;
+    state = initialState(controls.mode.value);
+    state.phase = "running";
+    state.scenario = scenario;
+    items = [];
+    expectedChecksum = Array.from({length: count}, (_, i) => recordValue(i))
+      .reduce((sum, value) => sum + value, 0);
+    render();
+    schedule(90, advance);
+  }
+
+  function advance() {
+    if (state.phase === "waiting") state.phase = phaseBeforeWait;
+    if (state.phase !== "running") return;
+    const index = items.length;
+    if (index === 8 && state.scenario === "fail") {
+      state.phase = "failed";
+      render();
+      return;
+    }
+    items.push(recordValue(index));
+    state.completed = items.length;
+    state.checksum += items.at(-1);
+
+    if (state.completed === count) {
+      if (state.mode === "known") state.total = count;
+      state.phase = "verifying";
+      state.verification = "checking";
+      render();
+      schedule(650, verify);
+      return;
+    }
+    if (state.completed === 10 && state.scenario === "wait") {
+      phaseBeforeWait = state.phase;
+      state.phase = "waiting";
+      render();
+      schedule(4300, advance);
+      return;
+    }
+    render();
+    schedule(85, advance);
+  }
+
+  function verify() {
+    if (state.phase !== "verifying") return;
+    const observed = state.scenario === "verification-fail" ? state.checksum + 1 : state.checksum;
+    const matches = items.length === count && observed === expectedChecksum;
+    state.phase = matches ? "success" : "mismatch";
+    state.verification = matches ? "passed" : "failed";
+    render();
+  }
+
+  function pause() {
+    if (!["running", "waiting", "verifying"].includes(state.phase)) return;
+    clearTimeout(timer);
+    resumePhase = state.phase;
+    state.phase = "paused";
+    render();
+  }
+
+  function resume() {
+    if (state.phase !== "paused") return;
+    state.phase = resumePhase;
+    render();
+    if (resumePhase === "verifying") schedule(650, verify);
+    else schedule(resumePhase === "waiting" ? 4300 : 85, advance);
+  }
+
+  function cancel() {
+    if (!["running", "waiting", "verifying", "paused"].includes(state.phase)) return;
+    clearTimeout(timer);
+    generation += 1;
+    state.phase = "cancelled";
+    state.verification = "pending";
+    render();
+  }
+
+  function render() {
+    const {phase, total, completed, mode, verification} = state;
+    const active = ["running", "waiting", "verifying"].includes(phase);
+    const lock = active || phase === "paused";
+    if (phaseLine.textContent !== phases[phase]) phaseLine.textContent = phases[phase];
+    display("[data-progress-count]").textContent =
+      total === null ? `処理済み ${completed}件（全件数不明）` : `処理済み ${completed} / ${total}件`;
+    display("[data-progress-basis]").textContent = (mode === "unknown" && total === null)
+      ? "全件数は未取得。パーセンテージは表示しません。"
+      : "割合の基準は実際に処理した件数です。";
+    const visual = controls.visual.value;
+    const percent = display("[data-progress-percent]");
+    percent.hidden = total === null || visual !== "bar";
+    const bar = percent.querySelector("progress");
+    if (total !== null) {
+      bar.max = total;
+      bar.value = completed;
+      display("[data-pg-percent-text]").textContent = `${Math.floor(completed * 100 / total)}%`;
+    } else {
+      bar.removeAttribute("value");
+      display("[data-pg-percent-text]").textContent = "";
+    }
+    display("[data-pg-unknown-bar]").hidden = total !== null || visual !== "bar" || !active;
+    display("[data-pg-spinner]").hidden = visual !== "spinner" || !active;
+    display("[data-pg-dots]").hidden = visual !== "dots" || !active;
+    display("[data-pg-steps]").hidden = !["steps", "multi"].includes(visual);
+    const activeStep = ["verifying", "mismatch"].includes(phase) ? "verify"
+      : phase === "success" ? "result" : "run";
+    for (const step of room.querySelectorAll("[data-pg-step]")) {
+      if (phase !== "idle" && activeStep === step.dataset.pgStep) step.setAttribute("aria-current", "step");
+      else step.removeAttribute("aria-current");
+    }
+    room.dataset.pgVisual = visual;
+    display("[data-pg-verification]").textContent = verificationLabels[verification];
+    display("[data-pg-saved]").textContent = "未実施";
+    display("[data-pg-result]").textContent = verification === "passed"
+      ? `${completed}件の検査値を照合（合計 ${state.checksum}）` : "確定結果なし";
+    display("[data-pg-inspector]").textContent = JSON.stringify(state, null, 2);
+    buttons.start.disabled = lock;
+    buttons.pause.disabled = !active;
+    buttons.resume.disabled = phase !== "paused";
+    buttons.cancel.disabled = !lock;
+    buttons.retry.disabled = !["failed", "mismatch", "cancelled"].includes(phase);
+    controls.mode.disabled = lock;
+    controls.scenario.disabled = lock;
+  }
+
+  buttons.start.addEventListener("click", () => start());
+  buttons.pause.addEventListener("click", pause);
+  buttons.resume.addEventListener("click", resume);
+  buttons.cancel.addEventListener("click", cancel);
+  buttons.retry.addEventListener("click", () => start());
+  controls.visual.addEventListener("change", render);
+  controls.mode.addEventListener("change", () => {
+    state = initialState(controls.mode.value);
+    render();
+  });
+  window.addEventListener("pagehide", cancel);
+  window.loadingMuseumProgress = Object.freeze({snapshot: () => ({...state})});
+  window.addEventListener("lm:navigate", event => {
+    if (event.detail.id !== "workshop") cancel();
+  });
+  render();
+})();
+
+
+(() => {
+  "use strict";
+
+  const root = document.getElementById("storage");
+  if (!root || root.storageSnapshot) return;
+
+  const dbName = "LoadingMuseum-CH-CW-storage-lab-v1";
+  const storeName = "experiment";
+  const docId = "sample-draft";
+  const initialText = "保存と再取得の違いを確かめるための実験用原稿";
+  const http = location.protocol === "http:" || location.protocol === "https:";
+  const storageMode = new URLSearchParams(location.search).get("storageMode");
+  const live = http && storageMode !== "synthetic" && document.documentElement.dataset.storageMode !== "synthetic";
+  const subtle = globalThis.crypto?.subtle;
+  const labels = {
+    unsaved: "未保存", editing: "編集中", queued: "保存待機", writing: "保存処理中",
+    written: "書込み完了", verified: "再取得照合済み", failed: "保存失敗",
+    conflict: "競合検出", recoverable: "復元可能（この実験領域）",
+    restoring: "復元中", unknown: "状態不明"
+  };
+  const messages = {
+    abort: "書込み途中で中断しました。候補は確定していません。",
+    quota: "容量不足を注入しました。編集欄の内容を維持しています。",
+    write: "書込み失敗を注入しました。編集欄の内容を維持しています。",
+    conflict: "基点と保存版が違います。未保存の編集を維持しています。",
+    unavailable: "保存先にアクセスできません。現在の保存版は確認できません。",
+    readback: "再取得失敗を注入しました。書込み結果と照合結果は別に記録します。",
+    hash: "復元候補の照合に失敗しました。編集欄には反映していません。",
+    invalid: "保存版とスナップショットの内容または版の整合を確認できません。",
+    empty: "照合できる保存版がありません。まず原稿を保存してください。"
+  };
+
+  const select = (name) => root.querySelector(`[data-storage-${name}]`);
+  const draft = root.querySelector("#storage-draft");
+  const faultSelect = select("fault");
+  const buttons = [...root.querySelectorAll("[data-storage-action]")];
+  const state = {
+    mode: live ? "indexeddb" : "memory",
+    phase: "unknown", detail: "", busy: false, dirty: false, editVersion: 0,
+    base: null, observed: null, committed: null, verified: null, restored: null,
+    verification: "NOT_TESTED", operation: null, operationId: 0, operationBase: null,
+    operationEditVersion: null, events: []
+  };
+  let memory = { head: null, snapshot: null };
+
+  function fail(code) {
+    return Object.assign(new Error(code), { storageCode: code });
+  }
+
+  const SHA256_CONSTANTS = new Uint32Array([
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+  ]);
+
+  // FIPS 180-4 SHA-256 for bounded UTF-8 records and LAN HTTP without WebCrypto.
+  // The synchronous path also keeps corruption checks inside the IndexedDB transaction.
+  function sha256(bytes) {
+    const size = Math.ceil((bytes.length + 9) / 64) * 64;
+    const padded = new Uint8Array(size);
+    padded.set(bytes);
+    padded[bytes.length] = 0x80;
+    const view = new DataView(padded.buffer);
+    view.setUint32(size - 4, bytes.length * 8);
+    const hash = new Uint32Array([
+      0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19
+    ]);
+    const schedule = new Uint32Array(64);
+    const rotate = (number, bits) => (number >>> bits) | (number << (32 - bits));
+
+    for (let offset = 0; offset < size; offset += 64) {
+      for (let index = 0; index < 16; index++) {
+        schedule[index] = view.getUint32(offset + index * 4);
+      }
+      for (let index = 16; index < 64; index++) {
+        const first = schedule[index - 15];
+        const second = schedule[index - 2];
+        const sigma0 = rotate(first, 7) ^ rotate(first, 18) ^ (first >>> 3);
+        const sigma1 = rotate(second, 17) ^ rotate(second, 19) ^ (second >>> 10);
+        schedule[index] = schedule[index - 16] + sigma0 + schedule[index - 7] + sigma1;
+      }
+      let [a, b, c, d, e, f, g, h] = hash;
+      for (let index = 0; index < 64; index++) {
+        const sum1 = rotate(e, 6) ^ rotate(e, 11) ^ rotate(e, 25);
+        const choose = (e & f) ^ (~e & g);
+        const first = h + sum1 + choose + SHA256_CONSTANTS[index] + schedule[index];
+        const sum0 = rotate(a, 2) ^ rotate(a, 13) ^ rotate(a, 22);
+        const majority = (a & b) ^ (a & c) ^ (b & c);
+        [a, b, c, d, e, f, g, h] = [(first + sum0 + majority) | 0, a, b, c, (d + first) | 0, e, f, g];
+      }
+      [a, b, c, d, e, f, g, h].forEach((word, index) => { hash[index] += word; });
+    }
+    return Array.from(hash, (word) => word.toString(16).padStart(8, "0")).join("");
+  }
+
+  const encoder = new TextEncoder();
+  function recordBytes({ id, revision, parent, text, savedAt }) {
+    return encoder.encode(JSON.stringify([id, revision, parent, text, savedAt]));
+  }
+
+  function version(record) {
+    return record && { revision: record.revision, digest: record.digest, savedAt: record.savedAt };
+  }
+
+  function matches(first, second) {
+    if (!first || !second) return !first && !second;
+    return first.revision === second.revision && first.digest === second.digest;
+  }
+
+  function valid(record) {
+    return record?.id === docId
+      && Number.isSafeInteger(record.revision) && record.revision > 0
+      && typeof record.text === "string" && record.text.length <= 4096
+      && typeof record.savedAt === "string" && Number.isFinite(Date.parse(record.savedAt))
+      && (record.revision === 1 ? record.parent === null : /^[a-f0-9]{64}$/.test(record.parent))
+      && record.digest === sha256(recordBytes(record));
+  }
+
+  function validPair({ head, snapshot }) {
+    if (!head && !snapshot) return true;
+    return valid(head) && valid(snapshot) && matches(head, snapshot) && head.text === snapshot.text;
+  }
+
+  async function makeRecord(base, text) {
+    const record = {
+      id: docId, revision: (base?.revision ?? 0) + 1, parent: base?.digest ?? null,
+      text, savedAt: new Date().toISOString()
+    };
+    const bytes = recordBytes(record);
+    if (subtle) {
+      record.digest = Array.from(new Uint8Array(await subtle.digest("SHA-256", bytes)),
+        (byte) => byte.toString(16).padStart(2, "0")).join("");
+    } else {
+      record.digest = sha256(bytes);
+    }
+    return record;
+  }
+
+  function openDatabase() {
+    return new Promise((resolve, reject) => {
+      const request = indexedDB.open(dbName, 1);
+      request.onupgradeneeded = () => request.result.createObjectStore(storeName);
+      request.onerror = () => reject(fail("unavailable"));
+      let blocked = false;
+      request.onblocked = () => {
+        blocked = true;
+        reject(fail("unavailable"));
+      };
+      request.onsuccess = () => {
+        const database = request.result;
+        database.onversionchange = () => database.close();
+        if (blocked) database.close();
+        else resolve(database);
+      };
+    });
+  }
+
+  async function transact(mode, callback) {
+    const database = await openDatabase();
+    try {
+      return await new Promise((resolve, reject) => {
+        const transaction = database.transaction(storeName, mode);
+        const store = transaction.objectStore(storeName);
+        const head = store.get("head");
+        const snapshot = store.get("snapshot");
+        let response;
+        let reason;
+
+        function abort(code) {
+          reason = code;
+          transaction.abort();
+        }
+
+        transaction.oncomplete = () => resolve(response);
+        transaction.onabort = () => {
+          const fallback = mode === "readonly" ? "unavailable" : "write-actual";
+          reject(fail(reason ?? (transaction.error?.name === "QuotaExceededError" ? "quota-actual" : fallback)));
+        };
+
+        snapshot.onsuccess = () => {
+          const pair = { head: head.result ?? null, snapshot: snapshot.result ?? null };
+          try {
+            response = callback(pair, store, abort);
+          } catch (error) {
+            abort(error.storageCode ?? "write-actual");
+          }
+        };
+      });
+    } finally {
+      database.close();
+    }
+  }
+
+  function verifyCandidate(pair, expected, candidate, fault) {
+    if (!validPair(pair)) throw fail("invalid");
+    if (!matches(pair.head, expected)) throw fail("conflict");
+    if (!valid(candidate)
+        || candidate.parent !== (pair.head?.digest ?? null)
+        || candidate.revision !== (pair.head?.revision ?? 0) + 1) throw fail("invalid");
+    if (fault === "quota" || fault === "write") throw fail(fault);
+  }
+
+  async function write(expected, candidate, fault) {
+    if (!live) {
+      verifyCandidate(memory, expected, candidate, fault);
+      if (fault === "abort") throw fail("abort");
+      memory = { head: candidate, snapshot: { ...candidate } };
+      return candidate;
+    }
+    return transact("readwrite", (pair, store, abort) => {
+      verifyCandidate(pair, expected, candidate, fault);
+      const first = store.put(candidate, "head");
+      if (fault === "abort") {
+        first.onsuccess = () => abort("abort");
+      } else {
+        store.put(candidate, "snapshot");
+      }
+      return candidate;
+    });
+  }
+
+  async function read(fault) {
+    if (fault === "readback") throw fail("readback");
+    if (!live) return memory;
+    return transact("readonly", (pair) => pair);
+  }
+
+  const names = ["完全性", "整合性", "原子性", "永続性", "最新性", "復旧可能性"];
+  const layerNodes = names.map((name) => {
+    const item = document.createElement("li");
+    select("layers").append(item);
+    return [name, item];
+  });
+
+  function snapshot() {
+    return {
+      mode: state.mode, documentId: docId, phase: state.phase, operation: state.operation,
+      operationId: state.operationId, operationBase: state.operationBase,
+      operationEditVersion: state.operationEditVersion,
+      editVersion: state.editVersion, dirty: state.dirty,
+      expectations: { base: state.base, draftLength: draft.value.length },
+      observed: state.observed, committed: state.committed, verified: state.verified,
+      verification: state.verification, restored: state.restored,
+      events: state.events.slice()
+    };
+  }
+  root.storageSnapshot = () => JSON.parse(JSON.stringify(snapshot()));
+
+  function render() {
+    const status = select("status");
+    status.dataset.state = state.phase;
+    status.textContent = labels[state.phase];
+    select("message").textContent = state.detail;
+    select("base").textContent = state.base ? `版 ${state.base.revision}` : "未保存";
+    select("revision").textContent = state.observed ? `版 ${state.observed.revision}` : "—";
+    select("time").textContent = state.observed?.savedAt ?? "—";
+    const verification = {
+      MATCH: `版 ${state.verified?.revision} SHA-256 一致`,
+      FAIL: "不一致または照合失敗", UNKNOWN: "現在版は不明",
+      NOT_TESTED: "未確認"
+    };
+    select("verification").textContent = verification[state.verification];
+    const evidence = [
+      state.verification === "MATCH" ? "再取得した版のSHA-256を照合" : "現在版の再取得照合は未確認",
+      state.verification === "MATCH" ? "本文・版・スナップショットの組を照合" : "現在版の構成は未確認",
+      live ? "同じトランザクションで条件比較と2レコード書込み" : "合成の一括更新",
+      "端末再起動・物理障害後の残存は未測定",
+      "書込み時の基点を比較。外部の最新性は未測定",
+      state.restored ? `版 ${state.restored.revision} を同じ領域から編集欄へ復元` : "編集欄への試行復元は未確認"
+    ];
+    layerNodes.forEach(([name, node], index) => { node.textContent = `${name}　${evidence[index]}`; });
+    select("observation").textContent = JSON.stringify(snapshot(), null, 2);
+    buttons.forEach((button) => { button.disabled = state.busy; });
+    draft.readOnly = state.busy;
+    faultSelect.disabled = state.busy;
+  }
+
+  function show(phase, detail = "", note = {}) {
+    state.phase = phase;
+    state.detail = detail;
+    state.events.push({
+      phase, operation: state.operation, operationId: state.operationId,
+      editVersion: state.operationEditVersion, at: new Date().toISOString(), ...note
+    });
+    state.events = state.events.slice(-12);
+    render();
+  }
+
+  function clearVerification() {
+    state.verified = null;
+    state.verification = "NOT_TESTED";
+  }
+
+  function updateDraft(text) {
+    draft.value = text;
+    state.editVersion += 1;
+  }
+
+  async function load() {
+    const pair = await read();
+    if (!validPair(pair)) throw fail("invalid");
+    state.base = version(pair.head);
+    state.observed = state.base;
+    clearVerification();
+    updateDraft(pair.head?.text ?? initialText);
+    state.dirty = false;
+    show(pair.head ? "written" : "unsaved",
+      pair.head ? "以前に確定した版を読み込みました。必要に応じて照合してください。" : "");
+  }
+
+  async function commit(text, fault) {
+    const base = state.base;
+    const candidate = await makeRecord(base, text);
+    const expected = fault === "stale" && base
+      ? { revision: base.revision - 1, digest: null }
+      : base;
+    if (fault === "stale" && !base) throw fail("empty");
+    const record = await write(expected, candidate, fault);
+    state.base = version(record);
+    state.observed = state.base;
+    state.committed = state.base;
+    state.dirty = false;
+    show("written", "保存先が書込み完了を返しました。再取得照合は未確認です。", { revision: record.revision });
+  }
+
+  async function verify(fault) {
+    const pair = await read(fault === "readback" ? fault : "none");
+    if (!validPair(pair)) throw fail("invalid");
+    if (!pair.head) throw fail("empty");
+    state.observed = version(pair.head);
+    if (!matches(pair.head, state.base)) throw fail("conflict");
+    state.verified = version(pair.head);
+    state.verification = "MATCH";
+    const detail = state.dirty
+      ? "保存版を照合しました。編集欄には未保存の変更があります。"
+      : "開き直した保存先から読み取った版をSHA-256で照合しました。";
+    show(state.dirty ? "editing" : "verified", detail, { revision: pair.head.revision });
+  }
+
+  async function restore(fault) {
+    const pair = await read();
+    if (!pair.snapshot) throw fail("empty");
+    // Damage only a temporary object, leaving the persisted records untouched.
+    const candidate = fault === "hash" ? { ...pair.snapshot, text: pair.snapshot.text + "!" } : pair.snapshot;
+    if (!valid(candidate) || !validPair(pair) || !matches(candidate, pair.head)) throw fail("hash");
+    state.observed = version(pair.head);
+    state.base = state.observed;
+    state.restored = version(candidate);
+    state.verified = version(pair.head);
+    state.verification = "MATCH";
+    updateDraft(candidate.text);
+    state.dirty = false;
+    show("recoverable", "照合できたスナップショットを編集欄へ復元しました。保存先は書き換えていません。", {
+      revision: candidate.revision
+    });
+  }
+
+  async function compete() {
+    // Both candidates share one base. Live writes open two independent IDB connections.
+    const base = state.base;
+    const edit = draft.value.slice(0, 4092);
+    const candidates = await Promise.all([makeRecord(base, edit + " A"), makeRecord(base, edit + " B")]);
+    const results = await Promise.allSettled(candidates.map((record) => write(base, record, "none")));
+    const outcomes = results.map((result) => result.status === "fulfilled" ? "committed" : result.reason.storageCode);
+    const winner = results.find((result) => result.status === "fulfilled")?.value;
+    if (!winner || !outcomes.includes("conflict") || outcomes.filter((result) => result === "committed").length !== 1) {
+      if (outcomes.every((result) => result === "conflict")) throw fail("conflict");
+      throw fail("write-actual");
+    }
+    const pair = await read();
+    if (!validPair(pair) || !matches(winner, pair.head)) throw fail("conflict");
+    state.observed = version(pair.head);
+    state.committed = version(winner);
+    state.verified = state.observed;
+    state.verification = "MATCH";
+    show("conflict", `片方を版 ${winner.revision} として確定し、同じ基点のもう片方は拒否しました。編集欄の基点は維持しています。`, {
+      outcomes, winningRevision: winner.revision
+    });
+  }
+
+  function showError(error, action) {
+    const code = error.storageCode ?? "unavailable";
+    const phase = {
+      conflict: "conflict", abort: "failed", quota: "failed", "quota-actual": "failed",
+      write: "failed", "write-actual": "failed", hash: "failed", invalid: "unknown",
+      readback: "unknown", unavailable: "unknown", empty: "unknown"
+    }[code] ?? "unknown";
+    const actualError = {
+      "quota-actual": "ブラウザーが容量不足を報告しました。",
+      "write-actual": "ブラウザーの書込みが確定しませんでした。"
+    };
+    state.verification = code === "hash" ? "FAIL" : "UNKNOWN";
+    state.verified = null;
+    show(phase, messages[code] ?? actualError[code] ?? messages.unavailable, { error: code, action });
+  }
+
+  async function run(action) {
+    if (state.busy) return;
+    if (state.dirty && ["restore", "reload"].includes(action)
+        && !globalThis.confirm("編集中の内容を保存版で置き換えますか？")) return;
+    state.busy = true;
+    state.operation = action;
+    state.operationId += 1;
+    state.operationBase = state.base;
+    state.operationEditVersion = state.editVersion;
+    const fault = faultSelect.value;
+    try {
+      if (action === "save" || action === "compete") {
+        clearVerification();
+        show("queued", "書込みを準備しています。");
+        // An event-loop turn lets an assistive technology or renderer observe the queue.
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        show("writing", "基点を照合し、結果をまとめて確定します。");
+        if (action === "save") await commit(draft.value, fault);
+        else await compete();
+      } else if (action === "verify") {
+        render();
+        await verify(fault);
+      } else if (action === "restore") {
+        state.restored = null;
+        show("restoring", "スナップショットを取り出し、内容と版を照合します。");
+        await restore(fault);
+      } else {
+        render();
+        await load();
+      }
+    } catch (error) {
+      showError(error, action);
+    } finally {
+      state.busy = false;
+      render();
+    }
+  }
+
+  select("mode").textContent = live
+    ? `実動作版 · このURLの実験用 IndexedDB · ${subtle ? "WebCrypto" : "ローカル計算"}で SHA-256`
+    : "教材版 · この画面内の合成データ · 閉じると消えます";
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => { void run(button.dataset.storageAction); });
+  });
+  draft.addEventListener("input", () => {
+    if (state.busy) return;
+    state.editVersion += 1;
+    state.dirty = true;
+    state.operation = "edit";
+    state.operationId += 1;
+    state.operationBase = state.base;
+    state.operationEditVersion = state.editVersion;
+    show("editing", "編集内容は未保存です。");
+  });
+  void run("init");
+})();
+
+
+(() => {
+  const shift = document.querySelector('#dnec-motion-shift');
+  const target = document.querySelector('#dnec-motion-bar');
+  const status = document.querySelector('#dnec-motion-state');
+  const press = document.querySelector('#dnec-motion-press');
+  document.querySelector('#dnec-motion-aim').addEventListener('click', () => {
+    target.dataset.shifted = 'false';
+    status.textContent = '記録座標 y=78。次はこの点に押下を送ります。';
+    press.disabled = false;
+  });
+  press.addEventListener('click', () => {
+    target.dataset.shifted = String(shift.checked);
+    status.textContent = shift.checked ? 'FAIL。押下 y=78、タイトル中央は y=22。入力は背景に届きました。' : 'PASS。押下位置とタイトル中央が一致し、タイトルが入力を受けました。';
+  });
+})();
+
+(() => {
+  const scenarios = [
+    ['選択対象の消失', '確認後に対象を削除', 'Aを選択', 'Aが表示に残る', 'AのIDが存在しない', '確定時にIDを再取得', '確定を保留し対象を選び直す', '他の装置への削除反映遅延'],
+    ['古い選択の復元', '版1を版3の画面に復元', '現在版の選択を復元', 'Aが選ばれたように見える', '保存版1、現在版3', 'IDと版を比較', '差分を表示し選び直す', '旧形式に版がない場合'],
+    ['100%後の失敗', 'すべて処理した後で検証が失敗', '処理100%、照合一致', '100%の表示だけが残る', '成果物照合FAIL', '成果物の照合を別に観測', '100%と照合FAILを併記', '生成側と観測者の照合契約'],
+    ['中断・停止・再開', '65%で停止要求', '65%で実行中', '停止済みの表示が先に出る', '停止要求だけが記録された', '実行主体の停止確認', '確認までHOLD、再開は別試行', '外部処理が停止不能の場合'],
+    ['通信途絶と鮮度低下', '65%の取得後に通信途絶', '65%、観測時刻は現在', '65%のまま進行中と見える', '最終観測が古い', '通信と最終観測時刻を検査', '最終観測値と古さを併記', '復帰後の時計差'],
+    ['表示と保存データの不一致', '成功表示後に旧データを読戻す', '書込み結果と読戻しが一致', '保存完了と表示', '要求世代と読戻し世代が違う', '内容と世代を照合', '保存表示を保留し編集内容を維持', '再起動後に同じ版を取れるか'],
+    ['複数タブの保存競合', '両タブが版4を基点に別々に編集', '版4の後に版5を読み込む', '双方が保存完了と見える', '後着書込みが先行版の変更を消す', '確定時に基点を読戻す', '競合した編集を両方残す', '調停方法と競合解決の権限'],
+    ['描画直後の操作失敗', '描画の後で先行要素が縮む', 'タイトルと入力位置が一致', '見えていた位置でドラッグが始まらない', '押下位置のヒット対象が別要素', '座標とイベント受領を同時に観測', '操作対象の先行レイアウトを確定', '物理Safariでの発生条件'],
+    ['確認対象と確定対象の不一致', '確認後に同じ表示名の別IDへ置換', '確認IDと実行IDが同じ', '同じ名前に見える', 'Aを確認、Bが確定候補', '確定直前にIDと世代を照合', '差分を出して再確認', '世代のない外部対象の扱い'],
+    ['旧世代への巻き戻り', '最新観測が版8、読戻しが版6', '版8を再取得', '保存済みと表示', '内容は有効だが版6', '最後に確認した世代と比較', '巻き戻り疑いを出して追記を停止', 'どちらが最新かの独立照合'],
+    ['誤ったアシスタント介入', '過去の失敗通知を現在の試行に適用', '現在の試行IDに照合して助言', '正常に作業中でも提案が割り込む', '試行IDと観測鮮度が不一致', '試行ID・観測時刻・拒否設定を照合', '介入を保留して作業を継続', '本人にとって助言が必要か']
+  ];
+  const select = document.querySelector('#dnec-fault-case');
+  const modes = document.querySelector('#dnec-fault-mode');
+  const result = document.querySelector('#dnec-fault-result');
+  const detail = document.querySelector('#dnec-fault-detail');
+  for (const [index, scenario] of scenarios.entries()) select.add(new Option(scenario[0], index));
+  function render() {
+    const [, condition, normal, misleading, internal, check, recovery, remaining] = scenarios[Number(select.value)];
+    const mode = Number(modes.querySelector(':checked').value);
+    const observed = [normal, misleading, recovery][mode];
+    const state = ['対照の基準状態', internal, `検出済み。${internal}`][mode];
+    result.textContent = `${['正常', '異常', '改善'][mode]}対照　${observed}`;
+    detail.replaceChildren(...[['発生条件', condition], ['見える状態', observed], ['内部状態', state], ['検出方法', check], ['回復方法', recovery], ['未解決事項', remaining]].flatMap(([label, value]) => {
+      const term = document.createElement('dt');
+      const description = document.createElement('dd');
+      term.textContent = label;
+      description.textContent = value;
+      return [term, description];
+    }));
+  }
+  select.addEventListener('change', render);
+  modes.addEventListener('change', render);
+  render();
+
+  const interventions = [
+    ['呼び出し', '提案可能。利用者が呼び出した範囲の手順を案内します。'],
+    ['操作失敗', '提案可能。現在の試行で確認した失敗だけを示します。'],
+    ['操作停滞', '任意の案内。経過時間と停滞の観測を表示し、編集を続けられます。'],
+    ['保存競合', '提案可能。編集を保持したまま、比較する版を表示します。'],
+    ['通信途絶', '提案可能。最終観測時刻を表示して再接続操作を案内します。'],
+    ['古い失敗通知', 'HOLD。古い試行への対処を現行の作業に適用しません。'],
+    ['状態不明', 'HOLD。対象・状態の確認後に再評価できます。'],
+    ['利用者が介入を拒否', '拒否を保持。新しい助言を出さず、利用者は操作を続けられます。']
+  ];
+  const assistant = document.querySelector('#dnec-assist-case');
+  const advice = document.querySelector('#dnec-assist-state');
+  const dismiss = document.querySelector('#dnec-assist-dismiss');
+  const deny = document.querySelector('#dnec-assist-deny');
+  for (const [index, item] of interventions.entries()) assistant.add(new Option(item[0], index));
+  document.querySelector('#dnec-assist-observe').addEventListener('click', () => {
+    const choice = deny.checked ? 7 : Number(assistant.value);
+    advice.textContent = interventions[choice][1];
+    dismiss.disabled = choice >= 5;
+  });
+  deny.addEventListener('change', () => {
+    if (!deny.checked) return;
+    advice.textContent = interventions[7][1];
+    dismiss.disabled = true;
+  });
+  dismiss.addEventListener('click', () => {
+    advice.textContent = '提案を閉じました。操作状態は維持されています。';
+    dismiss.disabled = true;
+    document.querySelector('#dnec-assist-observe').focus();
+  });
+})();
+
+(() => {
+  const isRecord = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+  const isText = value => typeof value === 'string' && value.trim().length > 0;
+  const isIdList = value => Array.isArray(value) && value.every(isText) && new Set(value).size === value.length;
+  const validDigest = (value, length) => typeof value === 'string' &&
+    value.length === length && /^[0-9a-f]+$/.test(value);
+
+  function sameIds(left, right) {
+    if (!isIdList(left) || !isIdList(right) || left.length !== right.length) return false;
+    const rightIds = new Set(right);
+    return left.every(item => rightIds.has(item));
+  }
+
+  function progressMatches(percent, progress) {
+    const { completed, total } = progress;
+    if (!Number.isSafeInteger(completed) || completed < 0) return false;
+    if (total === null) return percent === null;
+    if (!Number.isSafeInteger(total) || total < 1 || completed > total) return false;
+    const expected = Math.floor(completed * 100 / total);
+    return percent === expected;
+  }
+
+  function verify(record, expected) {
+    if (!isRecord(record) || !isRecord(expected)) return ['missing'];
+    const { target, display, internal, operation, save } = record;
+    if (![target, display, internal, operation, save].every(isRecord) || !isRecord(internal.progress)) {
+      return ['missing'];
+    }
+
+    const detected = [];
+    if (
+      !['exhibitId', 'testId', 'trialId', 'device', 'os', 'browser', 'step', 'actual', 'evidenceRef', 'preservationState']
+        .every(key => isText(record[key])) ||
+      !['PASS', 'FAIL', 'NOT_TESTED'].includes(record.result)
+    ) {
+      detected.push('missing');
+    }
+    if (display.status !== internal.status) detected.push('display');
+    const visibleSelection = isIdList(internal.selectionIds) && isIdList(internal.visibleIds)
+      ? internal.selectionIds.filter(item => internal.visibleIds.includes(item)) : null;
+    if (!sameIds(display.selectedIds, visibleSelection) || !sameIds(internal.actionIds, expected.actionIds)) {
+      detected.push('selection');
+    }
+    if (!progressMatches(display.percent, internal.progress)) detected.push('progress');
+    if (display.saved !== (save.write === 'committed')) detected.push('saved');
+    if (record.trialId !== expected.trialId || record.testId !== expected.testId) detected.push('trial');
+    if (
+      !validDigest(target.head, 40) || !validDigest(target.tree, 40) ||
+      !validDigest(target.artifactSha256, 64) ||
+      target.head !== expected.target?.head || target.tree !== expected.target?.tree ||
+      target.artifactSha256 !== expected.target?.artifactSha256
+    ) {
+      detected.push('version');
+    }
+    if (operation.cancelled !== expected.cancelled || (operation.cancelled && operation.effectApplied)) {
+      detected.push('cancel');
+    }
+    if (
+      operation.activeGeneration !== expected.generation ||
+      (operation.effectApplied && operation.effectGeneration !== operation.activeGeneration)
+    ) {
+      detected.push('stale');
+    }
+    if (
+      !Number.isSafeInteger(save.baseRevision) || !Number.isSafeInteger(save.observedRevision) ||
+      (save.baseRevision !== save.observedRevision && save.write !== 'conflict')
+    ) {
+      detected.push('conflict');
+    }
+    if (record.result !== expected.result) detected.push("result");
+    return detected;
+  }
+
+  const target = { head: '1'.repeat(40), tree: '2'.repeat(40), artifactSha256: '3'.repeat(64) };
+  const expectation = {
+    result: 'PASS', testId: 'SYN-CU-01', trialId: 'SYN-CU-01-02', target,
+    actionIds: ['ITEM-A'], cancelled: true, generation: 2,
+  };
+
+  function trial() {
+    return {
+      ...expectation,
+      target: { ...target },
+      exhibitId: 'SYN-CU', device: '合成端末', os: '合成OS', browser: '合成ブラウザー',
+      step: '実行対象を切り替えてから状態を観測',
+      actual: '合成対照からの記録', result: 'PASS',
+      evidenceRef: 'SYN-CU-01-02', preservationState: '合成対照',
+      display: { status: 'cancelled', selectedIds: ['ITEM-A'], percent: 75, saved: false },
+      internal: {
+        status: 'cancelled', visibleIds: ['ITEM-A', 'ITEM-B'], selectionIds: ['ITEM-A'],
+        actionIds: ['ITEM-A'], progress: { completed: 3, total: 4 },
+      },
+      operation: { cancelled: true, effectApplied: false, activeGeneration: 2, effectGeneration: null },
+      save: { baseRevision: 1, observedRevision: 2, write: 'conflict' },
+    };
+  }
+
+  const fixtures = [
+    { id: 'display', name: '表示と内部状態の食い違い', fault: record => { record.display.status = 'complete'; } },
+    { id: 'selection', name: '選択対象の取り違え', fault: record => { record.internal.actionIds = ['ITEM-B']; } },
+    { id: 'progress', name: '進捗100%の誤表示', fault: record => { record.display.percent = 100; } },
+    { id: 'progress', name: '件数未確定時の割合表示', fault: record => { record.internal.progress.total = null; },
+      normal: record => { record.internal.progress.total = null; record.display.percent = null; } },
+    { id: 'saved', name: '保存済みの誤表示', fault: record => { record.display.saved = true; } },
+    { id: 'trial', name: '古い試行結果の混入', fault: record => { record.trialId = 'SYN-CU-01-01'; } },
+    { id: 'version', name: '固定版の不一致', fault: record => { record.target.artifactSha256 = '4'.repeat(64); } },
+    { id: 'cancel', name: '取消後の処理反映', fault: record => {
+      record.operation.effectApplied = true;
+      record.operation.effectGeneration = record.operation.activeGeneration;
+    } },
+    { id: 'stale', name: '画面切替後の古い処理の反映', cancelled: false,
+      fault: record => { record.operation.effectGeneration = 1; } },
+    { id: 'missing', name: '試験票の欠損', fault: record => { delete record.evidenceRef; } },
+    { id: 'result', name: '同じ条件・証拠に異なる判定を割り当てる', fault: record => { record.result = 'FAIL'; } },
+    { id: 'conflict', name: '保存競合の見落とし', fault: record => { record.save.write = 'discarded'; } },
+  ];
+
+  function runFixtures() {
+    return fixtures.map(fixture => {
+      const normal = trial();
+      const faulty = trial();
+      const expected = { ...expectation, cancelled: fixture.cancelled ?? expectation.cancelled };
+      for (const record of [normal, faulty]) {
+        record.operation.cancelled = expected.cancelled;
+        if (!expected.cancelled) {
+          record.operation.effectApplied = true;
+          record.operation.effectGeneration = record.operation.activeGeneration;
+        }
+      }
+      fixture.normal?.(normal);
+      fixture.fault(faulty);
+      const normalDetected = verify(normal, expected);
+      const faultDetected = verify(faulty, expected);
+      return {
+        id: fixture.id, name: fixture.name,
+        normalPassed: normalDetected.length === 0,
+        faultPassed: faultDetected.length === 1 && faultDetected[0] === fixture.id,
+        normalDetected, faultDetected,
+      };
+    });
+  }
+
+  function liveSelection() {
+    const snapshot = globalThis.loadingMuseumSelection?.snapshot();
+    if (!snapshot) return null;
+    const visible = [...document.querySelectorAll('#selection [data-selection-list] input[data-item-id]')];
+    const ids = visible.map(item => item.dataset.itemId);
+    const checked = visible.filter(item => item.checked).map(item => item.dataset.itemId);
+    const selected = snapshot.selectedIds.filter(id => snapshot.visibleIds.includes(id));
+    const count = document.querySelector('#selection [data-selection-count]')?.textContent;
+    const applied = document.querySelector('#selection [data-selection-applied]')?.textContent;
+    const expectedCount = `選択 ${snapshot.selectedIds.length}件（表示中 ${selected.length}件、非表示 ${snapshot.selectedIds.length - selected.length}件）`;
+    const expectedApplied = snapshot.actionIds.length
+      ? `最後に確認処理へ渡した ${snapshot.actionIds.length}件（${snapshot.actionIds.join('、')}）`
+      : '確認処理はまだ実行されていません。';
+    return count === expectedCount && applied === expectedApplied &&
+      sameIds(ids, snapshot.visibleIds) && sameIds(checked, selected);
+  }
+
+  function liveProgress() {
+    const snapshot = globalThis.loadingMuseumProgress?.snapshot();
+    const root = document.querySelector('#progress');
+    const meter = root?.querySelector('[data-progress-percent]');
+    const count = root?.querySelector('[data-progress-count]');
+    const visual = root?.querySelector('[data-pg-setting="visual"]');
+    if (!snapshot || !meter || !count || !visual) return null;
+    const expectedCount = snapshot.total === null
+      ? `処理済み ${snapshot.completed}件（全件数不明）`
+      : `処理済み ${snapshot.completed} / ${snapshot.total}件`;
+    if (count.textContent !== expectedCount) return false;
+    const expectedHidden = snapshot.total === null || visual.value !== 'bar';
+    if (meter.hidden !== expectedHidden) return false;
+    if (meter.hidden) return true;
+    const progress = meter.querySelector('progress');
+    const percentText = meter.querySelector('[data-pg-percent-text]')?.textContent;
+    if (!progress?.hasAttribute('value') || !/^\d+%$/.test(percentText)) return false;
+    return progress.value === snapshot.completed && progress.max === snapshot.total &&
+      progressMatches(Number(percentText.slice(0, -1)), snapshot);
+  }
+
+  function liveStorage() {
+    const storage = document.querySelector('#storage');
+    const snapshot = storage?.storageSnapshot?.();
+    const shown = storage?.querySelector('[data-storage-status]');
+    if (!snapshot || !shown) return null;
+    const labels = {
+      unsaved: '未保存', editing: '編集中', queued: '保存待機', writing: '保存処理中',
+      written: '書込み完了', verified: '再取得照合済み', failed: '保存失敗',
+      conflict: '競合検出', recoverable: '復元可能（この実験領域）',
+      restoring: '復元中', unknown: '状態不明',
+    };
+    return shown.dataset.state === snapshot.phase && shown.textContent === labels[snapshot.phase];
+  }
+
+  globalThis.loadingMuseumFaultChecks = Object.freeze({ sameIds, progressMatches, verify, runFixtures });
+
+  const room = typeof document === 'undefined' ? null : document.getElementById('tests');
+  if (!room) return;
+  room.querySelector('[data-tests-fixtures]').addEventListener('click', () => {
+    const results = runFixtures();
+    const tbody = room.querySelector('[data-tests-rows]');
+    tbody.replaceChildren();
+    let passed = 0;
+    for (const result of results) {
+      const row = tbody.insertRow();
+      row.insertCell().textContent = result.name;
+      const normal = row.insertCell();
+      const faulty = row.insertCell();
+      normal.dataset.testsState = result.normalPassed ? 'PASS' : 'FAIL';
+      faulty.dataset.testsState = result.faultPassed ? 'PASS' : 'FAIL';
+      normal.textContent = result.normalPassed ? 'PASS（受理）' : 'FAIL（誤検出）';
+      faulty.textContent = result.faultPassed ? 'PASS（検出）' : 'FAIL（見落とし・誤検出）';
+      passed += Number(result.normalPassed) + Number(result.faultPassed);
+    }
+    room.querySelector('[data-tests-fixture-status]').textContent =
+      `${passed}/${results.length * 2}件 ${passed === results.length * 2 ? 'PASS' : 'FAIL'}`;
+  });
+  room.querySelector('[data-tests-live]').addEventListener('click', () => {
+    const list = room.querySelector('[data-tests-live-results]');
+    list.replaceChildren();
+    for (const [label, check] of [
+      ['Selectionの画面と選択ID', liveSelection],
+      ['Progressの割合と処理件数', liveProgress],
+      ['保存状態の表示と内部状態', liveStorage],
+    ]) {
+      const item = document.createElement('li');
+      try {
+        const passed = check();
+        item.textContent = `${label}　${passed === null ? 'NOT_TESTED' : passed ? 'PASS' : 'FAIL'}`;
+      } catch {
+        item.textContent = `${label}　UNKNOWN（観測値を取得できませんでした）`;
+      }
+      list.append(item);
+    }
+  });
+})();
+
+
+
+
+(()=>{"use strict"; const data={alto:["矩形の転送元と転送先を決め、置換・OR・XORの画素を観察。","固定版 #101"],bbs:["入力の途中とコマンドがそろった後・点滅と停止を分けて観察。","固定版 #102"],apple:["6章の導線と、戻った時の選択状態を観察。","固定版 #103"],mac:["ドラッグ中の点線、確定・取消後の実位置、前後関係を観察。","修正版 #104。旧版のCF・CIを引き継がない"]};for(const [iid,oid,accept] of [["cx-target","cx-test",false],["cx-review","cx-gate",true]]){const s=document.getElementById(iid),o=document.getElementById(oid);const render=()=>{const x=data[s.value];o.textContent=accept?x[1]+"：この単体HTMLだけでは正式受入を判定しません。iPhone Safari・Windows実機の判定は固定版の原票で別途確認します。":x[0]+" この画面の実機操作：NOT_TESTED。";}; s.addEventListener("change",render);render();}})();
+
+(()=>{
+"use strict";
+const choices=[
+ ["lost","選択対象の消失",{exists:false}],
+ ["wrong","誤選択",{actionId:"EX-B"}],
+ ["stop","処理の停止",{processing:"paused",count:5}],
+ ["timeout","タイムアウト",{processing:"timeout",count:5}],
+ ["post100","進捗100%後の失敗",{result:"不一致"}],
+ ["offline","通信切断",{online:false,processing:"waiting",count:5,evidence:null}],
+ ["conflict","保存競合",{write:"競合",current:4}],
+ ["late","古い結果の遅延到着",{resultGeneration:3}],
+ ["missing","証拠の欠落",{evidence:false}],
+ ["hash","ハッシュ不一致",{hash:"不一致"}],
+ ["restore","復元失敗",{restore:"失敗"}],
+ ["unknown","最新世代不明",{current:null}]
+];
+const base={targetId:"EX-A",actionId:"EX-A",exists:true,processing:"完了",count:10,total:10,result:"一致",online:true,write:"完了",witness:3,current:3,resultGeneration:4,expectedGeneration:4,evidence:true,hash:"一致",restore:"成功"};
+const byId=new Map(choices.map(row=>[row[0],row]));
+function evaluate(s){
+ if(!s.exists)return "対象消失・操作を保留";
+ if(s.actionId!==s.targetId)return "ID不一致・操作を拒否";
+ if(!s.online)return "通信切断・原物の状態はUNKNOWN";
+ if(s.processing==="paused")return "一時停止・成功ではない";
+ if(s.processing==="timeout")return "期限超過・停止や回収の完了は別観測";
+ if(s.resultGeneration!==s.expectedGeneration)return "旧試行の結果を不採用";
+ if(s.result!=="一致")return "処理100%でも結果照合FAIL";
+ if(s.current===null)return "最新世代UNKNOWN・確定停止";
+ if(s.current!==s.witness || s.write==="競合")return "競合候補を隔離・上書きしない";
+ if(s.evidence===false)return "必要な証拠なし・受入停止";
+ if(s.hash!=="一致")return "ハッシュ不一致・同一性FAIL";
+ if(s.restore!=="成功")return "復元FAIL・保存の成功とは別";
+ return "合成対照一致・正式受入ではない";
+}
+const sel=document.getElementById("cx-fault");if(!sel)return;const state=document.getElementById("cx-fault-state"),answer=document.getElementById("cx-fault-answer"),
+ btn=document.getElementById("cx-fault-mode");let injected=true;
+for(const [id,label] of choices)sel.add(new Option(label,id));
+function draw(){const item=byId.get(sel.value),s={...base,...(injected?item[2]:{})};answer.textContent=evaluate(s);btn.textContent=injected?"同条件の正常対照へ":"故障を注入する";btn.setAttribute("aria-pressed",String(injected));state.replaceChildren();
+ for(const [k,v] of [["選択／実行ID",s.exists?s.targetId+" / "+s.actionId:"選択対象なし"],["処理件数",s.count+" / "+s.total+" 件（"+Math.floor(s.count/s.total*100)+"%）"],["処理状態",s.processing==="paused"?"一時停止":s.processing==="timeout"?"タイムアウト":s.processing==="waiting"?"待機中":s.processing],["結果照合",s.resultGeneration!==s.expectedGeneration?"旧試行 "+s.resultGeneration+" → 現在 "+s.expectedGeneration:s.processing==="完了"?s.result:"未完了"],["接続／証拠",!s.online?"オフライン／未観測":s.evidence?"接続／あり":"接続／証拠なし"],["書込み／最新世代",s.write+" / "+(s.current??"UNKNOWN")],["同一性／復元",s.evidence===true?s.hash+" / "+s.restore:"UNKNOWN"]]){
+ const dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=k;dd.textContent=v;state.append(dt,dd);}
+}
+sel.addEventListener("change",()=>{injected=true;draw()});btn.addEventListener("click",()=>{injected=!injected;draw()});draw();
+})();
+
+(() => {
+  "use strict";
+  const sections = [...document.querySelectorAll(".lm-main > section[id]")];
+  const links = [...document.querySelectorAll("[data-lm-room]")];
+  const byId = new Map(sections.map(section => [section.id, section]));
+
+  function showRoom(id, moveFocus) {
+    const selected = byId.get(id) ?? sections[0];
+    for (const section of sections) section.hidden = section !== selected;
+    for (const link of links) {
+      if (link.dataset.lmRoom === selected.id) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    }
+    window.dispatchEvent(new CustomEvent("lm:navigate", {detail: {id: selected.id}}));
+    if (moveFocus) {
+      const heading = selected.querySelector("h2") ?? selected;
+      heading.tabIndex = -1;
+      heading.focus();
+    }
+  }
+
+  function roomFromLocation() {
+    return location.hash.slice(1);
+  }
+
+  for (const link of [...links, ...document.querySelectorAll("[data-lm-destination]")]) {
+    link.addEventListener("click", event => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.button !== 0) return;
+      event.preventDefault();
+      const id = link.dataset.lmRoom ?? link.dataset.lmDestination;
+      if (roomFromLocation() !== id) history.pushState(null, "", "#" + id);
+      showRoom(id, true);
+    });
+  }
+  window.addEventListener("popstate", () => showRoom(roomFromLocation(), false));
+  window.addEventListener("hashchange", () => {
+    if (byId.has(roomFromLocation())) showRoom(roomFromLocation(), false);
+  });
+  showRoom(roomFromLocation(), false);
+})();
+
+</script></body></html>

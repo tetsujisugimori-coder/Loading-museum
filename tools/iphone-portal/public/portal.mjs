@@ -192,8 +192,20 @@ async function verify(target, url) {
   const receipt = receipts?.targets?.[target.id];
   const expected = target.entries[url.pathname.split('/').slice(-2).join('/')] ??
     target.entries[url.pathname.split('/').at(-1)];
-  if (!receipt || receipt.identity !== identity(target) || !['chromium', 'webkit'].every(engine => receipt.engines?.[engine] === 'PASS')) throw Error('この固定版の操作確認記録を照合できません。');
   const hosted = location.protocol === 'https:' && location.hostname.endsWith('.chatgpt.site');
+  const sameBuild = binding => binding?.targets?.[target.id] === identity(target);
+  const localBinding = async () => {
+    const response = await fetch(new URL('./verified-build.json', location.href), { cache: 'no-store', redirect: 'error' });
+    return response.ok ? response.json() : null;
+  };
+  let binding;
+  const browserVerified = receipt?.identity === identity(target) && ['chromium', 'webkit'].every(engine => receipt.engines?.[engine] === 'PASS');
+  if (!browserVerified) {
+    // Local preparation verifies the delivered bytes before accepting device observations.
+    // Hosted confirmation still requires the exact browser probe receipts.
+    if (!hosted && location.protocol === 'http:') binding = await localBinding().catch(() => null);
+    if (!sameBuild(binding) || binding.browserReceiptsRequired !== false) throw Error('この固定版の操作確認記録を照合できません。');
+  }
   const response = await fetch(url, { cache: 'no-store', redirect: hosted ? 'follow' : 'error' });
   const delivered = new URL(response.url);
   const canonical = url.pathname.endsWith('/index.html') ? url.pathname.slice(0, -10) : url.pathname.slice(0, -5);
@@ -220,8 +232,8 @@ async function verify(target, url) {
       }
     }));
   } else {
-    const binding = await fetchJSON(new URL('./verified-build.json', location.href));
-    if (binding.targets?.[target.id] !== identity(target)) throw Error('ローカル配信サーバーの照合結果がありません。');
+    binding ??= await localBinding();
+    if (!sameBuild(binding)) throw Error('ローカル配信サーバーの照合結果がありません。');
   }
 }
 

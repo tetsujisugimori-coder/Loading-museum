@@ -1,0 +1,66 @@
+<section id="progress" aria-labelledby="progress-title">
+  <header class="lm-room-heading">
+    <p class="lm-kicker">進捗表示</p>
+    <h2 id="progress-title">処理の進み具合を確かめる</h2>
+    <p>実験データを1件ずつ検査します。処理件数、結果照合、保存を個別に観察できます。</p>
+  </header>
+  <p><strong>見どころ：</strong>「結果の照合で失敗」を選び、開始すると処理件数が100%になっても結果は不一致です。保存は別軸です。所要時間はモデル値です。</p><div class="lm-progress-controls">
+    <label>件数の扱い
+      <select data-pg-setting="mode">
+        <option value="known">全件数が既知</option>
+        <option value="unknown">全件数が最後まで不明</option>
+      </select>
+    </label>
+    <label>進捗表現
+      <select data-pg-setting="visual">
+        <option value="bar">進捗バー</option>
+        <option value="spinner">スピナー</option>
+        <option value="dots">点群</option>
+        <option value="steps">段階表示</option>
+        <option value="multi">複数工程</option>
+        <option value="count">件数のみ</option>
+      </select>
+    </label>
+    <label>実験の条件
+      <select data-pg-setting="scenario">
+        <option value="normal">通常</option>
+        <option value="wait">途中で応答を待つ</option>
+        <option value="fail">故障対照：途中で処理失敗</option>
+        <option value="verification-fail">故障対照：結果照合に失敗</option>
+      </select>
+    </label>
+  </div>
+  <div class="lm-actions">
+    <button type="button" data-pg-action="start">開始</button>
+    <button type="button" data-pg-action="pause" disabled>一時停止</button>
+    <button type="button" data-pg-action="resume" disabled>再開</button>
+    <button type="button" data-pg-action="cancel" disabled>取消</button>
+    <button type="button" data-pg-action="retry" disabled>再試行</button>
+  </div>
+  <div class="lm-progress-status">
+    <p role="status" aria-atomic="true" data-progress-phase>待機中</p>
+    <p data-progress-count>処理済み 0件</p>
+    <p data-progress-basis>開始すると処理件数を表示します。</p>
+    <div data-progress-percent hidden>
+      <label>処理済み割合 <progress value="0" max="30"></progress></label>
+      <output data-pg-percent-text></output>
+    </div>
+    <div data-pg-unknown-bar hidden><progress aria-label="処理中、全件数不明"></progress></div>
+    <span class="lm-spinner" data-pg-spinner hidden aria-hidden="true"></span>
+    <span class="lm-dots" data-pg-dots hidden aria-hidden="true"><i></i><i></i><i></i></span>
+    <ol class="lm-progress-steps" data-pg-steps hidden aria-label="処理工程">
+      <li data-pg-step="run">処理</li><li data-pg-step="verify">結果照合</li><li data-pg-step="result">結果参照</li>
+    </ol>
+  </div>
+  <dl class="lm-facts">
+    <div><dt>結果照合</dt><dd data-pg-verification>未実施</dd></div>
+    <div><dt>保存</dt><dd data-pg-saved>未実施</dd></div>
+    <div><dt>結果</dt><dd data-pg-result>未生成</dd></div>
+  </dl>
+  <details><summary>観察方法と技術解説</summary>
+    <p>件数を取得できる場合は「処理済み件数 ÷ 全件数」で計算します。件数不明の間は件数と活動の目印を表示します。応答待ちの間は処理済み件数を維持します。100%に到達した後、別の処理で結果を検算します。この実験の結果は画面内のメモリーに保持します。</p>
+    <p>点群は活動を伝えるための表現です。Geminiで観察された点群や段階表示を比較の参考にしています。<a href="https://github.com/tetsujisugimori-coder/Loading-museum/issues/118">研究 Issue #118</a></p>
+    <pre data-pg-inspector aria-label="進捗の内部状態"></pre>
+  </details>
+</section>
+

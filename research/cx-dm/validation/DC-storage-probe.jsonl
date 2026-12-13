@@ -1,0 +1,19 @@
+{"engine": "chromium", "test": "loopback isolated real IndexedDB empty", "result": "PASS", "version": "141.0.7390.0"}
+{"engine": "chromium", "test": "write completion not yet verification; direct Drive-free DB pair/hash checked", "result": "PASS"}
+{"engine": "chromium", "test": "injected readback failure does not erase the committed record", "result": "PASS"}
+{"engine": "chromium", "test": "separate verify recovers", "result": "PASS"}
+{"engine": "chromium", "test": "transaction abort preserves both prior stored values and unsaved draft", "result": "PASS"}
+{"engine": "chromium", "test": "actual page reload reads stored version in same session", "result": "PASS"}
+{"engine": "chromium", "test": "two tabs: prior base refused, competing draft not erased", "result": "PASS"}
+{"engine": "chromium", "test": "mock-corrupt restore is refused and committed original stays unchanged", "result": "PASS"}
+{"engine": "chromium", "test": "dismiss or accept local restore: no write-back to storage", "result": "PASS"}
+{"engine": "webkit", "test": "loopback isolated real IndexedDB empty", "result": "PASS", "version": "26.5"}
+{"engine": "webkit", "test": "write completion not yet verification; direct Drive-free DB pair/hash checked", "result": "PASS"}
+{"engine": "webkit", "test": "injected readback failure does not erase the committed record", "result": "PASS"}
+{"engine": "webkit", "test": "separate verify recovers", "result": "PASS"}
+{"engine": "webkit", "test": "transaction abort preserves both prior stored values and unsaved draft", "result": "PASS"}
+{"engine": "webkit", "test": "actual page reload reads stored version in same session", "result": "PASS"}
+{"engine": "webkit", "test": "two tabs: prior base refused, competing draft not erased", "result": "PASS"}
+{"engine": "webkit", "test": "mock-corrupt restore is refused and committed original stays unchanged", "result": "PASS"}
+{"engine": "webkit", "test": "dismiss or accept local restore: no write-back to storage", "result": "PASS"}
+{"utc": "2026-12-13T04:53:19.124494+00:00", "cases": 18, "pass": 18, "scope": "predecessor ZIP; not new app, physical iPhone or Windows; process restart and disk durability not tested"}

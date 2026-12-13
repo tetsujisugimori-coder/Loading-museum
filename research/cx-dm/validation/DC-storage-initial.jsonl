@@ -1,0 +1,13 @@
+{"engine": "chromium", "test": "loopback isolated real IndexedDB empty", "result": "PASS", "version": "141.0.7390.0"}
+{"engine": "chromium", "test": "write completion not yet verification; direct Drive-free DB pair/hash checked", "result": "PASS"}
+{"engine": "chromium", "test": "injected readback failure does not erase the committed record", "result": "PASS"}
+{"engine": "chromium", "test": "separate verify recovers", "result": "PASS"}
+{"engine": "chromium", "test": "transaction abort preserves both prior stored values and unsaved draft", "result": "PASS"}
+{"engine": "chromium", "test": "probe stopped", "result": "FAIL", "message": "Page.wait_for_function: Timeout 30000ms exceeded."}
+{"engine": "webkit", "test": "loopback isolated real IndexedDB empty", "result": "PASS", "version": "26.5"}
+{"engine": "webkit", "test": "write completion not yet verification; direct Drive-free DB pair/hash checked", "result": "PASS"}
+{"engine": "webkit", "test": "injected readback failure does not erase the committed record", "result": "PASS"}
+{"engine": "webkit", "test": "separate verify recovers", "result": "PASS"}
+{"engine": "webkit", "test": "transaction abort preserves both prior stored values and unsaved draft", "result": "PASS"}
+{"engine": "webkit", "test": "probe stopped", "result": "FAIL", "message": "Page.wait_for_function: Timeout 30000ms exceeded."}
+{"utc": "2026-12-13T04:53:54.327203+00:00", "cases": 12, "pass": 10, "scope": "predecessor ZIP; not new app, physical iPhone or Windows; process restart and disk durability not tested"}

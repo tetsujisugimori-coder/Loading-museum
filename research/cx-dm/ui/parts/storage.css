@@ -1,0 +1,105 @@
+#storage .storage-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+}
+
+#storage .storage-layout label,
+#storage .storage-details label {
+  display: block;
+  font-weight: 620;
+  margin-block-end: .35rem;
+}
+
+#storage textarea,
+#storage select {
+  background: var(--paper, #fffdf8);
+  color: var(--ink, #242925);
+  box-sizing: border-box;
+  border: 1px solid #818b83;
+  border-radius: .4rem;
+}
+
+#storage textarea {
+  display: block;
+  padding: .65rem;
+  resize: vertical;
+  width: 100%;
+  font: inherit;
+  font-size: 1rem;
+}
+
+#storage select {
+  width: min(100%, 24rem);
+  min-height: 44px;
+  margin-block: .2rem .4rem;
+  font: inherit;
+}
+
+#storage .storage-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin-block-start: .65rem;
+}
+
+#storage button {
+  min-height: 44px;
+  font: inherit;
+}
+
+#storage .storage-indicators {
+  padding: .75rem 1rem;
+  background: #ebeee6;
+  color: #202b24;
+  border-radius: .6rem;
+}
+
+#storage .storage-indicator {
+  margin: 0;
+  font-size: 1.15em;
+  font-weight: 750;
+}
+
+#storage .storage-indicator[data-state="failed"],
+#storage .storage-indicator[data-state="conflict"] {
+  color: #8b2115;
+}
+
+#storage .storage-indicators dl {
+  display: grid;
+  grid-template-columns: fit-content(45%) minmax(0, 1fr);
+  gap: .3rem .75rem;
+  margin-block-end: 0;
+}
+
+#storage .storage-indicators dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+#storage .storage-details {
+  border-top: 1px solid #babfb0;
+  margin-block-start: .9rem;
+  padding-block-start: .65rem;
+}
+
+#storage summary {
+  font-weight: 650;
+  cursor: pointer;
+}
+
+#storage .storage-details p {
+  margin-block: .55rem .65rem;
+}
+
+#storage [data-storage-observation] {
+  padding: .7rem;
+  background: #202b24;
+  color: #eff2e8;
+  border-radius: .5rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
