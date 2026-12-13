@@ -1,0 +1,18 @@
+<section id="tests" aria-labelledby="tests-title">
+  <h2 id="tests-title">故障実験室</h2>
+  <p>正常な記録を受け入れ、食い違いのある記録を検出できるか確かめます。合成試験は展示の試験原票を書き換えません。</p>
+  <h3>合成対照</h3>
+  <button type="button" data-tests-fixtures>正常対照と故障対照を実行</button>
+  <p data-tests-fixture-status role="status">NOT_TESTED</p>
+  <div class="tests-table-frame">
+    <table>
+      <thead><tr><th scope="col">確認項目</th><th scope="col">正常対照</th><th scope="col">故障対照</th></tr></thead>
+      <tbody data-tests-rows></tbody>
+    </table>
+  </div>
+  <h3>実画面の観測</h3>
+  <p>各研究室を操作してから実行すると、画面の表示とその時点の内部値を照合します。</p>
+  <button type="button" data-tests-live>現在の表示と内部値を照合</button>
+  <ul data-tests-live-results aria-live="polite"><li>NOT_TESTED</li></ul>
+</section>
+

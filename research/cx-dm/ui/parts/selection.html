@@ -1,0 +1,67 @@
+<section id="selection" aria-labelledby="selection-title">
+  <h2 id="selection-title">Selection研究室</h2>
+  <p>表示の並びや絞り込みが変わっても、選択は項目のIDに結び付きます。非表示の選択は件数欄で確認できます。</p>
+  <div class="selection-controls">
+    <label>選び方
+      <select data-selection-control="mode">
+        <option value="multiple">複数選ぶ</option>
+        <option value="single">一つだけ選ぶ</option>
+      </select>
+    </label>
+    <label>分類で絞る
+      <select data-selection-control="filter">
+        <option value="all">すべて</option>
+        <option value="exhibit">展示</option>
+        <option value="test">試験</option>
+        <option value="evidence">証拠</option>
+      </select>
+    </label>
+    <label>並べ替え
+      <select data-selection-control="sort">
+        <option value="original">登録順</option>
+        <option value="ascending">ID昇順</option>
+        <option value="descending">ID降順</option>
+      </select>
+    </label>
+  </div>
+  <fieldset class="selection-set">
+    <legend>項目</legend>
+    <p data-selection-empty hidden>この分類の表示項目はありません。</p>
+    <ul data-selection-list></ul>
+  </fieldset>
+  <p data-selection-count role="status" aria-atomic="true"></p>
+  <div class="selection-controls" role="group" aria-label="一括操作">
+    <button type="button" data-selection-action="all-visible">表示中をすべて選択</button>
+    <button type="button" data-selection-action="all">全項目を選択</button>
+    <button type="button" data-selection-action="invert-visible">表示中を反転</button>
+    <button type="button" data-selection-action="clear">すべて解除</button>
+    <button type="button" data-selection-action="undo">選択変更を取り消す</button>
+  </div>
+  <fieldset class="selection-set" data-selection-range>
+    <legend>範囲を追加する</legend>
+    <p id="selection-range-help">現在の表示順で、開始から終了までの両端を含みます。キーボードやマウスでは、先に一項目を操作してから Shift を押しながら別の項目を選ぶこともできます。</p>
+    <div class="selection-controls">
+      <label>開始 <select data-selection-control="start" aria-describedby="selection-range-help"></select></label>
+      <label>終了 <select data-selection-control="end" aria-describedby="selection-range-help"></select></label>
+      <button type="button" data-selection-action="range">範囲を選択</button>
+    </div>
+  </fieldset>
+  <div class="selection-apply">
+    <p>確認処理には非表示の選択も含まれます。</p>
+    <button type="button" data-selection-action="apply">選択を確認処理へ渡す</button>
+    <p data-selection-applied role="status" aria-atomic="true">確認処理はまだ実行されていません。</p>
+  </div>
+  <details class="selection-observation">
+    <summary>表示と内部の選択IDを照合する</summary>
+    <dl>
+      <dt>表示中で選択済みのID</dt>
+      <dd data-selection-visible>—</dd>
+      <dt>内部で選択済みの全ID</dt>
+      <dd data-selection-internal>—</dd>
+      <dt>非表示で選択済みのID</dt>
+      <dd data-selection-hidden>—</dd>
+    </dl>
+    <p>並べ替えや絞り込みの操作は表示を変更します。選択の取り消しは選択内容と選び方に適用されます。</p>
+  </details>
+</section>
+
