@@ -7,6 +7,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
 import mimetypes
 import re
+from shutil import copyfileobj
 from pathlib import Path, PurePosixPath
 
 
@@ -85,6 +86,11 @@ class Handler(SimpleHTTPRequestHandler):
     def list_directory(self, path):
         self.send_error(404)
         return None
+
+    def copyfile(self, source, outputfile):
+        # The Windows review transport stalled on large exports with the default
+        # writes. Bound each write while keeping the already verified file bytes.
+        copyfileobj(source, outputfile, length=4096)
 
     def end_headers(self):
         self.send_header("Cache-Control", "no-store")
