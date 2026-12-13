@@ -28,7 +28,23 @@ function verifyBbsAssets(ref, label) {
     }
   }
 }
-const preserved=git('ls-tree','-r','--name-only',baseline,'app/data').split('\n').filter(file=>file!=='app/data/museumClassification.ts').map(file=>{const old=execFileSync('git',['show',`${baseline}:${file}`]);const now=fs.readFileSync(file);assert.ok(old.equals(now),`existing registration changed: ${file}`);return {file,sha256:hash(now)};});
+// The #103 Apple tour and #104 Macintosh guide revise only these pinned
+// presentation data files. Original historical bytes remain valid for older branches.
+// Any other revision still stops; the registered catalog below is checked independently.
+const acceptedPresentation = {
+  'app/data/appleEarlyBeginnerGuide.ts': '0830e060dc05ad0829b72ccbb4e94c5da72f7c002ddaa0c1421b13d9d7a09367',
+  'app/data/macintoshBirthExhibits.ts': 'cac5c85986676e58b7f0f0167a4b9af167b7df35019c80639080537bde1be545',
+};
+const preserved = git('ls-tree','-r','--name-only',baseline,'app/data').split('\n')
+  .filter(file => file !== 'app/data/museumClassification.ts').map(file => {
+    const old = execFileSync('git',['show',`${baseline}:${file}`]);
+    const now = fs.readFileSync(file);
+    const sha256 = hash(now);
+    const original = old.equals(now);
+    assert.ok(original || (Object.hasOwn(acceptedPresentation, file) && sha256 === acceptedPresentation[file]),
+      `existing registration changed: ${file}`);
+    return {file,sha256,mode: original ? 'historical-exact' : 'pinned-presentation'};
+  });
 const oldPage=execFileSync('git',['show',`${baseline}:app/page.tsx`],{encoding:'utf8'}),page=fs.readFileSync('app/page.tsx','utf8');
 const gallery=s=>s.slice(s.indexOf('<section id="loading-gallery"'),s.indexOf('<ModernAnimationRoom />')).trim();
 assert.equal(gallery(page),gallery(oldPage),'nine original exhibits unchanged');
