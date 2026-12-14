@@ -1,0 +1,243 @@
+{
+  "schema": "loading-baseline-fault-index/1",
+  "indexOnly": true,
+  "executedInStage8": false,
+  "note": "合成の既存23対照を変更なしで索引。Stage8実入力の再実行件数に加えない。索引IDは原証拠IDではない。",
+  "baseline": "9b21d0f4dbd4411535be2c214c40d92dcd68b878",
+  "rows": [
+    {
+      "indexId": "CX-lost",
+      "label": "選択対象の消失",
+      "fixture": {
+        "exists": false
+      },
+      "source": "https://github.com/tetsujisugimori-coder/Loading-museum/blob/9b21d0f4dbd4411535be2c214c40d92dcd68b878/research/cx-dm/ui/parts/phase-fault.js"
+    },
+    {
+      "indexId": "CX-wrong",
+      "label": "誤選択",
+      "fixture": {
+        "actionId": "EX-B"
+      },
+      "source": "https://github.com/tetsujisugimori-coder/Loading-museum/blob/9b21d0f4dbd4411535be2c214c40d92dcd68b878/research/cx-dm/ui/parts/phase-fault.js"
+    },
+    {
+      "indexId": "CX-stop",
+      "label": "処理の停止",
+      "fixture": {
+        "processing": "paused",
+        "count": 5
+      },
+      "source": "https://github.com/tetsujisugimori-coder/Loading-museum/blob/9b21d0f4dbd4411535be2c214c40d92dcd68b878/research/cx-dm/ui/parts/phase-fault.js"
+    },
+    {
+      "indexId": "CX-timeout",
+      "label": "タイムアウト",
+      "fixture": {
+        "processing": "timeout",
+        "count": 5
+      },
+      "source": "https://github.com/tetsujisugimori-coder/Loading-museum/blob/9b21d0f4dbd4411535be2c214c40d92dcd68b878/research/cx-dm/ui/parts/phase-fault.js"
+    },
+    {
+      "indexId": "CX-post100",
+      "label": "進捗100%後の失敗",
+      "fixture": {
+        "result": "不一致"
+      },
+      "source": "https://github.com/tetsujisugimori-coder/Loading-museum/blob/9b21d0f4dbd4411535be2c214c40d92dcd68b878/research/cx-dm/ui/parts/phase-fault.js"
+    },
+    {
+      "indexId": "CX-offline",
+      "label": "通信切断",
+      "fixture": {
+        "online": false,
+        "processing": "waiting",
+        "count": 5,
+        "evidence": null
+      },
+      "source": "https://github.com/tetsujisugimori-coder/Loading-museum/blob/9b21d0f4dbd4411535be2c214c40d92dcd68b878/research/cx-dm/ui/parts/phase-fault.js"
+    },
+    {
+      "indexId": "CX-conflict",
+      "label": "保存競合",
+      "fixture": {
+        "write": "競合",
+        "current": 4
+      },
+      "source": "https://github.com/tetsujisugimori-coder/Loading-museum/blob/9b21d0f4dbd4411535be2c214c40d92dcd68b878/research/cx-dm/ui/parts/phase-fault.js"
+    },
+    {
+      "indexId": "CX-late",
+      "label": "古い結果の遅延到着",
+      "fixture": {
+        "resultGeneration": 3
+      },
+      "source": "https://github.com/tetsujisugimori-coder/Loading-museum/blob/9b21d0f4dbd4411535be2c214c40d92dcd68b878/research/cx-dm/ui/parts/phase-fault.js"
+    },
+    {
+      "indexId": "CX-missing",
+      "label": "証拠の欠落",
+      "fixture": {
+        "evidence": false
+      },
+      "source": "https://github.com/tetsujisugimori-coder/Loading-museum/blob/9b21d0f4dbd4411535be2c214c40d92dcd68b878/research/cx-dm/ui/parts/phase-fault.js"
+    },
+    {
+      "indexId": "CX-hash",
+      "label": "ハッシュ不一致",
+      "fixture": {
+        "hash": "不一致"
+      },
+      "source": "https://github.com/tetsujisugimori-coder/Loading-museum/blob/9b21d0f4dbd4411535be2c214c40d92dcd68b878/research/cx-dm/ui/parts/phase-fault.js"
+    },
+    {
+      "indexId": "CX-restore",
+      "label": "復元失敗",
+      "fixture": {
+        "restore": "失敗"
+      },
+      "source": "https://github.com/tetsujisugimori-coder/Loading-museum/blob/9b21d0f4dbd4411535be2c214c40d92dcd68b878/research/cx-dm/ui/parts/phase-fault.js"
+    },
+    {
+      "indexId": "CX-unknown",
+      "label": "最新世代不明",
+      "fixture": {
+        "current": null
+      },
+      "source": "https://github.com/tetsujisugimori-coder/Loading-museum/blob/9b21d0f4dbd4411535be2c214c40d92dcd68b878/research/cx-dm/ui/parts/phase-fault.js"
+    },
+    {
+      "indexId": "DN-01",
+      "label": "選択対象の消失",
+      "condition": "確認後に対象を削除",
+      "normal": "Aを選択",
+      "misleading": "Aが表示に残る",
+      "internal": "AのIDが存在しない",
+      "check": "確定時にIDを再取得",
+      "recovery": "確定を保留し対象を選び直す",
+      "remaining": "他の装置への削除反映遅延",
+      "source": "https://github.com/tetsujisugimori-coder/Loading-museum/blob/9b21d0f4dbd4411535be2c214c40d92dcd68b878/research/cx-dm/ui/parts/dnec-faults.js"
+    },
+    {
+      "indexId": "DN-02",
+      "label": "古い選択の復元",
+      "condition": "版1を版3の画面に復元",
+      "normal": "現在版の選択を復元",
+      "misleading": "Aが選ばれたように見える",
+      "internal": "保存版1、現在版3",
+      "check": "IDと版を比較",
+      "recovery": "差分を表示し選び直す",
+      "remaining": "旧形式に版がない場合",
+      "source": "https://github.com/tetsujisugimori-coder/Loading-museum/blob/9b21d0f4dbd4411535be2c214c40d92dcd68b878/research/cx-dm/ui/parts/dnec-faults.js"
+    },
+    {
+      "indexId": "DN-03",
+      "label": "100%後の失敗",
+      "condition": "すべて処理した後で検証が失敗",
+      "normal": "処理100%、照合一致",
+      "misleading": "100%の表示だけが残る",
+      "internal": "成果物照合FAIL",
+      "check": "成果物の照合を別に観測",
+      "recovery": "100%と照合FAILを併記",
+      "remaining": "生成側と観測者の照合契約",
+      "source": "https://github.com/tetsujisugimori-coder/Loading-museum/blob/9b21d0f4dbd4411535be2c214c40d92dcd68b878/research/cx-dm/ui/parts/dnec-faults.js"
+    },
+    {
+      "indexId": "DN-04",
+      "label": "中断・停止・再開",
+      "condition": "65%で停止要求",
+      "normal": "65%で実行中",
+      "misleading": "停止済みの表示が先に出る",
+      "internal": "停止要求だけが記録された",
+      "check": "実行主体の停止確認",
+      "recovery": "確認までHOLD、再開は別試行",
+      "remaining": "外部処理が停止不能の場合",
+      "source": "https://github.com/tetsujisugimori-coder/Loading-museum/blob/9b21d0f4dbd4411535be2c214c40d92dcd68b878/research/cx-dm/ui/parts/dnec-faults.js"
+    },
+    {
+      "indexId": "DN-05",
+      "label": "通信途絶と鮮度低下",
+      "condition": "65%の取得後に通信途絶",
+      "normal": "65%、観測時刻は現在",
+      "misleading": "65%のまま進行中と見える",
+      "internal": "最終観測が古い",
+      "check": "通信と最終観測時刻を検査",
+      "recovery": "最終観測値と古さを併記",
+      "remaining": "復帰後の時計差",
+      "source": "https://github.com/tetsujisugimori-coder/Loading-museum/blob/9b21d0f4dbd4411535be2c214c40d92dcd68b878/research/cx-dm/ui/parts/dnec-faults.js"
+    },
+    {
+      "indexId": "DN-06",
+      "label": "表示と保存データの不一致",
+      "condition": "成功表示後に旧データを読戻す",
+      "normal": "書込み結果と読戻しが一致",
+      "misleading": "保存完了と表示",
+      "internal": "要求世代と読戻し世代が違う",
+      "check": "内容と世代を照合",
+      "recovery": "保存表示を保留し編集内容を維持",
+      "remaining": "再起動後に同じ版を取れるか",
+      "source": "https://github.com/tetsujisugimori-coder/Loading-museum/blob/9b21d0f4dbd4411535be2c214c40d92dcd68b878/research/cx-dm/ui/parts/dnec-faults.js"
+    },
+    {
+      "indexId": "DN-07",
+      "label": "複数タブの保存競合",
+      "condition": "両タブが版4を基点に別々に編集",
+      "normal": "版4の後に版5を読み込む",
+      "misleading": "双方が保存完了と見える",
+      "internal": "後着書込みが先行版の変更を消す",
+      "check": "確定時に基点を読戻す",
+      "recovery": "競合した編集を両方残す",
+      "remaining": "調停方法と競合解決の権限",
+      "source": "https://github.com/tetsujisugimori-coder/Loading-museum/blob/9b21d0f4dbd4411535be2c214c40d92dcd68b878/research/cx-dm/ui/parts/dnec-faults.js"
+    },
+    {
+      "indexId": "DN-08",
+      "label": "描画直後の操作失敗",
+      "condition": "描画の後で先行要素が縮む",
+      "normal": "タイトルと入力位置が一致",
+      "misleading": "見えていた位置でドラッグが始まらない",
+      "internal": "押下位置のヒット対象が別要素",
+      "check": "座標とイベント受領を同時に観測",
+      "recovery": "操作対象の先行レイアウトを確定",
+      "remaining": "物理Safariでの発生条件",
+      "source": "https://github.com/tetsujisugimori-coder/Loading-museum/blob/9b21d0f4dbd4411535be2c214c40d92dcd68b878/research/cx-dm/ui/parts/dnec-faults.js"
+    },
+    {
+      "indexId": "DN-09",
+      "label": "確認対象と確定対象の不一致",
+      "condition": "確認後に同じ表示名の別IDへ置換",
+      "normal": "確認IDと実行IDが同じ",
+      "misleading": "同じ名前に見える",
+      "internal": "Aを確認、Bが確定候補",
+      "check": "確定直前にIDと世代を照合",
+      "recovery": "差分を出して再確認",
+      "remaining": "世代のない外部対象の扱い",
+      "source": "https://github.com/tetsujisugimori-coder/Loading-museum/blob/9b21d0f4dbd4411535be2c214c40d92dcd68b878/research/cx-dm/ui/parts/dnec-faults.js"
+    },
+    {
+      "indexId": "DN-10",
+      "label": "旧世代への巻き戻り",
+      "condition": "最新観測が版8、読戻しが版6",
+      "normal": "版8を再取得",
+      "misleading": "保存済みと表示",
+      "internal": "内容は有効だが版6",
+      "check": "最後に確認した世代と比較",
+      "recovery": "巻き戻り疑いを出して追記を停止",
+      "remaining": "どちらが最新かの独立照合",
+      "source": "https://github.com/tetsujisugimori-coder/Loading-museum/blob/9b21d0f4dbd4411535be2c214c40d92dcd68b878/research/cx-dm/ui/parts/dnec-faults.js"
+    },
+    {
+      "indexId": "DN-11",
+      "label": "誤ったアシスタント介入",
+      "condition": "過去の失敗通知を現在の試行に適用",
+      "normal": "現在の試行IDに照合して助言",
+      "misleading": "正常に作業中でも提案が割り込む",
+      "internal": "試行IDと観測鮮度が不一致",
+      "check": "試行ID・観測時刻・拒否設定を照合",
+      "recovery": "介入を保留して作業を継続",
+      "remaining": "本人にとって助言が必要か",
+      "source": "https://github.com/tetsujisugimori-coder/Loading-museum/blob/9b21d0f4dbd4411535be2c214c40d92dcd68b878/research/cx-dm/ui/parts/dnec-faults.js"
+    }
+  ]
+}
