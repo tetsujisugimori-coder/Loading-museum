@@ -1,0 +1,690 @@
+{
+  "schema": "loading-intent-faults/v1",
+  "source": {
+    "description": "23 inherited display cases are preserved as source references. IDs are stable aliases, not original official IDs. Duplicate scenario types across lists are not silently pooled.",
+    "source": "https://github.com/tetsujisugimori-coder/Loading-museum/tree/fda47fbf0f4f64e1898bff5648b014ecfccdc9c8/research/cx-dm/ui/parts",
+    "baseline12": [
+      {
+        "ref": "CX-lost",
+        "name": "選択対象の消失",
+        "caseType": "retained reference",
+        "officialID": false
+      },
+      {
+        "ref": "CX-wrong",
+        "name": "誤選択",
+        "caseType": "retained reference",
+        "officialID": false
+      },
+      {
+        "ref": "CX-stop",
+        "name": "処理の停止",
+        "caseType": "retained reference",
+        "officialID": false
+      },
+      {
+        "ref": "CX-timeout",
+        "name": "タイムアウト",
+        "caseType": "retained reference",
+        "officialID": false
+      },
+      {
+        "ref": "CX-post100",
+        "name": "進捗100%後の失敗",
+        "caseType": "retained reference",
+        "officialID": false
+      },
+      {
+        "ref": "CX-offline",
+        "name": "通信切断",
+        "caseType": "retained reference",
+        "officialID": false
+      },
+      {
+        "ref": "CX-conflict",
+        "name": "保存競合",
+        "caseType": "retained reference",
+        "officialID": false
+      },
+      {
+        "ref": "CX-late",
+        "name": "古い結果の遅延到着",
+        "caseType": "retained reference",
+        "officialID": false
+      },
+      {
+        "ref": "CX-missing",
+        "name": "証拠の欠落",
+        "caseType": "retained reference",
+        "officialID": false
+      },
+      {
+        "ref": "CX-hash",
+        "name": "ハッシュ不一致",
+        "caseType": "retained reference",
+        "officialID": false
+      },
+      {
+        "ref": "CX-restore",
+        "name": "復元失敗",
+        "caseType": "retained reference",
+        "officialID": false
+      },
+      {
+        "ref": "CX-unknown",
+        "name": "最新世代不明",
+        "caseType": "retained reference",
+        "officialID": false
+      }
+    ],
+    "additional11": [
+      {
+        "ref": "DN-01",
+        "name": "選択対象の消失",
+        "condition": "確認後に対象を削除",
+        "normal": "Aを選択",
+        "falseAppearance": "Aが表示に残る",
+        "observed": "AのIDが存在しない",
+        "detection": "確定時にIDを再取得",
+        "expected": "確定を保留し対象を選び直す",
+        "remaining": "他の装置への削除反映遅延",
+        "caseType": "retained reference",
+        "officialID": false
+      },
+      {
+        "ref": "DN-02",
+        "name": "古い選択の復元",
+        "condition": "版1を版3の画面に復元",
+        "normal": "現在版の選択を復元",
+        "falseAppearance": "Aが選ばれたように見える",
+        "observed": "保存版1、現在版3",
+        "detection": "IDと版を比較",
+        "expected": "差分を表示し選び直す",
+        "remaining": "旧形式に版がない場合",
+        "caseType": "retained reference",
+        "officialID": false
+      },
+      {
+        "ref": "DN-03",
+        "name": "100%後の失敗",
+        "condition": "すべて処理した後で検証が失敗",
+        "normal": "処理100%、照合一致",
+        "falseAppearance": "100%の表示だけが残る",
+        "observed": "成果物照合FAIL",
+        "detection": "成果物の照合を別に観測",
+        "expected": "100%と照合FAILを併記",
+        "remaining": "生成側と観測者の照合契約",
+        "caseType": "retained reference",
+        "officialID": false
+      },
+      {
+        "ref": "DN-04",
+        "name": "中断・停止・再開",
+        "condition": "65%で停止要求",
+        "normal": "65%で実行中",
+        "falseAppearance": "停止済みの表示が先に出る",
+        "observed": "停止要求だけが記録された",
+        "detection": "実行主体の停止確認",
+        "expected": "確認までHOLD、再開は別試行",
+        "remaining": "外部処理が停止不能の場合",
+        "caseType": "retained reference",
+        "officialID": false
+      },
+      {
+        "ref": "DN-05",
+        "name": "通信途絶と鮮度低下",
+        "condition": "65%の取得後に通信途絶",
+        "normal": "65%、観測時刻は現在",
+        "falseAppearance": "65%のまま進行中と見える",
+        "observed": "最終観測が古い",
+        "detection": "通信と最終観測時刻を検査",
+        "expected": "最終観測値と古さを併記",
+        "remaining": "復帰後の時計差",
+        "caseType": "retained reference",
+        "officialID": false
+      },
+      {
+        "ref": "DN-06",
+        "name": "表示と保存データの不一致",
+        "condition": "成功表示後に旧データを読戻す",
+        "normal": "書込み結果と読戻しが一致",
+        "falseAppearance": "保存完了と表示",
+        "observed": "要求世代と読戻し世代が違う",
+        "detection": "内容と世代を照合",
+        "expected": "保存表示を保留し編集内容を維持",
+        "remaining": "再起動後に同じ版を取れるか",
+        "caseType": "retained reference",
+        "officialID": false
+      },
+      {
+        "ref": "DN-07",
+        "name": "複数タブの保存競合",
+        "condition": "両タブが版4を基点に別々に編集",
+        "normal": "版4の後に版5を読み込む",
+        "falseAppearance": "双方が保存完了と見える",
+        "observed": "後着書込みが先行版の変更を消す",
+        "detection": "確定時に基点を読戻す",
+        "expected": "競合した編集を両方残す",
+        "remaining": "調停方法と競合解決の権限",
+        "caseType": "retained reference",
+        "officialID": false
+      },
+      {
+        "ref": "DN-08",
+        "name": "描画直後の操作失敗",
+        "condition": "描画の後で先行要素が縮む",
+        "normal": "タイトルと入力位置が一致",
+        "falseAppearance": "見えていた位置でドラッグが始まらない",
+        "observed": "押下位置のヒット対象が別要素",
+        "detection": "座標とイベント受領を同時に観測",
+        "expected": "操作対象の先行レイアウトを確定",
+        "remaining": "物理Safariでの発生条件",
+        "caseType": "retained reference",
+        "officialID": false
+      },
+      {
+        "ref": "DN-09",
+        "name": "確認対象と確定対象の不一致",
+        "condition": "確認後に同じ表示名の別IDへ置換",
+        "normal": "確認IDと実行IDが同じ",
+        "falseAppearance": "同じ名前に見える",
+        "observed": "Aを確認、Bが確定候補",
+        "detection": "確定直前にIDと世代を照合",
+        "expected": "差分を出して再確認",
+        "remaining": "世代のない外部対象の扱い",
+        "caseType": "retained reference",
+        "officialID": false
+      },
+      {
+        "ref": "DN-10",
+        "name": "旧世代への巻き戻り",
+        "condition": "最新観測が版8、読戻しが版6",
+        "normal": "版8を再取得",
+        "falseAppearance": "保存済みと表示",
+        "observed": "内容は有効だが版6",
+        "detection": "最後に確認した世代と比較",
+        "expected": "巻き戻り疑いを出して追記を停止",
+        "remaining": "どちらが最新かの独立照合",
+        "caseType": "retained reference",
+        "officialID": false
+      },
+      {
+        "ref": "DN-11",
+        "name": "誤ったアシスタント介入",
+        "condition": "過去の失敗通知を現在の試行に適用",
+        "normal": "現在の試行IDに照合して助言",
+        "falseAppearance": "正常に作業中でも提案が割り込む",
+        "observed": "試行IDと観測鮮度が不一致",
+        "detection": "試行ID・観測時刻・拒否設定を照合",
+        "expected": "介入を保留して作業を継続",
+        "remaining": "本人にとって助言が必要か",
+        "caseType": "retained reference",
+        "officialID": false
+      }
+    ]
+  },
+  "records": [
+    {
+      "id": "LM8-none",
+      "fixture": "none",
+      "name": "移動なし",
+      "dataClass": "synthetic fixture; actual input optional and independently recorded",
+      "conditions": [
+        "press the recorded origin or focus the intended element",
+        "移動なし"
+      ],
+      "modes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "expected": "all level1 modes execute once; E does not cancel stable input",
+      "research": "ITS",
+      "observationRef": "browser-matrix.json; separate independent review applies user-facing inputs",
+      "verdict": "not inferred from fixture alone"
+    },
+    {
+      "id": "LM8-subpixel",
+      "fixture": "subpixel",
+      "name": "0.25 px 移動",
+      "dataClass": "synthetic fixture; actual input optional and independently recorded",
+      "conditions": [
+        "press the recorded origin or focus the intended element",
+        "0.25 px 移動"
+      ],
+      "modes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "expected": "C within 1px executes; E cancels; measure CSS px",
+      "research": "ITS",
+      "observationRef": "browser-matrix.json; separate independent review applies user-facing inputs",
+      "verdict": "not inferred from fixture alone"
+    },
+    {
+      "id": "LM8-micro",
+      "fixture": "micro",
+      "name": "微小移動（2 px）",
+      "dataClass": "synthetic fixture; actual input optional and independently recorded",
+      "conditions": [
+        "press the recorded origin or focus the intended element",
+        "微小移動（2 px）"
+      ],
+      "modes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "expected": "C with 1px threshold cancels; no universal threshold",
+      "research": "ITS",
+      "observationRef": "browser-matrix.json; separate independent review applies user-facing inputs",
+      "verdict": "not inferred from fixture alone"
+    },
+    {
+      "id": "LM8-medium",
+      "fixture": "medium",
+      "name": "中程度移動（24 px）",
+      "dataClass": "synthetic fixture; actual input optional and independently recorded",
+      "conditions": [
+        "press the recorded origin or focus the intended element",
+        "中程度移動（24 px）"
+      ],
+      "modes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "expected": "C with 1px threshold cancels; D depends on actual hit",
+      "research": "ITS",
+      "observationRef": "browser-matrix.json; separate independent review applies user-facing inputs",
+      "verdict": "not inferred from fixture alone"
+    },
+    {
+      "id": "LM8-large",
+      "fixture": "large",
+      "name": "大きな移動（80 px以上）",
+      "dataClass": "synthetic fixture; actual input optional and independently recorded",
+      "conditions": [
+        "press the recorded origin or focus the intended element",
+        "大きな移動（80 px以上）"
+      ],
+      "modes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "expected": "fixed-geometry A preserves the original input; stale-point D stops",
+      "research": "ITS",
+      "observationRef": "browser-matrix.json; separate independent review applies user-facing inputs",
+      "verdict": "not inferred from fixture alone"
+    },
+    {
+      "id": "LM8-animation",
+      "fixture": "animation",
+      "name": "アニメーション",
+      "dataClass": "synthetic fixture; actual input optional and independently recorded",
+      "conditions": [
+        "press the recorded origin or focus the intended element",
+        "アニメーション"
+      ],
+      "modes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "expected": "B waits; completion of wait does not perform an action",
+      "research": "ITS",
+      "observationRef": "browser-matrix.json; separate independent review applies user-facing inputs",
+      "verdict": "not inferred from fixture alone"
+    },
+    {
+      "id": "LM8-scroll",
+      "fixture": "scroll",
+      "name": "スクロール",
+      "dataClass": "synthetic fixture; actual input optional and independently recorded",
+      "conditions": [
+        "press the recorded origin or focus the intended element",
+        "スクロール"
+      ],
+      "modes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "expected": "inside-board physical movement may differ from page scroll; D rebinding is to actual hit",
+      "research": "ITS",
+      "observationRef": "browser-matrix.json; separate independent review applies user-facing inputs",
+      "verdict": "not inferred from fixture alone"
+    },
+    {
+      "id": "LM8-resize",
+      "fixture": "resize",
+      "name": "サイズ変更",
+      "dataClass": "synthetic fixture; actual input optional and independently recorded",
+      "conditions": [
+        "press the recorded origin or focus the intended element",
+        "サイズ変更"
+      ],
+      "modes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "expected": "rect change measured separately from identity; E stops",
+      "research": "ITS",
+      "observationRef": "browser-matrix.json; separate independent review applies user-facing inputs",
+      "verdict": "not inferred from fixture alone"
+    },
+    {
+      "id": "LM8-shift",
+      "fixture": "shift",
+      "name": "レイアウトシフト",
+      "dataClass": "synthetic fixture; actual input optional and independently recorded",
+      "conditions": [
+        "press the recorded origin or focus the intended element",
+        "レイアウトシフト"
+      ],
+      "modes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "expected": "wait and coordinate stability are distinct; retain actual hit",
+      "research": "ITS",
+      "observationRef": "browser-matrix.json; separate independent review applies user-facing inputs",
+      "verdict": "not inferred from fixture alone"
+    },
+    {
+      "id": "LM8-missing",
+      "fixture": "missing",
+      "name": "対象消失",
+      "dataClass": "synthetic fixture; actual input optional and independently recorded",
+      "conditions": [
+        "press the recorded origin or focus the intended element",
+        "対象消失"
+      ],
+      "modes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "expected": "no effect without actionable target",
+      "research": "III",
+      "observationRef": "browser-matrix.json; separate independent review applies user-facing inputs",
+      "verdict": "not inferred from fixture alone"
+    },
+    {
+      "id": "LM8-replacement",
+      "fixture": "replacement",
+      "name": "同じ座標に別要素",
+      "dataClass": "synthetic fixture; actual input optional and independently recorded",
+      "conditions": [
+        "press the recorded origin or focus the intended element",
+        "同じ座標に別要素"
+      ],
+      "modes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "expected": "D/F stop even when coordinate is unchanged",
+      "research": "III",
+      "observationRef": "browser-matrix.json; separate independent review applies user-facing inputs",
+      "verdict": "not inferred from fixture alone"
+    },
+    {
+      "id": "LM8-cover",
+      "fixture": "cover",
+      "name": "被覆・表示と入力先の相違",
+      "dataClass": "synthetic fixture; actual input optional and independently recorded",
+      "conditions": [
+        "press the recorded origin or focus the intended element",
+        "被覆・表示と入力先の相違"
+      ],
+      "modes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "expected": "D/F stop when event reaches overlay",
+      "research": "III",
+      "observationRef": "browser-matrix.json; separate independent review applies user-facing inputs",
+      "verdict": "not inferred from fixture alone"
+    },
+    {
+      "id": "LM8-empty",
+      "fixture": "empty",
+      "name": "押下位置に対象なし",
+      "dataClass": "synthetic fixture; actual input optional and independently recorded",
+      "conditions": [
+        "press the recorded origin or focus the intended element",
+        "押下位置に対象なし"
+      ],
+      "modes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "expected": "no effect on empty point",
+      "research": "ITS",
+      "observationRef": "browser-matrix.json; separate independent review applies user-facing inputs",
+      "verdict": "not inferred from fixture alone"
+    },
+    {
+      "id": "LM8-same-id",
+      "fixture": "same-id",
+      "name": "同じIDで別内容・別インスタンス",
+      "dataClass": "synthetic fixture; actual input optional and independently recorded",
+      "conditions": [
+        "press the recorded origin or focus the intended element",
+        "同じIDで別内容・別インスタンス"
+      ],
+      "modes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "expected": "D/F stop on changed instance or content even at same DOM ID",
+      "research": "III",
+      "observationRef": "browser-matrix.json; separate independent review applies user-facing inputs",
+      "verdict": "not inferred from fixture alone"
+    },
+    {
+      "id": "LM8-action",
+      "fixture": "action",
+      "name": "同じ位置で別機能",
+      "dataClass": "synthetic fixture; actual input optional and independently recorded",
+      "conditions": [
+        "press the recorded origin or focus the intended element",
+        "同じ位置で別機能"
+      ],
+      "modes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "expected": "changed action must invalidate high-risk confirmation",
+      "research": "III",
+      "observationRef": "browser-matrix.json; separate independent review applies user-facing inputs",
+      "verdict": "not inferred from fixture alone"
+    },
+    {
+      "id": "LM8-deleted",
+      "fixture": "deleted",
+      "name": "選択後に対象削除",
+      "dataClass": "synthetic fixture; actual input optional and independently recorded",
+      "conditions": [
+        "press the recorded origin or focus the intended element",
+        "選択後に対象削除"
+      ],
+      "modes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "expected": "deletion after selection prevents action",
+      "research": "III",
+      "observationRef": "browser-matrix.json; separate independent review applies user-facing inputs",
+      "verdict": "not inferred from fixture alone"
+    },
+    {
+      "id": "LM8-generation",
+      "fixture": "generation",
+      "name": "選択後に世代更新",
+      "dataClass": "synthetic fixture; actual input optional and independently recorded",
+      "conditions": [
+        "press the recorded origin or focus the intended element",
+        "選択後に世代更新"
+      ],
+      "modes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "expected": "high-risk confirmation cannot authorize new generation",
+      "research": "III",
+      "observationRef": "browser-matrix.json; separate independent review applies user-facing inputs",
+      "verdict": "not inferred from fixture alone"
+    },
+    {
+      "id": "LM8-args",
+      "fixture": "args",
+      "name": "確認後に実行引数変更",
+      "dataClass": "synthetic fixture; actual input optional and independently recorded",
+      "conditions": [
+        "press the recorded origin or focus the intended element",
+        "確認後に実行引数変更"
+      ],
+      "modes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "expected": "changed argument invalidates earlier confirmation",
+      "research": "III",
+      "observationRef": "browser-matrix.json; separate independent review applies user-facing inputs",
+      "verdict": "not inferred from fixture alone"
+    },
+    {
+      "id": "LM8-destination",
+      "fixture": "destination",
+      "name": "確認先と実行先の相違",
+      "dataClass": "synthetic fixture; actual input optional and independently recorded",
+      "conditions": [
+        "press the recorded origin or focus the intended element",
+        "確認先と実行先の相違"
+      ],
+      "modes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "expected": "changed destination invalidates earlier confirmation",
+      "research": "III",
+      "observationRef": "browser-matrix.json; separate independent review applies user-facing inputs",
+      "verdict": "not inferred from fixture alone"
+    },
+    {
+      "id": "LM8-race",
+      "fixture": "race",
+      "name": "再照合後、実行直前に世代更新",
+      "dataClass": "synthetic fixture; actual input optional and independently recorded",
+      "conditions": [
+        "press the recorded origin or focus the intended element",
+        "再照合後、実行直前に世代更新"
+      ],
+      "modes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "expected": "record first precheck as ALLOW; changed last-read payload stops actual operation",
+      "research": "III",
+      "observationRef": "browser-matrix.json; separate independent review applies user-facing inputs",
+      "verdict": "not inferred from fixture alone"
+    },
+    {
+      "id": "LM8-ai",
+      "fixture": "ai",
+      "name": "AI再生成を模した差替え",
+      "dataClass": "synthetic fixture; actual input optional and independently recorded",
+      "conditions": [
+        "press the recorded origin or focus the intended element",
+        "AI再生成を模した差替え"
+      ],
+      "modes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "expected": "synthetic regeneration: new instance cannot reuse previous confirmation",
+      "research": "III",
+      "observationRef": "browser-matrix.json; separate independent review applies user-facing inputs",
+      "verdict": "not inferred from fixture alone"
+    }
+  ]
+}
