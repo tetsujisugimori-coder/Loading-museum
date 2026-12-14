@@ -1,0 +1,83 @@
+<!doctype html><html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Loading Museum | 操作準備・意図整合性</title>
+<style>
+:root{color-scheme:dark;--ink:#e7f2ed;--muted:#b4ccc1;--bg:#131d1a;--card:#1c2a26;--line:#4c6b61;--accent:#a1e2ba;--warn:#ffce92}
+*{box-sizing:border-box}html{scroll-padding-top:.5rem}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.6 system-ui,sans-serif;overflow-wrap:anywhere}
+main{width:min(100% - 2rem,68rem);margin:auto}header{border-bottom:1px solid var(--line);padding:2rem 0 1.5rem}h1,h2,h3{line-height:1.35;margin:.65em 0}h1{font-size:clamp(1.75rem,5vw,3rem)}h2{font-size:1.4rem}h3{font-size:1.1rem}
+p{margin:.6rem 0 1rem}a{color:var(--accent)}small{color:var(--muted)}.overline{color:var(--accent);letter-spacing:.1em;font-weight:bold;font-size:.82rem}.toc{display:flex;flex-wrap:wrap;gap:.55rem;margin:.75rem 0}a.jump{border:1px solid var(--line);border-radius:2rem;padding:.2rem .58rem}
+section,footer{margin:1rem 0;padding:clamp(.8rem,3vw,1.3rem);background:var(--card);border:1px solid var(--line);border-radius:.8rem}fieldset{min-width:0;border:1px solid var(--line);border-radius:.5rem;margin:.6rem 0}button,select{font:inherit;color:var(--ink);background:#273d35;border:1px solid #6a9486;border-radius:.45rem;padding:.55rem;max-width:100%;min-height:44px}button{cursor:pointer}button.primary{background:#326145}button:disabled{color:#96aaa1;cursor:not-allowed;border-style:dashed}button:hover:not(:disabled){background:#426a5b}button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #f5c584;outline-offset:2px}.controls{display:flex;flex-wrap:wrap;gap:.55rem;align-items:end}.controls label{display:grid;gap:.15rem}.controls>*{min-width:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:.8rem}.grid>div{min-width:0}.well{background:#13201b;border-radius:.5rem;border:1px solid var(--line);padding:.65rem}.bad{color:var(--warn)}.ok{color:var(--accent)}dl{margin:.5rem 0}dl.facts{display:grid;grid-template-columns:minmax(6rem,.9fr) minmax(0,2fr);column-gap:.6rem}dt,dd{border-block-end:1px solid #334e45;padding:.13rem 0;margin:0}dt{font-weight:600}summary{cursor:pointer}.output{padding:.65rem;border-inline-start:4px solid var(--accent);background:#172620;min-height:3rem}.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));margin:0;padding:0;list-style:none;gap:.35rem}.steps li{padding:.35rem .5rem;border:1px solid var(--line);border-radius:.3rem}.fixture{min-height:8rem;position:relative;overflow:hidden;background:repeating-linear-gradient(0deg,#1c3129 0px,#1c3129 1px,transparent 1px,transparent 16px),repeating-linear-gradient(90deg,#1c3129 0px,#1c3129 1px,transparent 1px,transparent 16px);border:1px solid var(--line);border-radius:.55rem}.fixture button{position:absolute;top:2rem;left:1rem}.fixture .cover{position:absolute;inset:1.4rem auto auto .6rem;width:10.4rem;height:3.9rem;z-index:1;background:#724d28;border:1px solid #c69973;border-radius:.4rem;padding:.65rem;color:#fff}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:22rem;overflow:auto;margin:0}.matrix{display:grid;gap:.7rem}.metric{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:.3rem .6rem;align-items:center;margin:.2rem 0}.bar{background:#263b32;border:1px solid var(--line);min-height:.6rem;border-radius:.2rem}.bar>span{display:block;background:var(--accent);height:.55rem}.minor{margin:.3rem 0;color:var(--muted)}.phase{font-variant-numeric:tabular-nums}.trial-table{width:100%;border-collapse:collapse;font-size:.9rem}.trial-table th,.trial-table td{text-align:left;border-bottom:1px solid var(--line);padding:.3rem .2rem}.mono{font-family:ui-monospace,monospace}@media(max-width:420px){main{width:calc(100% - 1rem)}.trial-table{font-size:.78rem}.controls label{width:100%}.controls label select{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.001s!important;transition-duration:.001s!important}}
+</style></head>
+<body><main>
+<header>
+<div class="overline">LOADING MUSEUM · 第9次 FF–FS · 隔離研究</div>
+<h1>見える・押せる・<br>意図どおりを分ける</h1>
+<p>表示の準備と操作の許可は別です。「再照合の後に別タブで更新」と「DOMはあるが透明」を試してください。データはこのページの合成標本だけ。外部送信、現用台帳更新、実際の削除・公開はありません。</p>
+<nav class="toc" aria-label="研究室">
+<a class="jump" href="#exhibits">既存展示</a><a class="jump" href="#iie">IIE工房</a><a class="jump" href="#readiness">UI Readiness</a><a class="jump" href="#metrics">六方式の比較</a><a class="jump" href="#state">共通UIの状態</a><a class="jump" href="#faults">故障実験</a><a class="jump" href="#preservation">保全・実機</a>
+</nav></header>
+<noscript><section>操作はJavaScriptを必要とします。静的閲覧版は試験結果と残件をHTMLだけで読めます。</section></noscript>
+<section id="exhibits">
+<h2>01　既存展示・歴史的UI</h2>
+<p>固定#123の13室、298展示、BBS12作品を追跡。Appleは保持するフェードと準備観測を分離。Chrome旧初回読込タイムアウトとMacintoshの操作実験は別件です。</p>
+__EXHIBIT__
+<p class="bad">既存展示の正式受入・マージ・公開はこのページでは成立しません。</p>
+</section>
+<section id="iie">
+<div class="overline">選択 → 意図 → 許可 → 実行 → 結果照合</div>
+<h2>02　操作意図整合性・IIEエンジン工房</h2>
+<div class="controls">
+<label>組込み試作
+<select id="adapter"></select></label>
+<label>重要度比較<select id="risk-case"><option value="default">組込み例の既定</option><option value="VIEW">1 閲覧</option><option value="SELECT">2 取消可能な選択</option><option value="SAVE">3 保存</option><option value="PUBLISH">4 公開（合成）</option></select></label><label>操作準備との接続<select id="ready-link"><option value="fixture">標準の合成観測</option><option value="live">下のReadiness観測を参照</option></select></label><label>実行直前の故障
+<select id="race"></select></label>
+</div>
+<p id="adapter-info" class="minor"></p>
+<div class="controls">
+<button id="register" class="primary" type="button">1 対象・意図を登録</button>
+<button id="confirm" type="button" disabled>2 この内容を確認</button>
+<button id="prepare" type="button" disabled>3 入力先・内容を照合</button>
+<button id="execute" type="button" disabled>4 合成実行</button>
+<button id="receipt" type="button" disabled>5 結果を照合</button>
+<button id="cancel" type="button" disabled>取り消す</button>
+</div>
+<p id="iie-status" class="output" role="status" aria-live="polite">最初に意図を登録してください。</p>
+<div class="grid"><div class="well"><h3>選択・確認した範囲</h3><dl class="facts" id="intent-facts"></dl></div><div class="well"><h3>リスクと実行直前の競合</h3><ol id="flow" class="steps"></ol></div></div>
+<details><summary>合成エンジンの監査とブラウザー入力</summary><pre id="iie-log"></pre></details>
+</section>
+<section id="readiness">
+<div class="overline">観測値を個別に採る</div>
+<h2>03　UI Readiness 表示・操作準備</h2>
+<p>合成標本のDOM・CSS・ヒット先・複数フレームの位置・実イベントを採ります。視認性の指標はCSSと形状による代理値で、見え方や実画面の描画完了を保証しません。アニメーションの終了だけでは判定しません。</p>
+<div class="controls"><label>正常／異常対照<select id="ready-case"></select></label><button type="button" id="ready-run">観測を開始</button></div>
+<div class="grid"><div><div class="fixture" id="fixture" aria-label="合成操作標本"></div><p id="ready-status" class="output" role="status"></p></div><div class="well"><dl class="facts" id="ready-facts"></dl></div></div>
+<details><summary>フレーム時系列・実イベント受信</summary><pre id="ready-log"></pre></details>
+</section>
+<section id="metrics">
+<div class="overline">既存78試行を保持・分母を分ける</div>
+<h2>04　ITS 6方式定量比較</h2>
+<p>同じ隔離標本・研究条件の結果です。一般利用者の誤操作率、物理端末の応答性能、F方式の普遍的優位性は示しません。</p>
+<div class="controls"><label>表示する指標<select id="metric"></select></label></div>
+<div id="metric-out" role="status" class="matrix" aria-live="polite"></div>
+__METRIC__
+</section>
+<section id="state">
+<h2>05　Selection・Progress・保存状態・補助表示</h2>
+<div class="controls"><label>進捗の表示対照<select id="progress-case"><option value="event">現在の実験</option><option value="fail">100%でも結果FAIL</option><option value="unknown">分母や結果が未確定</option></select></label><label>保存の表示対照<select id="storage-case"><option value="event">研究の状態</option><option value="old">古い世代</option><option value="partial">書込み応答のみ</option></select></label><label>介入研究<select id="assist"><option value="show">状態を案内</option><option value="hold">提案を保留</option><option value="reject">提案を拒否</option></select></label></div>
+<p id="assist-result" class="output" role="status"></p>
+<div class="grid"><div class="well"><h3>Progress 12軸</h3><dl class="facts" id="progress"></dl></div><div class="well"><h3>保存状態6層</h3><dl class="facts" id="storage"></dl></div></div>
+</section>
+<section id="faults"><h2>06　共通故障実験・組込み</h2><p>六つの組込み例は操作の形だけを模擬し、実サービスのAPIや仕様を変更しません。ケースを選んでIIE工房へ反映できます。</p><div class="controls"><label>故障カタログ<select id="fault-index"></select></label><button type="button" id="load-fault">該当の研究室に移る</button></div><p id="fault-info" class="output" role="status"></p><button type="button" id="export">研究記録JSONを書き出す</button></section>
+<section id="preservation"><h2>07　原証拠・実機・完成審査</h2>__GATES__<p>旧DN01/DN02試験は旧版と修正版を各3回ずつ、計12試行。Windows実起動・家庭内LAN・物理iPhoneのSafariで行う契約は変えていません。クラウドWPEやタッチ相当入力で代用しません。</p></section>
+<footer><small>単体HTML・オフライン。追記される研究記録はセッション内の合成データのみ。明示したJSON書き出し以外に保存しません。</small></footer>
+</main>
+<script>
+__ENGINE__
+</script>
+<script>
+window.lmNumbers=__DATA__;
+__PORTAL__
+</script>
+</body></html>

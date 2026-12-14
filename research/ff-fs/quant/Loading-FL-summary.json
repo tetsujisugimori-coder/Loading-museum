@@ -1,0 +1,910 @@
+{
+  "schema": "loading-fl-summary/1",
+  "version": "Stage8 #131 workshop (not Stage9 IIE)",
+  "protocol": {
+    "width": 390,
+    "height": 930,
+    "tolerance": 1,
+    "distance": 130,
+    "repeats": 3,
+    "sha256": "311d3b361d2648320e9c09605d657c2e6f981230cbbbebde4c1717e6a6fe4de9",
+    "seed": 318938
+  },
+  "engines": [
+    {
+      "name": "Chromium",
+      "version": "141.0.7390.0",
+      "count": 252
+    },
+    {
+      "name": "WPE",
+      "version": "26.0",
+      "count": 252
+    }
+  ],
+  "perEngineMode": [
+    {
+      "engine": "Chromium",
+      "mode": "A",
+      "n": 42,
+      "observed": 42,
+      "n_normal": 21,
+      "n_guard": 21,
+      "success_normal": 21,
+      "wrong_normal": 0,
+      "wrong_guard": 15,
+      "wrong_all": 15,
+      "cancel_normal": 0,
+      "unnecessary_cancel_normal": 0,
+      "other_cancel_normal": 0,
+      "required_cancel": 6,
+      "blocked_guard": 6,
+      "wait_first": 0,
+      "explicit_retries": 0,
+      "first_decision_ms": {
+        "n": 42,
+        "p50": 0.3,
+        "p95": 0.5,
+        "max": 1.0
+      },
+      "recheck_inclusive_ms": {
+        "n": 42,
+        "p50": 0.2,
+        "p95": 0.4,
+        "max": 0.6
+      },
+      "wait_remaining_ms": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "matched_completion_ms": {
+        "n": 21,
+        "p50": 0.3,
+        "p95": 0.5,
+        "max": 0.5
+      },
+      "arm_to_matched_completion_ms": {
+        "n": 21,
+        "p50": 20.7,
+        "p95": 34.0,
+        "max": 40.7
+      }
+    },
+    {
+      "engine": "Chromium",
+      "mode": "B",
+      "n": 42,
+      "observed": 42,
+      "n_normal": 21,
+      "n_guard": 21,
+      "success_normal": 18,
+      "wrong_normal": 0,
+      "wrong_guard": 15,
+      "wrong_all": 15,
+      "cancel_normal": 3,
+      "unnecessary_cancel_normal": 0,
+      "other_cancel_normal": 3,
+      "required_cancel": 6,
+      "blocked_guard": 6,
+      "wait_first": 3,
+      "explicit_retries": 3,
+      "first_decision_ms": {
+        "n": 42,
+        "p50": 0.3,
+        "p95": 0.9,
+        "max": 2.3
+      },
+      "recheck_inclusive_ms": {
+        "n": 42,
+        "p50": 0.2,
+        "p95": 0.5,
+        "max": 1.0
+      },
+      "wait_remaining_ms": {
+        "n": 3,
+        "p50": 622.0,
+        "p95": 632.0,
+        "max": 632.0
+      },
+      "matched_completion_ms": {
+        "n": 18,
+        "p50": 0.35,
+        "p95": 674.9,
+        "max": 674.9
+      },
+      "arm_to_matched_completion_ms": {
+        "n": 18,
+        "p50": 20.1,
+        "p95": 698.6,
+        "max": 698.6
+      }
+    },
+    {
+      "engine": "Chromium",
+      "mode": "C",
+      "n": 42,
+      "observed": 42,
+      "n_normal": 21,
+      "n_guard": 21,
+      "success_normal": 15,
+      "wrong_normal": 0,
+      "wrong_guard": 15,
+      "wrong_all": 15,
+      "cancel_normal": 6,
+      "unnecessary_cancel_normal": 3,
+      "other_cancel_normal": 3,
+      "required_cancel": 6,
+      "blocked_guard": 6,
+      "wait_first": 0,
+      "explicit_retries": 0,
+      "first_decision_ms": {
+        "n": 42,
+        "p50": 0.3,
+        "p95": 0.5,
+        "max": 0.7
+      },
+      "recheck_inclusive_ms": {
+        "n": 42,
+        "p50": 0.2,
+        "p95": 0.3,
+        "max": 0.5
+      },
+      "wait_remaining_ms": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "matched_completion_ms": {
+        "n": 15,
+        "p50": 0.3,
+        "p95": 0.7,
+        "max": 0.7
+      },
+      "arm_to_matched_completion_ms": {
+        "n": 15,
+        "p50": 16.8,
+        "p95": 39.2,
+        "max": 39.2
+      }
+    },
+    {
+      "engine": "Chromium",
+      "mode": "D",
+      "n": 42,
+      "observed": 42,
+      "n_normal": 21,
+      "n_guard": 21,
+      "success_normal": 18,
+      "wrong_normal": 0,
+      "wrong_guard": 0,
+      "wrong_all": 0,
+      "cancel_normal": 3,
+      "unnecessary_cancel_normal": 0,
+      "other_cancel_normal": 3,
+      "required_cancel": 21,
+      "blocked_guard": 21,
+      "wait_first": 0,
+      "explicit_retries": 0,
+      "first_decision_ms": {
+        "n": 42,
+        "p50": 0.2,
+        "p95": 0.5,
+        "max": 0.5
+      },
+      "recheck_inclusive_ms": {
+        "n": 42,
+        "p50": 0.1,
+        "p95": 0.3,
+        "max": 0.4
+      },
+      "wait_remaining_ms": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "matched_completion_ms": {
+        "n": 18,
+        "p50": 0.3,
+        "p95": 0.5,
+        "max": 0.5
+      },
+      "arm_to_matched_completion_ms": {
+        "n": 18,
+        "p50": 12.15,
+        "p95": 27.3,
+        "max": 27.3
+      }
+    },
+    {
+      "engine": "Chromium",
+      "mode": "E",
+      "n": 42,
+      "observed": 42,
+      "n_normal": 21,
+      "n_guard": 21,
+      "success_normal": 12,
+      "wrong_normal": 0,
+      "wrong_guard": 0,
+      "wrong_all": 0,
+      "cancel_normal": 9,
+      "unnecessary_cancel_normal": 6,
+      "other_cancel_normal": 3,
+      "required_cancel": 21,
+      "blocked_guard": 21,
+      "wait_first": 0,
+      "explicit_retries": 0,
+      "first_decision_ms": {
+        "n": 42,
+        "p50": 0.25,
+        "p95": 0.7,
+        "max": 1.3
+      },
+      "recheck_inclusive_ms": {
+        "n": 42,
+        "p50": 0.1,
+        "p95": 0.5,
+        "max": 0.7
+      },
+      "wait_remaining_ms": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "matched_completion_ms": {
+        "n": 12,
+        "p50": 0.35,
+        "p95": 1.3,
+        "max": 1.3
+      },
+      "arm_to_matched_completion_ms": {
+        "n": 12,
+        "p50": 23.45,
+        "p95": 31.9,
+        "max": 31.9
+      }
+    },
+    {
+      "engine": "Chromium",
+      "mode": "F",
+      "n": 42,
+      "observed": 42,
+      "n_normal": 21,
+      "n_guard": 21,
+      "success_normal": 18,
+      "wrong_normal": 0,
+      "wrong_guard": 0,
+      "wrong_all": 0,
+      "cancel_normal": 3,
+      "unnecessary_cancel_normal": 0,
+      "other_cancel_normal": 3,
+      "required_cancel": 21,
+      "blocked_guard": 21,
+      "wait_first": 3,
+      "explicit_retries": 3,
+      "first_decision_ms": {
+        "n": 42,
+        "p50": 0.3,
+        "p95": 0.4,
+        "max": 3.2
+      },
+      "recheck_inclusive_ms": {
+        "n": 42,
+        "p50": 0.2,
+        "p95": 0.4,
+        "max": 3.1
+      },
+      "wait_remaining_ms": {
+        "n": 3,
+        "p50": 631.0,
+        "p95": 633.0,
+        "max": 633.0
+      },
+      "matched_completion_ms": {
+        "n": 18,
+        "p50": 0.3,
+        "p95": 684.6,
+        "max": 684.6
+      },
+      "arm_to_matched_completion_ms": {
+        "n": 18,
+        "p50": 24.9,
+        "p95": 702.1,
+        "max": 702.1
+      }
+    },
+    {
+      "engine": "WPE",
+      "mode": "A",
+      "n": 42,
+      "observed": 42,
+      "n_normal": 21,
+      "n_guard": 21,
+      "success_normal": 21,
+      "wrong_normal": 0,
+      "wrong_guard": 15,
+      "wrong_all": 15,
+      "cancel_normal": 0,
+      "unnecessary_cancel_normal": 0,
+      "other_cancel_normal": 0,
+      "required_cancel": 6,
+      "blocked_guard": 6,
+      "wait_first": 0,
+      "explicit_retries": 0,
+      "first_decision_ms": {
+        "n": 42,
+        "p50": 1.0,
+        "p95": 2.0,
+        "max": 13.0
+      },
+      "recheck_inclusive_ms": {
+        "n": 42,
+        "p50": 1.0,
+        "p95": 1.0,
+        "max": 8.0
+      },
+      "wait_remaining_ms": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "matched_completion_ms": {
+        "n": 21,
+        "p50": 1.0,
+        "p95": 2.0,
+        "max": 3.0
+      },
+      "arm_to_matched_completion_ms": {
+        "n": 21,
+        "p50": 15.0,
+        "p95": 20.0,
+        "max": 34.0
+      }
+    },
+    {
+      "engine": "WPE",
+      "mode": "B",
+      "n": 42,
+      "observed": 42,
+      "n_normal": 21,
+      "n_guard": 21,
+      "success_normal": 18,
+      "wrong_normal": 0,
+      "wrong_guard": 15,
+      "wrong_all": 15,
+      "cancel_normal": 3,
+      "unnecessary_cancel_normal": 0,
+      "other_cancel_normal": 3,
+      "required_cancel": 6,
+      "blocked_guard": 6,
+      "wait_first": 3,
+      "explicit_retries": 3,
+      "first_decision_ms": {
+        "n": 42,
+        "p50": 0.0,
+        "p95": 1.0,
+        "max": 2.0
+      },
+      "recheck_inclusive_ms": {
+        "n": 42,
+        "p50": 0.0,
+        "p95": 1.0,
+        "max": 1.0
+      },
+      "wait_remaining_ms": {
+        "n": 3,
+        "p50": 630.0,
+        "p95": 630.0,
+        "max": 630.0
+      },
+      "matched_completion_ms": {
+        "n": 18,
+        "p50": 0.5,
+        "p95": 689.0,
+        "max": 689.0
+      },
+      "arm_to_matched_completion_ms": {
+        "n": 18,
+        "p50": 18.5,
+        "p95": 710.0,
+        "max": 710.0
+      }
+    },
+    {
+      "engine": "WPE",
+      "mode": "C",
+      "n": 42,
+      "observed": 42,
+      "n_normal": 21,
+      "n_guard": 21,
+      "success_normal": 12,
+      "wrong_normal": 0,
+      "wrong_guard": 15,
+      "wrong_all": 15,
+      "cancel_normal": 9,
+      "unnecessary_cancel_normal": 6,
+      "other_cancel_normal": 3,
+      "required_cancel": 6,
+      "blocked_guard": 6,
+      "wait_first": 0,
+      "explicit_retries": 0,
+      "first_decision_ms": {
+        "n": 42,
+        "p50": 1.0,
+        "p95": 3.0,
+        "max": 4.0
+      },
+      "recheck_inclusive_ms": {
+        "n": 42,
+        "p50": 1.0,
+        "p95": 2.0,
+        "max": 4.0
+      },
+      "wait_remaining_ms": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "matched_completion_ms": {
+        "n": 12,
+        "p50": 1.0,
+        "p95": 3.0,
+        "max": 3.0
+      },
+      "arm_to_matched_completion_ms": {
+        "n": 12,
+        "p50": 18.5,
+        "p95": 30.0,
+        "max": 30.0
+      }
+    },
+    {
+      "engine": "WPE",
+      "mode": "D",
+      "n": 42,
+      "observed": 42,
+      "n_normal": 21,
+      "n_guard": 21,
+      "success_normal": 18,
+      "wrong_normal": 0,
+      "wrong_guard": 0,
+      "wrong_all": 0,
+      "cancel_normal": 3,
+      "unnecessary_cancel_normal": 0,
+      "other_cancel_normal": 3,
+      "required_cancel": 21,
+      "blocked_guard": 21,
+      "wait_first": 0,
+      "explicit_retries": 0,
+      "first_decision_ms": {
+        "n": 42,
+        "p50": 1.0,
+        "p95": 2.0,
+        "max": 2.0
+      },
+      "recheck_inclusive_ms": {
+        "n": 42,
+        "p50": 1.0,
+        "p95": 1.0,
+        "max": 1.0
+      },
+      "wait_remaining_ms": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "matched_completion_ms": {
+        "n": 18,
+        "p50": 1.0,
+        "p95": 2.0,
+        "max": 2.0
+      },
+      "arm_to_matched_completion_ms": {
+        "n": 18,
+        "p50": 17.5,
+        "p95": 49.0,
+        "max": 49.0
+      }
+    },
+    {
+      "engine": "WPE",
+      "mode": "E",
+      "n": 42,
+      "observed": 42,
+      "n_normal": 21,
+      "n_guard": 21,
+      "success_normal": 9,
+      "wrong_normal": 0,
+      "wrong_guard": 0,
+      "wrong_all": 0,
+      "cancel_normal": 12,
+      "unnecessary_cancel_normal": 9,
+      "other_cancel_normal": 3,
+      "required_cancel": 21,
+      "blocked_guard": 21,
+      "wait_first": 0,
+      "explicit_retries": 0,
+      "first_decision_ms": {
+        "n": 42,
+        "p50": 1.0,
+        "p95": 2.0,
+        "max": 3.0
+      },
+      "recheck_inclusive_ms": {
+        "n": 42,
+        "p50": 0.0,
+        "p95": 1.0,
+        "max": 3.0
+      },
+      "wait_remaining_ms": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "matched_completion_ms": {
+        "n": 9,
+        "p50": 0.0,
+        "p95": 2.0,
+        "max": 2.0
+      },
+      "arm_to_matched_completion_ms": {
+        "n": 9,
+        "p50": 14.0,
+        "p95": 29.0,
+        "max": 29.0
+      }
+    },
+    {
+      "engine": "WPE",
+      "mode": "F",
+      "n": 42,
+      "observed": 42,
+      "n_normal": 21,
+      "n_guard": 21,
+      "success_normal": 18,
+      "wrong_normal": 0,
+      "wrong_guard": 0,
+      "wrong_all": 0,
+      "cancel_normal": 3,
+      "unnecessary_cancel_normal": 0,
+      "other_cancel_normal": 3,
+      "required_cancel": 21,
+      "blocked_guard": 21,
+      "wait_first": 3,
+      "explicit_retries": 3,
+      "first_decision_ms": {
+        "n": 42,
+        "p50": 1.0,
+        "p95": 2.0,
+        "max": 5.0
+      },
+      "recheck_inclusive_ms": {
+        "n": 42,
+        "p50": 0.0,
+        "p95": 1.0,
+        "max": 4.0
+      },
+      "wait_remaining_ms": {
+        "n": 3,
+        "p50": 634.0,
+        "p95": 640.0,
+        "max": 640.0
+      },
+      "matched_completion_ms": {
+        "n": 18,
+        "p50": 1.0,
+        "p95": 693.0,
+        "max": 693.0
+      },
+      "arm_to_matched_completion_ms": {
+        "n": 18,
+        "p50": 13.0,
+        "p95": 702.0,
+        "max": 702.0
+      }
+    }
+  ],
+  "combinedByMode": [
+    {
+      "mode": "A",
+      "n": 84,
+      "observed": 84,
+      "n_normal": 42,
+      "n_guard": 42,
+      "success_normal": 42,
+      "wrong_normal": 0,
+      "wrong_guard": 30,
+      "wrong_all": 30,
+      "cancel_normal": 0,
+      "unnecessary_cancel_normal": 0,
+      "other_cancel_normal": 0,
+      "required_cancel": 12,
+      "blocked_guard": 12,
+      "wait_first": 0,
+      "explicit_retries": 0,
+      "first_decision_ms": {
+        "n": 84,
+        "p50": 0.4,
+        "p95": 1.0,
+        "max": 13.0
+      },
+      "recheck_inclusive_ms": {
+        "n": 84,
+        "p50": 0.2,
+        "p95": 1.0,
+        "max": 8.0
+      },
+      "wait_remaining_ms": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "matched_completion_ms": {
+        "n": 42,
+        "p50": 0.4,
+        "p95": 1.0,
+        "max": 3.0
+      },
+      "arm_to_matched_completion_ms": {
+        "n": 42,
+        "p50": 16.0,
+        "p95": 34.0,
+        "max": 40.7
+      }
+    },
+    {
+      "mode": "B",
+      "n": 84,
+      "observed": 84,
+      "n_normal": 42,
+      "n_guard": 42,
+      "success_normal": 36,
+      "wrong_normal": 0,
+      "wrong_guard": 30,
+      "wrong_all": 30,
+      "cancel_normal": 6,
+      "unnecessary_cancel_normal": 0,
+      "other_cancel_normal": 6,
+      "required_cancel": 12,
+      "blocked_guard": 12,
+      "wait_first": 6,
+      "explicit_retries": 6,
+      "first_decision_ms": {
+        "n": 84,
+        "p50": 0.3,
+        "p95": 1.0,
+        "max": 2.3
+      },
+      "recheck_inclusive_ms": {
+        "n": 84,
+        "p50": 0.1,
+        "p95": 1.0,
+        "max": 1.0
+      },
+      "wait_remaining_ms": {
+        "n": 6,
+        "p50": 629.0,
+        "p95": 632.0,
+        "max": 632.0
+      },
+      "matched_completion_ms": {
+        "n": 36,
+        "p50": 0.35,
+        "p95": 688.0,
+        "max": 689.0
+      },
+      "arm_to_matched_completion_ms": {
+        "n": 36,
+        "p50": 19.45,
+        "p95": 707.0,
+        "max": 710.0
+      }
+    },
+    {
+      "mode": "C",
+      "n": 84,
+      "observed": 84,
+      "n_normal": 42,
+      "n_guard": 42,
+      "success_normal": 27,
+      "wrong_normal": 0,
+      "wrong_guard": 30,
+      "wrong_all": 30,
+      "cancel_normal": 15,
+      "unnecessary_cancel_normal": 9,
+      "other_cancel_normal": 6,
+      "required_cancel": 12,
+      "blocked_guard": 12,
+      "wait_first": 0,
+      "explicit_retries": 0,
+      "first_decision_ms": {
+        "n": 84,
+        "p50": 0.3,
+        "p95": 2.0,
+        "max": 4.0
+      },
+      "recheck_inclusive_ms": {
+        "n": 84,
+        "p50": 0.2,
+        "p95": 1.0,
+        "max": 4.0
+      },
+      "wait_remaining_ms": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "matched_completion_ms": {
+        "n": 27,
+        "p50": 0.3,
+        "p95": 1.0,
+        "max": 3.0
+      },
+      "arm_to_matched_completion_ms": {
+        "n": 27,
+        "p50": 18.0,
+        "p95": 38.4,
+        "max": 39.2
+      }
+    },
+    {
+      "mode": "D",
+      "n": 84,
+      "observed": 84,
+      "n_normal": 42,
+      "n_guard": 42,
+      "success_normal": 36,
+      "wrong_normal": 0,
+      "wrong_guard": 0,
+      "wrong_all": 0,
+      "cancel_normal": 6,
+      "unnecessary_cancel_normal": 0,
+      "other_cancel_normal": 6,
+      "required_cancel": 42,
+      "blocked_guard": 42,
+      "wait_first": 0,
+      "explicit_retries": 0,
+      "first_decision_ms": {
+        "n": 84,
+        "p50": 0.3,
+        "p95": 1.0,
+        "max": 2.0
+      },
+      "recheck_inclusive_ms": {
+        "n": 84,
+        "p50": 0.1,
+        "p95": 1.0,
+        "max": 1.0
+      },
+      "wait_remaining_ms": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "matched_completion_ms": {
+        "n": 36,
+        "p50": 0.35,
+        "p95": 2.0,
+        "max": 2.0
+      },
+      "arm_to_matched_completion_ms": {
+        "n": 36,
+        "p50": 14.75,
+        "p95": 29.0,
+        "max": 49.0
+      }
+    },
+    {
+      "mode": "E",
+      "n": 84,
+      "observed": 84,
+      "n_normal": 42,
+      "n_guard": 42,
+      "success_normal": 21,
+      "wrong_normal": 0,
+      "wrong_guard": 0,
+      "wrong_all": 0,
+      "cancel_normal": 21,
+      "unnecessary_cancel_normal": 15,
+      "other_cancel_normal": 6,
+      "required_cancel": 42,
+      "blocked_guard": 42,
+      "wait_first": 0,
+      "explicit_retries": 0,
+      "first_decision_ms": {
+        "n": 84,
+        "p50": 0.3,
+        "p95": 1.0,
+        "max": 3.0
+      },
+      "recheck_inclusive_ms": {
+        "n": 84,
+        "p50": 0.1,
+        "p95": 1.0,
+        "max": 3.0
+      },
+      "wait_remaining_ms": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "matched_completion_ms": {
+        "n": 21,
+        "p50": 0.3,
+        "p95": 1.3,
+        "max": 2.0
+      },
+      "arm_to_matched_completion_ms": {
+        "n": 21,
+        "p50": 21.0,
+        "p95": 29.5,
+        "max": 31.9
+      }
+    },
+    {
+      "mode": "F",
+      "n": 84,
+      "observed": 84,
+      "n_normal": 42,
+      "n_guard": 42,
+      "success_normal": 36,
+      "wrong_normal": 0,
+      "wrong_guard": 0,
+      "wrong_all": 0,
+      "cancel_normal": 6,
+      "unnecessary_cancel_normal": 0,
+      "other_cancel_normal": 6,
+      "required_cancel": 42,
+      "blocked_guard": 42,
+      "wait_first": 6,
+      "explicit_retries": 6,
+      "first_decision_ms": {
+        "n": 84,
+        "p50": 0.3,
+        "p95": 1.0,
+        "max": 5.0
+      },
+      "recheck_inclusive_ms": {
+        "n": 84,
+        "p50": 0.2,
+        "p95": 1.0,
+        "max": 4.0
+      },
+      "wait_remaining_ms": {
+        "n": 6,
+        "p50": 632.0,
+        "p95": 640.0,
+        "max": 640.0
+      },
+      "matched_completion_ms": {
+        "n": 36,
+        "p50": 0.4,
+        "p95": 684.6,
+        "max": 693.0
+      },
+      "arm_to_matched_completion_ms": {
+        "n": 36,
+        "p50": 22.05,
+        "p95": 702.0,
+        "max": 702.1
+      }
+    }
+  ],
+  "unobserved": [],
+  "touchTrustedPointerDown": {
+    "Chromium": 18,
+    "WPE": 18
+  }
+}
