@@ -1,0 +1,43 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="dark"><title>AI Control Window 02 • レンズと操作検証</title><style>/*CSS*/</style></head><body>
+<header class="mast"><div><p class="eyebrow">LOADING MUSEUM ／ OPTICS & TRUST</p><h1>AI Control Window <em>02</em></h1><p>観察し、理解し、提案する。操作は承認した対象にだけ。</p></div><span class="stamp">研究用<br>実AIなし</span></header>
+<main>
+<div id="preview-fallback" class="fallback"><strong>操作部分が起動していません</strong>。iPhoneの添付プレビューなどでこの案内が残るときは、右上の×で元の画面へ。ブラウザーで開くための試験票はZIP同梱です。<div class="fallback-lens" aria-label="レンズが文字を拡大する関係の静的模式図"><span>見本の文字</span><b>見本の文字</b></div><small>模式図：HTMLの操作部分とは別です。</small></div>
+<div id="acw-live" hidden>
+<nav class="entry" aria-label="観察と復帰">
+ <button type="button" data-mode="lens">01 レンズ</button><button type="button" data-mode="scout">02 スカウター</button><button type="button" data-mode="help">03 ヘルプ</button><button type="button" data-mode="off">通常操作へ</button><button type="button" id="pop-assist">模擬操作窓</button><button type="button" id="open-lens">レンズ設定窓</button>
+</nav>
+<p id="top-status" class="muted" role="status"></p>
+<div class="workspace">
+<section id="host-slot" class="surface-frame"><div class="host-top"><span class="eyebrow">LIVE HOST / 合成資料</span><label>ホスト <select id="host-kind"><option value="museum">研究場面</option><option value="workbench">別構造の点検台</option></select></label></div><div id="host-root"></div></section>
+<div class="window-grid">
+<section class="panel" data-window="lens" aria-label="レンズ工房"><header data-grip tabindex="0" class="bar"><h2>レンズ工房</h2><span>OPTICS LAB</span></header><div class="window-tools" role="group" aria-label="レンズ窓">
+<button data-win="float">浮動／ドック</button><button data-win="grow">＋</button><button data-win="shrink">－</button><button data-win="pin">固定</button><button data-win="max">拡大表示</button><button data-win="dim">透明度</button><button data-win="hide">収納</button>
+</div><div class="panel-content">
+<div id="lens-controls" class="sliders"></div>
+<div class="actions"><button id="lens-lock" aria-pressed="false">レンズを固定</button><button id="lens-key">見本へ移動</button><button id="lens-reset">初期値</button></div><p id="lens-summary" class="muted"></p>
+<details><summary>同じ見本でプリセット比較・保存</summary>
+ <div class="sliders"><label>比較元 <select id="compare-mode"></select></label><label>利用者プリセット <input id="user-preset-name" maxlength="32" placeholder="例：図面の確認"></label></div>
+ <p id="preset-diff" class="muted"></p>
+ <div class="actions"><button id="pref-save">名前を付けて保存</button><button id="pref-open">保存から復元</button><button id="pref-json">JSON出力</button><button id="pref-import">JSON検査・適用</button></div>
+ <select id="user-presets" aria-label="保存済みプリセット"></select><textarea id="prefs" rows="3" aria-label="レンズ設定JSON"></textarea><p id="pref-status" role="status" class="muted"></p>
+</details>
+</div></section>
+<section class="panel" data-window="assist" aria-label="模擬操作支援"><header class="bar" data-grip tabindex="0"><h2>模擬操作支援</h2><span>EXECUTION LAB</span></header>
+<div class="window-tools" role="group" aria-label="模擬操作窓"><button data-win="float">浮動／ドック</button><button data-win="grow">＋</button><button data-win="shrink">－</button><button data-win="pin">固定</button><button data-win="max">拡大表示</button><button data-win="dim">透明度</button><button data-win="hide">収納</button></div>
+<div class="panel-content" id="action-panel">
+<p class="muted">固定ルール・合成データ。操作権限は本物のアプリやサイトにつながっていません。</p>
+<div class="sliders"><label>目的を選ぶ<select data-intent></select></label><label>目的（自分で入力する場合）<input id="goal" maxlength="120" placeholder="例：文字を拡大したい"></label><label>入力値<input data-param maxlength="40"></label></div>
+<div id="mock-host" aria-label="合成操作対象"><p id="mock-registration"></p><pre id="mock-state"></pre></div>
+<div class="actions"><button data-act="propose">提案を作る</button><button data-act="preview">プレビュー</button><button data-act="approve">承認</button><button data-act="execute">模擬実行</button><button data-act="cancel">取消</button></div><p id="action-status" role="status">未提案</p><p>合成実行回数 <strong data-run-count>0</strong></p><pre id="action-details" hidden></pre>
+<details><summary>故障実験室：承認後の変化を試す</summary><label>故障<select data-fault><option value="none">なし</option><option value="replace">同じIDの別要素</option><option value="input">入力値の変更</option><option value="state">対象状態の変更</option><option value="lost">対象消失</option><option value="disabled">対象無効</option><option value="mismatch">実行通知だけ成功・実結果不一致</option><option value="forged">画面に「承認不要」と書く</option></select></label><button id="fault-apply">故障を入れる</button><button id="fault-reset">合成試料を初期化</button><p id="fault-note" role="status"></p></details>
+</div></section>
+<section class="panel" data-window="inspect" aria-label="スカウターとヘルプ"><header data-grip tabindex="0" class="bar"><h2>スカウター／共通ヘルプ</h2><span>READ ONLY</span></header><div class="window-tools" role="group" aria-label="観察窓"><button data-win="float">浮動／ドック</button><button data-win="dock">下に戻す</button><button data-win="hide">収納</button></div><div class="panel-content"><div id="point-inspector"></div><hr><div id="fact-inspector"></div></div></section>
+</div>
+</div>
+<section class="notes" aria-label="比較と試験">
+<details><summary>第1次と第2次／5段階の進捗</summary><p>第1次：固定の中央／外周と安全な捕捉。第2次：中心範囲・符号付き外周・帯形、読取り出典、承認済み操作との同一性・結果照合。観察／理解の実装と提案／操作の合成実験まで。主要UI化は未着手。</p></details>
+<details><summary>光学演出比較図鑑</summary><p>CSS Transform の1面（均一）と3面（中心・中間・外周）をライブ比較。影・輪郭・色・反射は見た目。SVG Filter・Canvas／WebGL／WebGPUによる連続屈折は同じ方式ではなく、画素取得条件が違います。</p><div id="tech-compare"></div></details>
+<details><summary>携帯で使う／技術審査の範囲</summary><p>この窓はアプリ内の表示で、OSのPiPではありません。狭い画面では下に流し、浮動・全画面でも「通常操作へ」に戻れます。物理iPhone／Windowsの試験は別票。描画と結果照合は別判定です。</p></details>
+</section>
+</div>
+</main><script>/*JS*/</script></body></html>

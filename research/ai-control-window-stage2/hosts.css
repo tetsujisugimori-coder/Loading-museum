@@ -1,0 +1,21 @@
+.acw-sample-host{min-inline-size:0}
+.sample-host-head,.sample-scenes,.sample-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem}
+.sample-host-head{justify-content:space-between;margin-block-end:.55rem}
+.sample-scenes{margin-block-end:.65rem}
+.sample-host-head b,.sample-tag{font-size:.83rem;font-weight:750;letter-spacing:.08em}
+.sample-scenes button,.sample-host-head button,.acw-sample-content button{background:#fff;color:#152c3f;border:1px solid #8e9ca8;border-radius:.45rem;padding:.42rem .65rem;min-block-size:36px;font:inherit;cursor:pointer}
+.sample-scenes button[aria-pressed="true"]{background:#13374d;color:#fff;border-color:#13374d}
+.acw-sample-content{box-sizing:border-box;max-inline-size:100%;min-inline-size:0;overflow-wrap:anywhere;padding:clamp(.75rem,3vw,1.5rem);border:1px solid #b6c4c9;border-radius:.7rem;background:#f9fcfd;color:#213746;font-family:system-ui,sans-serif;line-height:1.42;min-block-size:14rem}
+.acw-sample-content h3{margin:0 0 .55em;font-size:clamp(1rem,4vw,1.3rem);line-height:1.3}
+.acw-sample-content p{margin:.55em 0}
+.acw-sample-content .sample-lead{font-weight:760}
+.acw-sample-content table{border-collapse:collapse;width:100%;margin-top:.7rem;font-size:.9rem}
+.acw-sample-content caption,.acw-sample-content figcaption{text-align:start;font-size:.8rem;color:#364b5c;margin-block:.25em}
+.acw-sample-content th,.acw-sample-content td{border:1px solid #9aadb9;padding:.22rem .35rem;vertical-align:top;text-align:start}
+.acw-sample-content figure{margin:.45rem 0}
+.acw-sample-content img,.acw-sample-content svg{width:100%;height:auto;max-block-size:18rem;display:block}
+.acw-sample-content .sample-timeline{margin:.5em 0;padding-inline-start:1.6em;font-size:.9rem}
+.acw-sample-content .sample-count{font-size:.9em}
+.acw-sample-content .sample-b-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:.5rem;align-items:start}
+.acw-sample-content .sample-b-grid article{border-inline-start:3px solid #406980;padding:.45rem .55rem}
+.acw-sample-content.sample-b .sample-actions{margin-block-start:.55rem}
