@@ -1,0 +1,445 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>AI Control Window v3 | AIB研究室</title>
+<style>
+:root{color-scheme:dark;--bg:#081020;--card:#142039;--line:#334764;--fg:#f3f7ff;--muted:#beccdf;--a:#96eadf}*{box-sizing:border-box}body{margin:0;color:var(--fg);background:radial-gradient(ellipse at 50% 0,#1b3156,var(--bg) 55%);font:16px/1.65 system-ui,sans-serif}main{max-width:1060px;margin:auto;padding:clamp(12px,4vw,40px);padding-bottom:max(25px,env(safe-area-inset-bottom))}h1{font-size:clamp(1.55rem,6vw,3.3rem);line-height:1.1;margin:.2em 0}h2,h3,p{margin:.55em 0}small,.muted{color:var(--muted)}header{padding:1rem 0}nav{display:flex;gap:.45rem;flex-wrap:wrap;margin:1rem 0}.room,.glass,fieldset{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:clamp(10px,2.5vw,24px);margin:.7rem 0;min-width:0}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));gap:12px}button,select,input,textarea{color:var(--fg);background:#192d49;border:1px solid #647b9e;border-radius:8px;padding:.42rem .65rem;min-height:44px;font:inherit;max-width:100%}button{cursor:pointer}button[aria-pressed=true],button:hover{background:#274e66}a{color:#a3f1f2}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #ffdc8e;outline-offset:2px}pre{background:#091528;padding:12px;border:1px solid var(--line);border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:32rem;overflow:auto}.badge{color:var(--a);font:700 .82rem/1.5 system-ui;letter-spacing:.12em}label{display:inline-block;margin:.25rem .5rem .25rem 0}.tip{border-left:4px solid var(--a);padding-left:12px}.hud{font-size:clamp(1.45rem,6vw,3.5rem);font-weight:900;line-height:1.16;letter-spacing:.06em;overflow-wrap:anywhere}.pulse{animation:reveal .4s ease-out}@keyframes reveal{from{opacity:.25;transform:translateY(8px)}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}}[hidden]{display:none!important}.lenspaper{position:relative;color:#172841;background:#edf5ff;padding:24px;min-height:300px;overflow-wrap:anywhere;border-radius:12px}.lenspaper .meter{display:inline-block;width:20px;height:12px;background:#117b81}.lenspaper span{font-weight:700}.wrap{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.scout{border:1px solid #79b4d5;padding:14px;border-radius:10px}.scout[data-style=照準]{border-style:dashed}.scout[data-style=吹き出し]{border-radius:26px 26px 26px 4px}.scout[data-style=HUD]{font-family:ui-monospace,monospace;color:#a3efbc}.scout[data-style=小窓]{max-width:32rem;box-shadow:10px 12px 0 #081020}output{display:block;padding:.4em;color:var(--a)}noscript{display:block;padding:10px;background:#442740}
+</style><main>
+<header><div class="badge">LOADING MUSEUM · ACW/03 · RESEARCH ONLY</div><h1>見えるものから、<br>根拠へ。</h1><p>AIにつながない観察・理解支援。図、ログ、数式、3Dの対象を選ぶと、同じAIB情報が研究室をつなぎます。</p><p class="tip">最初は「数式解析 → 振幅を変更 → 非AIスカウター」。変化の根拠を比較できます。</p></header>
+<noscript>この画面は静的案内です。添付プレビューで動かない場合は「×」で戻ってください。Safari用の試験入口はWindows確認ZIPにあります。iPhone実機合格を示すものではありません。</noscript>
+<nav id="nav" aria-label="研究室"></nav>
+<section class="room" id="r0"><h2>レンズ図鑑</h2><p>第2次の12種はプリセットの組。第3次は、光学変換・視認性改善・情報付加・比較解析を別軸で扱います。滑らかな屈折、任意サイト、Apple内部実装は対象外です。</p><div id="legend"></div></section>
+<section class="room" id="r1"><h2>カスタムレンズ工房</h2><button id="showLens">レンズを標本に出す</button><div id="lensControls"></div><div class="lenspaper" id="lensPaper"><h3>波形と目盛の観察標本</h3><p>中央の文字は読みやすく、縁では見え方が変わるかを比べます。<span id="paperState">振幅 1.0</span></p><p><i class="meter"></i> ← 原寸20 CSS px</p><svg width="250" height="85" viewBox="0 0 250 85" role="img" aria-label="波形標本"><path id="paperWave" fill="none" stroke="#2455b1" stroke-width="4"/></svg></div><button id="paperChange">標本を更新</button></section>
+<section class="room" id="r2"><h2>非AIスカウター</h2><div class="wrap"><label>対象 <select id="target"></select></label><label>表示 <select id="scoutStyle"><option>パネル</option><option>照準</option><option>吹き出し</option><option>HUD</option><option>小窓</option></select></label><button id="pin">比較用に固定</button><button id="jump">対象の研究室へ</button><button id="copy">情報をコピー</button></div><output id="copystatus" aria-live="polite"></output><div class="cols"><div id="scout" class="scout"></div><div><h3>固定した情報</h3><pre id="pinned">まだありません</pre></div></div><h3>選択対象の更新履歴（最大12）</h3><pre id="history"></pre></section>
+<section class="room" id="r3"><h2>AIB情報閲覧室</h2><p>観察用APIと操作用APIは別です。表示に「操作候補」があっても、実行を許可したことにはなりません。</p><pre id="raw"></pre></section>
+<section class="room" id="r4"><h2>コンソール解析室</h2><p>ホストが明示的に渡した合成イベントだけを扱います。OSやブラウザーのコンソールを読む機能はありません。</p><div id="consoleHost"></div></section>
+<section class="room" id="r5"><h2>数式解析室</h2><p>描画と数式の表示が参照するデータを揃え、部位と式を双方向に見ます。</p><div id="formulaHost"></div></section>
+<section class="room" id="r6"><h2>3D情報解析室</h2><p>研究用の合成部材です。現用CADの寸法や構造安全を示しません。</p><div id="modelHost"></div></section>
+<section class="room" id="r7"><h2>文字演出工房</h2><p>状態の出典はAIBです。演出の経過時間で「完了」にはしません。</p><label>表示 <select id="hudstyle"><option value="normal">通常</option><option value="cinema">大文字</option></select></label><label><input id="reduce" type="checkbox"> 動きを止める</label><div class="wrap"><button data-state="starting">開始</button><button data-state="working">処理中</button><button data-state="complete">完了データを受信</button><button data-state="warning">警告</button><button data-state="error">異常</button><button data-state="saved">保存</button><button data-state="verified">照合</button><button data-state="analysis">解析</button><button data-state="pending">承認待ち</button><button data-state="stopped">停止</button></div><div class="glass" id="hud" aria-live="polite">未取得</div></section>
+<section class="room" id="r8"><h2>模擬AI操作支援室</h2><p>決定ルールだけで「合成対象の表示を切り替える」を提案します。実AIや実サービスには接続しません。</p><label>目的 <select id="goal"><option value="toggle">合成部材の表示を切り替えたい</option><option value="unknown">実データを編集したい</option></select></label><button id="suggest">提案</button><button id="approve">プレビューを承認</button><button id="run">実行して結果を照合</button><button id="cancel">取消</button><pre id="action" role="status">未提案</pre></section>
+<section class="room" id="r9"><h2>操作安全性・故障実験室</h2><p>合成対象を作って、承認後に条件を変えたときの結果を比較します。</p><label>故障 <select id="fault"><option value="normal">正常対照</option><option value="changed">対象状態を変更</option><option value="removed">対象消失</option><option value="replaced">同じIDに入替</option><option value="params">パラメーター変更</option><option value="revoked">権限取消</option><option value="expired">期限切れ</option><option value="replay">承認再利用</option><option value="unknown">結果未確認</option></select></label><button id="faultRun">対照を試す</button><pre id="faultResult" role="status"></pre></section>
+<section class="room" id="r10"><h2>試験・証拠閲覧室</h2><p>実機Safari・Windowsと携帯幅の試験は別です。配布ZIPの試験原票と受領票を確認してください。</p><a href="https://github.com/tetsujisugimori-coder/Loading-museum/pull/128">第2次固定版・原票への入口</a></section>
+<section class="room" id="r11"><h2>共同研究管理室</h2><ul><li>光学・文字演出：Visual Presentation Lab</li><li>共通情報表示：Intelligent UI Museum</li><li>確認と実行の分離：Execution Trust Lab</li><li>数式：Math-Art-Lab</li><li>合成3Dのデータ契約：城郭3Dパーツ／3D造形工房</li><li>携帯：WebKit Compatibility Lab</li></ul><p>このページに書かれた名称は役割案です。共有結果は提出記録で確認できます。</p></section>
+</main><script>(function(root){'use strict';
+const VERSION='acw-aib@1';
+const key=(app,id)=>{for(const x of [app,id]) if(typeof x!=='string'||! /^[a-zA-Z0-9._-]{1,80}$/.test(x)) throw TypeError('INVALID_ID'); return app+'/'+id};
+const record=v=>v!==null&&typeof v==='object'&&[Object.prototype,null].includes(Object.getPrototypeOf(v));
+function copy(v,d=0){if(d>12)throw TypeError('INVALID_DEPTH'); if(v===null||typeof v==='boolean'||typeof v==='string'||(typeof v==='number'&&Number.isFinite(v)))return v; if(Array.isArray(v)){if(v.length>500||Object.keys(v).length!==v.length)throw TypeError('INVALID_ARRAY');return Object.freeze(Array.from({length:v.length},(_,i)=>{const p=Object.getOwnPropertyDescriptor(v,String(i));if(!p||!Object.hasOwn(p,"value"))throw TypeError("INVALID_ARRAY_ENTRY");return copy(p.value,d+1)}))} if(!record(v))throw TypeError('INVALID_JSON');const o=Object.create(null);for(const k of Object.keys(v).sort()){const p=Object.getOwnPropertyDescriptor(v,k);if(['__proto__','constructor','prototype'].includes(k)||!Object.hasOwn(p,'value'))throw TypeError('INVALID_FIELD');o[k]=copy(p.value,d+1)}return Object.freeze(o)}
+function createLab({clock=Date.now,ttl=30000}={}){
+if(typeof clock!=='function'||!Number.isSafeInteger(ttl)||ttl<1)throw TypeError('INVALID_CLOCK');
+const objects=new Map(),generations=new Map(), listeners=new Set(),proposals=new WeakMap(),grants=new WeakMap();let time=-Infinity,busy=false,observing=false;
+function now(){const v=clock();if(!Number.isSafeInteger(v)||v<0||v<time)throw TypeError('INVALID_TIME');time=v;return v}
+const result=(status,reason,extras={})=>Object.freeze({status,reason,...extras});
+const stop=reason=>result('STOPPED',reason);
+const event=(type,snapshot)=>{const e=Object.freeze({type,snapshot});for(const listener of [...listeners])try{listener(e)}catch{}};
+const info=Object.freeze({get:(a,i)=>objects.get(key(a,i))?.snapshot??null,list:a=>Object.freeze([...objects.values()].map(x=>x.snapshot).filter(x=>a===undefined||a===x.appId)),subscribe(fn){if(typeof fn!=='function')throw TypeError('INVALID_LISTENER');listeners.add(fn);return ()=>listeners.delete(fn)}});
+const fields=new Set(['appId','targetId','kind','label','attributes','state','source','certainty','help','position']);
+const word=(s,n=240)=>typeof s==='string'&&s.trim().length>0&&s.length<=n;
+const host=Object.freeze({publish(input,{replace=false}={}){const v=copy(input);if(!record(v)||Object.keys(v).some(k=>!fields.has(k)))throw TypeError('INVALID_FIELDS'); const k=key(v.appId,v.targetId);if(!word(v.kind,60)||!word(v.label)||!word(v.source)||!record(v.attributes)||!record(v.state)||!['measured','synthetic','inferred','unknown'].includes(v.certainty))throw TypeError('INVALID_SNAPSHOT'); if(v.help!==undefined&&!word(v.help))throw TypeError('INVALID_HELP'); if(v.position!==undefined&&(!record(v.position)||Object.keys(v.position).sort().join(',')!=='height,width,x,y'||Object.values(v.position).some(n=>typeof n!=='number'||!Number.isFinite(n))||v.position.width<0||v.position.height<0))throw TypeError('INVALID_POSITION');const old=objects.get(k),generation=(generations.get(k)??0)+1;const snapshot=Object.freeze({schema:VERSION,...v,generation,updatedAt:now()});generations.set(k,generation);objects.set(k,{snapshot,instance:old&&!replace?old.instance:{},permits:old&&!replace?old.permits:new Map()});event(old?(replace?'replace':'update'):'add',snapshot);return snapshot},remove(a,i){const k=key(a,i),old=objects.get(k);if(!old)return false;objects.delete(k);event('remove',old.snapshot);return true},allow(a,i,action,permit){key('action',action);const obj=objects.get(key(a,i));if(!obj||!permit||['validate','run','verify'].some(f=>typeof permit[f]!=='function'))throw TypeError('INVALID_PERMIT');obj.permits.set(action,Object.freeze({validate:permit.validate,run:permit.run,verify:permit.verify}));},revoke(a,i,action){return objects.get(key(a,i))?.permits.delete(action)??false},setObserving(v){if(typeof v!=='boolean')throw TypeError('INVALID_MODE');observing=v}});
+function check(p){if(observing)return 'OBSERVATION_MODE';if(now()>=p.expiresAt)return 'EXPIRED';const o=objects.get(p.k);if(!o)return 'TARGET_GONE';if(o.instance!==p.instance)return 'TARGET_REPLACED';if(o.snapshot!==p.snapshot)return 'TARGET_CHANGED';if(o.permits.get(p.action)!==p.permit)return 'PERMIT_CHANGED';if(o.snapshot.certainty!=='synthetic'||o.snapshot.state.enabled!==true)return 'CONDITIONS_UNKNOWN_OR_DISABLED';return null}
+function validate(p){const r=check(p);if(r)return r;let ok=false;try{ok=p.permit.validate(p.args,p.snapshot)===true}catch{};const after=check(p);return after||(ok?null:'INVALID_ARGUMENT')}
+const operations=Object.freeze({propose(a,i,action,args=null){if(busy||observing)return stop(busy?'BUSY':'OBSERVATION_MODE');busy=true;try{key('action',action);const k=key(a,i),o=objects.get(k),permit=o?.permits.get(action);if(!o||!permit)return stop(o?'NO_PERMIT':'TARGET_GONE');const p={k,instance:o.instance,snapshot:o.snapshot,action,permit,args:copy(args),expiresAt:now()+ttl};if(!Number.isSafeInteger(p.expiresAt))return stop('INVALID_TIME');const fail=validate(p);if(fail)return stop(fail);const proposal=Object.freeze({appId:a,targetId:i,action,args:p.args,generation:p.snapshot.generation,expiresAt:p.expiresAt});proposals.set(proposal,p);return result('PROPOSED',null,{proposal})}catch{return stop('INVALID_OR_UNKNOWN')}finally{busy=false}},approve(proposal){if(busy||observing)return stop(busy?'BUSY':'OBSERVATION_MODE');const p=proposals.get(proposal);if(!p)return stop('UNKNOWN_PROPOSAL');proposals.delete(proposal);busy=true;try{const fail=validate(p);if(fail)return stop(fail);const grant=Object.freeze({...proposal});grants.set(grant,p);return result('APPROVED',null,{grant})}catch{return stop('INVALID_OR_UNKNOWN')}finally{busy=false}},cancel(grant){return grants.delete(grant)?result('CANCELED',null):stop('INVALID_OR_USED_GRANT')},execute(grant){if(busy)return stop('BUSY');const p=grants.get(grant);if(!p)return stop('INVALID_OR_USED_GRANT');grants.delete(grant);busy=true;try{const fail=validate(p);if(fail)return stop(fail);let outcome;try{outcome=p.permit.run(p.args,p.snapshot)}catch{return result('RESULT_UNKNOWN','RUN_EXCEPTION')};try{if(outcome&&typeof outcome.then==='function')return result('RESULT_UNKNOWN','ASYNC_NOT_SUPPORTED');if(outcome===false)return result('FAILED','RUN_REPORTED_FAILURE');if(p.permit.verify(outcome,info,p.args,p.snapshot)!==true)return result('RESULT_UNKNOWN','VERIFY_FAILED')}catch{return result('RESULT_UNKNOWN','VERIFY_EXCEPTION')};return result('SUCCESS',null)}catch{return stop('INVALID_OR_UNKNOWN')}finally{busy=false}}});
+return Object.freeze({host,info,operations});}
+const api=Object.freeze({VERSION,createLab});if(typeof module==='object'&&module.exports)module.exports=api;else root.ACW3=api;
+})(globalThis);
+
+;
+/* ACW Stage 3 — synthetic cooperating hosts, no external I/O or console interception. */
+(function (root) {
+  'use strict';
+  const APP = 'acw3-study';
+  const IDS = Object.freeze(['pipe','saver','wave','post','cap']);
+  const SVG = 'http://www.w3.org/2000/svg';
+  const styles = '.h3{display:grid;gap:.8rem;color:#d8edf3}.h3>*{min-width:0}.h3 .h3-choices{display:flex;gap:.45rem;flex-wrap:wrap}.h3 button{touch-action:manipulation}.h3 button[aria-pressed=true]{outline:2px solid #5eead4;outline-offset:1px}.h3 output{display:block;overflow-wrap:anywhere}.h3 .h3-figure{width:100%;height:auto;display:block;background:#091823;border:1px solid #284358;border-radius:12px}.h3 .h3-events{display:grid;gap:.25rem;max-height:18rem;overflow:auto}.h3 .h3-events button{text-align:start;overflow-wrap:anywhere}.h3 .h3-events [data-selected=true]{border-color:#5eead4}.h3 small{display:block;color:#a7c5d1}.h3 code{overflow-wrap:anywhere}.h3 [data-object]{cursor:pointer}.h3 .h3-row{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}';
+  const f = x => Math.round(x * 1000000) / 1000000;
+  const wave = (a, x) => a * Math.sin(x);
+  const waveText = a => 'y = ' + a.toFixed(1) + ' × sin(x)';
+  const formulaModel = Object.freeze({min:-Math.PI,max:Math.PI,compute:wave,display:waveText});
+  const solids = [
+    {id:'post',label:'支持柱 A',size:[0.42,2.12,0.42],center:[-0.65,1.06,0],rotation:[0,0,0],color:'#4ed6c3',material:'木材（合成）',role:'梁の支持例',parent:'架構A（合成）',connection:'cap（参照関係のみ）'},
+    {id:'cap',label:'上梁 B',size:[2.64,0.32,0.44],center:[0,2.28,0],rotation:[0,0,0],color:'#f2b269',material:'木材（合成）',role:'上部に載る梁の例',parent:'架構A（合成）',connection:'post（参照関係のみ）'}
+  ];
+  const volume = s => f(s.size.reduce((a,v)=>a*v,1));
+  const el = (tag, t, p) => {const n=document.createElement(tag); if(t!=null)n.textContent=t; if(p)p.append(n); return n;};
+  const sv = (tag, options, p) => {const n=document.createElementNS(SVG,tag); Object.keys(options).forEach(k=>n.setAttribute(k,options[k])); if(p)p.append(n); return n;};
+  function mount(container, options) {
+    const {publish=()=>{},select=()=>{},appId=APP,mode} = options || {};
+    if(!container) throw new TypeError('missing host container');
+    container.replaceChildren();
+    const scope=el('section',null,container); scope.className='h3';
+    el('style',styles,scope);
+    el('small','合成・協調ホスト専用。外部アプリ、DevTools、実CAD、実測値には接続しません。',scope);
+    let selected='', listeners=[], sourceSeq=0;
+    const nested={};
+    function use(id, focus=false) {
+      if(!IDS.includes(id)) return false;
+      const relevant=id==='pipe'||id==='saver'?'console':id==='wave'?'formula':'3d';
+      if(mode && mode!==relevant) return false;
+      selected=id;
+      listeners.forEach(fn=>fn(id));
+      if(focus && nested[id]) {nested[id].focus({preventScroll:true}); nested[id].scrollIntoView({block:'nearest'});}
+      return true;
+    }
+    function activate(id) { if(use(id)) select(id); }
+    function btn(parent,text,click,id) {
+      const b=el('button',text,parent); b.type='button'; b.addEventListener('click',click);
+      if(id) {
+        b.dataset.targetId=id; nested[id]=b;
+        b.setAttribute('aria-pressed','false');
+        listeners.push(current=>b.setAttribute('aria-pressed',String(current===id)));
+      }
+      return b;
+    }
+    function row(parent) { const p=el('div',null,parent);p.className='h3-row';return p; }
+    function report(id,kind,label,attributes,state) {
+      publish({appId,targetId:id,kind,label,attributes,state,source:'synthetic:acw3-study',certainty:'synthetic'});
+    }
+
+    if(!mode||mode==='console') {
+      const box=el('section',null,scope);
+      el('h3','コンソール解析｜アプリ提供イベント',box);
+      el('small','ボタンで対象→関連ログ、ログ行でログ→対象。メッセージは固定合成文だけです。',box);
+      const choices=row(box), list=el('div',null,box), status=el('output',null,box);
+      list.className='h3-events'; list.setAttribute('aria-label','合成観測イベント');
+      const states={pipe:{phase:'未開始',progress:0},saver:{phase:'未開始',progress:0}};
+      let run=0, events=[];
+      const names={pipe:'描画パイプライン',saver:'保存・照合'};
+      const set=(id,phase,progress)=>{states[id]={phase,progress}; report(id,'process',names[id],{runId:run?'sim-'+run:'なし',producer:'合成ホスト'},states[id]);};
+      const emit=(level,id,code,msg,elapsed)=>events.push({eventId:++sourceSeq,runId:'sim-'+run,id,level,code,msg,ms:elapsed,time:new Date().toISOString(),progress:states[id].progress});
+      function render() {
+        list.replaceChildren();
+        status.textContent=selected in names? names[selected]+' の関連ログを表示':'すべてのログを表示';
+        const shown=selected in names?events.filter(e=>e.id===selected):events;
+        for(const e of shown) {
+          const b=btn(list,'#'+e.eventId+' '+e.level+' '+e.runId+' '+e.id+' '+e.code+' | '+e.msg+' | '+e.progress+'% | '+e.ms+' ms | '+e.time,()=>activate(e.id));
+          b.dataset.selected=String(e.id===selected);
+        }
+        if(!shown.length)el('small','該当する合成ログはまだありません。',list);
+      }
+      function generate(fail) {
+        run++;
+        set('pipe','処理中',10); emit('INFO','pipe','START','描画開始',0);
+        set('pipe','処理中',62); emit('DEBUG','pipe','STEP','合成フレーム',3);
+        set('pipe','完了',100); emit('INFO','pipe','END','描画完了',8);
+        set('saver','照合中',100); emit('WARNING','saver','CHECK','保存要求と再照合は別',9);
+        set('saver',fail?'異常':'照合済み',100);
+        emit(fail?'ERROR':'INFO','saver',fail?'E_COMPARE':'CHECK_OK',fail?'合成読戻し不一致':'合成読戻し一致',11);
+        events=events.slice(-80); render();
+      }
+      btn(choices,'描画を捕捉',()=>activate('pipe'),'pipe');btn(choices,'保存を捕捉',()=>activate('saver'),'saver');
+      btn(choices,'すべてのログ',()=>{selected='';listeners.forEach(fn=>fn(''));});
+      btn(choices,'正常ログ生成',()=>generate(false)); btn(choices,'故障ログ生成',()=>generate(true));
+      listeners.push(render);
+      generate(false);
+    }
+
+    if(!mode||mode==='formula') {
+      const box=el('section',null,scope);
+      el('h3','数式解析｜波形の描画と定義',box);
+      el('small','猫と蛙の既存作品とは別の合成対照。曲線と座標の双方が同じ関数・同じ係数を使います。',box);
+      const r=row(box), label=el('label','振幅 a ',r), input=el('input',null,label);
+      input.type='range'; input.min='0.5'; input.max='2.5'; input.step='0.1'; input.value='1.5';
+      const text=el('output',null,box), hist=el('ol',null,box);
+      const graph=sv('svg',{viewBox:'0 0 480 220',role:'img','aria-label':'サイン波のグラフ。横軸はラジアン。',class:'h3-figure'},box);
+      sv('path',{d:'M25 110H455 M240 15V205',stroke:'#476980',fill:'none'},graph);
+      const trace=sv('path',{fill:'none',stroke:'#5eead4','stroke-width':3,'data-object':'wave'},graph);
+      const mark=sv('circle',{r:6,fill:'#fbbf24','data-object':'wave'},graph);
+      let a=1.5,x=0,history=[],timer;
+      const sx=x=>240+x*210/Math.PI,sy=y=>110-y*33;
+      function render(historyChange) {
+        const prior=history.at(-1)?.next;
+        if(historyChange && prior!==a)history.push({before:prior??null,next:a});
+        history=history.slice(-9);
+        trace.setAttribute('d',Array.from({length:121},(_,i)=>{
+          const t=-Math.PI+i*Math.PI/60; return (i?'L':'M')+sx(t).toFixed(2)+' '+sy(wave(a,t)).toFixed(2);
+        }).join(' '));
+        mark.setAttribute('cx',sx(x)); mark.setAttribute('cy',sy(wave(a,x)));
+        text.textContent=waveText(a)+' | x='+f(x)+' rad, y='+f(wave(a,x));
+        hist.replaceChildren();
+        history.forEach(h=>el('li',(h.before==null?'初期値':waveText(h.before))+' → '+waveText(h.next),hist));
+        report('wave','formula','合成サイン波',
+          {formula:waveText(a),functionName:'sin',variable:'x [rad]',parameters:{a},domain:[f(-Math.PI),f(Math.PI)],coordinates:[f(x),f(wave(a,x))],drawnItem:'波形',history:history.map(s=>({...s}))},
+          {phase:timer?'再生中':'停止',a,x:f(x)});
+      }
+      input.addEventListener('input',()=>{a=Number(input.value);render(true);activate('wave');});
+      graph.addEventListener('click',event=>{
+        const m=graph.getScreenCTM(); if(!m)return;
+        const p=graph.createSVGPoint();p.x=event.clientX;p.y=event.clientY;
+        x=Math.max(-Math.PI,Math.min(Math.PI,(p.matrixTransform(m.inverse()).x-240)*Math.PI/210));
+        render(false);activate('wave');
+      });
+      btn(r,'数式から波形を捕捉',()=>activate('wave'),'wave');
+      btn(r,'座標を＋π/4',()=>{x=x>=Math.PI? -Math.PI:Math.min(Math.PI,x+Math.PI/4);render(false);activate('wave');});
+      const anim=btn(r,'座標を再生',()=>{
+        if(timer){clearInterval(timer);timer=undefined;anim.textContent='座標を再生';render(false);return;}
+        timer=setInterval(()=>{if(!scope.isConnected){clearInterval(timer);timer=undefined;return;}x=x>=Math.PI?-Math.PI:Math.min(Math.PI,x+.2);render(false);},220);
+        anim.textContent='再生停止';render(false);
+      });
+      listeners.push(id=>trace.setAttribute('stroke',id==='wave'?'#fbbf24':'#5eead4'));
+      render(true);
+    }
+
+    if(!mode||mode==='3d') {
+      const box=el('section',null,scope);
+      el('h3','3D情報解析｜2本の合成部材',box);
+      el('small','3次元座標の正投影。実CAD・材料強度・接合成立を示すものではありません。',box);
+      const r=row(box), graph=sv('svg',{viewBox:'0 0 480 280',class:'h3-figure',role:'img','aria-label':'支持柱と上梁の3D正投影。下のボタンからも部材を選択できます。'},box);
+      const status=el('output',null,box);
+      const hidden=new Set(); let cut=false,az=0.48;
+      const faces=[[0,1,3,2],[4,6,7,5],[0,4,5,1],[2,3,7,6],[0,2,6,4],[1,5,7,3]];
+      const pos=([x,y,z])=>{const rx=x*Math.cos(az)+z*Math.sin(az),rz=-x*Math.sin(az)+z*Math.cos(az);return [240+rx*94,229-y*74+rz*32,rz+y*.16];};
+      function props(s) {
+        return {size_m:s.size,center_m:s.center,rotation_deg:s.rotation,material:s.material,volume_m3:volume(s),parent:s.parent,connection:s.connection,role:s.role,classification:'寸法・材質=合成、体積=直方体計算、接合=参照'};
+      }
+      function draw() {
+        graph.replaceChildren();
+        sv('path',{d:'M34 231H446',stroke:'#395368'},graph);
+        const renderFaces=[];
+        for(const s of solids){
+          if(hidden.has(s.id))continue;
+          const vertices=[];
+          for(const xi of [-1,1])for(const yi of [-1,1])for(const zi of [-1,1]){
+            const z=cut && zi>0?0:zi*s.size[2]/2;
+            vertices.push(pos([s.center[0]+xi*s.size[0]/2,s.center[1]+yi*s.size[1]/2,s.center[2]+z]));
+          }
+          faces.forEach((face,i)=>{
+            const pp=face.map(v=>vertices[v]),depth=pp.reduce((n,p)=>n+p[2],0)/4;
+            renderFaces.push({s,i,depth,points:pp.map(p=>p.slice(0,2).map(f).join(',')).join(' ')});
+          });
+        }
+        renderFaces.sort((a,b)=>a.depth-b.depth).forEach(({s,i,points})=>{
+          const p=sv('polygon',{points,fill:cut&&i===5?'#ab5fe0':s.color,'fill-opacity':.72+(i%3)*.1,stroke:selected===s.id?'#fef3c7':'#091823','stroke-width':selected===s.id?2.4:1,'data-object':s.id},graph);
+          p.addEventListener('click',()=>activate(s.id));
+        });
+        const s=solids.find(v=>v.id===selected);
+        status.textContent=s?s.label+' | '+s.size.join(' × ')+' m | 元の直方体 '+volume(s)+' m³ | '+(hidden.has(s.id)?'非表示':cut?'断面（表示のみ）':'通常'):'図またはボタンで対象を捕捉';
+      }
+      function send() {for(const s of solids)report(s.id,'object3d',s.label,props(s),{visible:!hidden.has(s.id),sectionDisplay:cut});}
+      for(const s of solids)btn(r,s.label+'を捕捉',()=>activate(s.id),s.id);
+      btn(r,'選択部材の表示切替',()=>{
+        if(!solids.some(s=>s.id===selected)){status.textContent='まず部材を捕捉してください。';return;}
+        if(hidden.has(selected))hidden.delete(selected);else hidden.add(selected);
+        send();draw();
+      });
+      btn(r,'中心断面を切替',()=>{cut=!cut;send();draw();});
+      btn(r,'視点を回す',()=>{az+=.35;draw();});
+      listeners.push(draw);
+      send();draw();
+    }
+    return Object.freeze({highlight:(targetId,focus=false)=>use(targetId,focus),ids:IDS,appId,select:activate});
+  }
+  root.ACW3Host=Object.freeze({mount,formulaModel,volume,ids:IDS,appId:APP});
+})(typeof globalThis==='object'?globalThis:this);
+
+;
+(function(g){
+'use strict';
+const version='acw-lens-stack@1';
+const standard=Object.freeze({version,shape:'circle',size:180,center:2,outer:1.3,distort:0.55,tint:0,contrast:1,brightness:1,alpha:1,border:3,gloss:.25,showInfo:true,motion:false,order:Object.freeze(['geometry','brightness','contrast','tint'])});
+const range={size:[88,320],center:[1,5],outer:[.5,5],distort:[0,1],tint:[0,180],contrast:[.5,2],brightness:[.5,1.5],alpha:[.25,1],border:[0,9],gloss:[0,1]};
+const shapes=['circle','ellipse','rectangle','band'];
+function parse(raw){
+ const x=typeof raw==='string'?JSON.parse(raw):raw;
+ if(!x||typeof x!=='object'||Array.isArray(x)||Object.keys(x).length!==Object.keys(standard).length||!Object.keys(standard).every(k=>Object.hasOwn(x,k))||x.version!==version||!shapes.includes(x.shape))throw Error('形式または版が一致しません');
+ for(const [k,r] of Object.entries(range))if(typeof x[k]!=='number'||!Number.isFinite(x[k])||x[k]<r[0]||x[k]>r[1])throw Error(k+' が許容範囲外です');
+ for(const k of ['showInfo','motion'])if(typeof x[k]!=='boolean')throw Error(k+' が真偽値ではありません');
+ if(!Array.isArray(x.order)||x.order.length!==standard.order.length||new Set(x.order).size!==standard.order.length||!standard.order.every(k=>x.order.includes(k)))throw Error('適用順序は全4段を重複なしで指定してください');
+ return Object.fromEntries(Object.keys(standard).map(k=>[k,k==='order'?[...x[k]]:x[k]]));
+}
+function compose(settings,dx,dy){
+ const x=parse(settings), gains=[x.center,x.center+(x.outer-x.center)*x.distort*.5,x.center+(x.outer-x.center)*x.distort];
+ const colors={tint:'hue-rotate('+x.tint+'deg)',contrast:'contrast('+x.contrast+')',brightness:'brightness('+x.brightness+')'};
+ const pos=x.order.indexOf('geometry');
+ return {gains,outer:[dx*gains[2],dy*gains[2]],before:x.order.slice(0,pos).map(k=>colors[k]).join(' '),after:x.order.slice(pos+1).map(k=>colors[k]).join(' ')};
+}
+const taxonomy=[
+ ['光学変換','均一拡大','実装','中央倍率・周辺倍率を同じ値にする / CSS座標変換','DOMを三重描画（倍率差なし）'],
+ ['光学変換','周辺圧縮・中央明瞭','段階近似','中心・中間・外周の3層を表示','連続光学変形ではなく境界に段差'],
+ ['光学変換','魚眼風','候補（第2次 段階近似）','曲率が連続する変換は未実装','GPU/端末負荷未計測'],
+ ['光学変換','円筒方向・部分・多焦点','候補','縦横別変換・領域指定・複数中心','見切れと操作範囲を要試験'],
+ ['視認性改善','コントラスト強調・色彩変換','実装','CSSフィルター、順序切替','モニター・色覚への効果未確認'],
+ ['視認性改善','輪郭・背景抑制・文字強調','候補','単純輪郭と背景分離は別課題','動的DOMの互換性に依存'],
+ ['情報付加','属性／数式／状態／注釈／差分','候補','描画変換ではなくAIBの情報層','取得情報を推測で補わない'],
+ ['比較・解析','前後／時点／レイヤー／座標','候補','比較素材・時点の同一性が必要','位置表示は工房の画面内座標のみ']
+];
+function mount(controls,source){
+ if(!(controls instanceof HTMLElement)||!(source instanceof HTMLElement)||controls.contains(source)||source.contains(controls))throw Error('工房と対象に独立した要素が必要');
+ const doc=controls.ownerDocument, q=k=>controls.querySelector('[data-l3="'+k+'"]');
+ controls.innerHTML='<fieldset><legend>レンズ設定・操作モード</legend><div data-l3="modes"><button type="button" data-mode="normal">通常操作</button> <button type="button" data-mode="observe">観察（スクロール可）</button> <button type="button" data-mode="move">移動（つまみ使用）</button></div><p>観察では通常どおりスクロールできます。移動中はレンズ下のつまみをドラッグ、または矢印キーで移動。Escで解除。</p><div data-l3="settings" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:6px"></div><p><button type="button" data-l3="swap">明るさとコントラストの順を逆に</button> <button type="button" data-l3="reset">初期設定</button></p><output data-l3="metric"></output><details><summary>設定JSONの保存・読込み</summary><label>設定JSON<textarea data-l3="json" rows="7" style="display:block;width:100%;box-sizing:border-box"></textarea></label><button type="button" data-l3="export">設定を書き出す</button> <button type="button" data-l3="import">設定を読み込む</button> <button type="button" data-l3="save">このブラウザーに保存</button> <button type="button" data-l3="load">保存版を読み戻す</button><button type="button" data-l3="file">JSONファイルを保存</button></details><p role="status" data-l3="status"></p></fieldset>';
+ const make=tag=>doc.createElement(tag), field=q('settings'), inputs={};
+ const labels={shape:'形状',size:'大きさ',center:'中央倍率',outer:'周辺倍率',distort:'段階歪み',tint:'色相',contrast:'コントラスト',brightness:'明るさ',alpha:'不透明度',border:'枠線',gloss:'光沢',showInfo:'倍率・座標を表示',motion:'短い追従演出',order:'適用順序'};
+ const localized={circle:'円',ellipse:'楕円',rectangle:'矩形',band:'帯'};
+ for(const k of Object.keys(labels)){
+   const label=make('label');label.textContent=labels[k]+' ';
+   let i;
+   if(k==='shape'){i=make('select');for(const v of shapes){const o=make('option');o.value=v;o.textContent=localized[v];i.append(o);}}
+   else if(k==='order'){i=make('input');i.type='text';i.size=23;i.setAttribute('autocomplete','off');}
+   else {i=make('input');if(range[k]){i.type='number';i.min=range[k][0];i.max=range[k][1];i.step='any';i.style.width='4.6em';}else i.type='checkbox';} 
+   label.append(i);field.append(label);inputs[k]=i;
+   i.addEventListener('change',()=>{try{const value=k==='order'?i.value.split(/\s*,\s*/):range[k]?i.valueAsNumber:i.type==='checkbox'?i.checked:i.value;x=parse({...x,[k]:value});render();q('status').textContent='設定変更・未保存';}catch(e){sync();q('status').textContent=e.message;}});
+ }
+ const frame=make('div'), handle=make('button'), caption=make('span');
+ frame.setAttribute('aria-hidden','true');handle.type='button';handle.textContent='✥ レンズを移動';handle.setAttribute('aria-label','レンズを移動（ドラッグまたは矢印キー）');
+ frame.style.cssText='position:fixed;pointer-events:none;z-index:1000;overflow:hidden;box-sizing:border-box;background:#e7f3ff';
+ handle.style.cssText='position:fixed;touch-action:none;z-index:1001;min-height:44px;border-radius:8px;background:#112638;color:white;border:1px solid #81d7fb;max-width:100vw';
+ caption.style.cssText='position:absolute;inset:auto 5% 9%;padding:2px 6px;text-align:center;background:#112638;color:white;border-radius:8px;';
+ doc.body.append(frame,handle);
+ const layers=[1,.76,.49].map(part=>{const el=make('div'), mid=make('div'), ink=make('div');el.style.cssText='position:absolute;inset:0;overflow:hidden';mid.style.cssText='position:absolute;inset:0;transform-origin:0 0';ink.style.cssText='position:absolute;inset:0;transform-origin:0 0';mid.append(ink);el.append(mid);frame.append(el);return {part,el,mid,ink};});
+ const rim=make('div');rim.style.cssText='position:absolute;inset:0;pointer-events:none';frame.append(rim,caption);
+ let x=parse(standard), mode='normal', fraction=[.5,.45], grab=null;
+ let dead=false, dirty=true, queued=false;
+ const browser=doc.defaultView, clock=browser.requestAnimationFrame.bind(browser);
+ function sync(){for(const [k,i] of Object.entries(inputs)){if(i.type==='checkbox')i.checked=x[k];else i.value=k==='order'?x.order.join(','):x[k];}}
+ function choose(mode2){
+    if(!['normal','observe','move'].includes(mode2))return;
+    if(grab&&handle.hasPointerCapture(grab.id))handle.releasePointerCapture(grab.id);
+    grab=null;mode=mode2;
+    for(const b of q('modes').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.mode===mode));
+    if(mode==='normal'){frame.hidden=true;handle.hidden=true;}
+    render();
+ }
+ function clean(node){
+   for(const el of [node,...node.querySelectorAll('*')]){
+     if(el!==node&&el.matches('script,iframe,video,audio,canvas,object,embed,form')){el.remove();continue;}
+     for(const a of [...el.attributes])if(/^on/i.test(a.name)||['id','autofocus','contenteditable','href','xlink:href','name'].includes(a.name))el.removeAttribute(a.name);
+     if(el.matches('button,input,select,textarea,a'))el.tabIndex=-1;
+   }
+   node.inert=true;
+   return node;
+ }
+ function clone(){
+   const r=source.getBoundingClientRect();
+   if(!dirty)return;
+   for(const l of layers){const c=clean(source.cloneNode(true));c.style.setProperty('width',r.width+'px','important');c.style.setProperty('max-width','none','important');c.style.setProperty('margin','0','important');c.style.setProperty('box-sizing','border-box','important');l.ink.replaceChildren(c);}
+   dirty=false;
+ }
+ function clip(part){
+  const p=(1-part)*50;
+  if(x.shape==='circle')return 'circle('+(part*50)+'%)';
+  if(x.shape==='ellipse')return 'ellipse('+(part*50)+'% '+(part*50)+'%)';
+  return 'inset('+p+'% round '+(x.shape==='band'?'8px':'13px')+')';
+ }
+ function render(){
+   if(dead)return;
+   const r=source.getBoundingClientRect(), vw=doc.documentElement.clientWidth, vh=doc.documentElement.clientHeight;
+   if(mode==='normal'||r.width<=0||r.height<=0||r.bottom<=0||r.top>=vh){frame.hidden=true;handle.hidden=true;return;}
+   const clamp=(n,a,b)=>Math.max(a,Math.min(b,n)), w=Math.min(x.size,vw-14), h=Math.min(w*(x.shape==='band'?.36:x.shape==='ellipse'?.73:1),vh-14);
+   const mx=r.left+r.width*fraction[0], my=r.top+r.height*fraction[1];
+   const left=clamp(mx-w/2,7,vw-w-7),top=clamp(my-h/2,7,vh-h-7);
+   frame.hidden=false;handle.hidden=mode!=='move';
+   frame.style.left=left+'px';frame.style.top=top+'px';frame.style.width=w+'px';frame.style.height=h+'px';frame.style.opacity=x.alpha;frame.style.clipPath=clip(1);
+   rim.style.border=x.border+'px solid #a1e0ff';rim.style.borderRadius=x.shape==='circle'||x.shape==='ellipse'?'50%':'10px';rim.style.background='linear-gradient(135deg,rgba(255,255,255,'+x.gloss+'), transparent 35%)';
+   const fx=compose(x,mx-r.left,my-r.top);
+   clone();
+   layers.forEach((l,j)=>{const k=fx.gains[2-j];l.el.style.clipPath=clip(l.part);l.ink.style.transform='translate('+(w/2-(mx-r.left)*k)+'px,'+(h/2-(my-r.top)*k)+'px) scale('+k+')';l.ink.style.filter=fx.before||'none';l.mid.style.filter=fx.after||'none';});
+   frame.style.transition=x.motion&&!browser.matchMedia('(prefers-reduced-motion: reduce)').matches?'top 80ms linear,left 80ms linear':'none';
+   if(!handle.hidden){const hw=handle.offsetWidth;handle.style.left=clamp(left+w/2-hw/2,0,vw-hw)+'px';handle.style.top=clamp(top+h+2,0,vh-44)+'px';}
+   const metrics='中央 '+fx.gains[0].toFixed(2)+'× / 中間 '+fx.gains[1].toFixed(2)+'× / 外周 '+fx.gains[2].toFixed(2)+'×';
+   caption.textContent=metrics;caption.hidden=!x.showInfo;q('metric').textContent=metrics+' • '+x.order.join(' → ');
+ }
+ function schedule(){if(queued||dead)return;queued=true;clock(()=>{queued=false;render();});}
+ const obs=new MutationObserver(()=>{dirty=true;schedule();});obs.observe(source,{subtree:true,childList:true,characterData:true,attributes:true});
+ const ro=typeof ResizeObserver==='function'?new ResizeObserver(()=>{dirty=true;schedule();}):null;if(ro)ro.observe(source);
+ const point=(mx,my)=>{const r=source.getBoundingClientRect();fraction=[Math.max(0,Math.min(1,(mx-r.left)/r.width)),Math.max(0,Math.min(1,(my-r.top)/r.height))];schedule();};
+ function onSource(e){if(mode==='observe'&&e.pointerType==='mouse'&&e.buttons===0)point(e.clientX,e.clientY);}
+ source.addEventListener('pointermove',onSource);
+ handle.addEventListener('pointerdown',e=>{if(mode!=='move'||!e.isPrimary||e.button!==0)return; const r=source.getBoundingClientRect();grab={id:e.pointerId,dx:r.left+r.width*fraction[0]-e.clientX,dy:r.top+r.height*fraction[1]-e.clientY};handle.setPointerCapture(e.pointerId);});
+ handle.addEventListener('pointermove',e=>{if(grab&&e.pointerId===grab.id)point(e.clientX+grab.dx,e.clientY+grab.dy);});
+ for(const evt of ['pointerup','pointercancel','lostpointercapture'])handle.addEventListener(evt,e=>{if(grab&&e.pointerId===grab.id)grab=null;});
+ function onKey(e){if(e.key==='Escape'&&mode!=='normal'){choose('normal');q('modes').querySelector('[data-mode=normal]').focus();}}
+ handle.addEventListener('keydown',e=>{const z={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!z)return;e.preventDefault();const r=source.getBoundingClientRect(),d=e.shiftKey?30:10;point(r.left+r.width*fraction[0]+d*z[0],r.top+r.height*fraction[1]+d*z[1]);});
+ const invalid=fn=>()=>{try{fn();}catch(e){q('status').textContent=String(e.message);}};
+ q('modes').addEventListener('click',e=>{if(e.target.dataset.mode){choose(e.target.dataset.mode);if(e.target.dataset.mode!=='normal')source.scrollIntoView({block:'center'});schedule();}});
+ q('reset').onclick=()=>{x=parse(standard);sync();render();q('status').textContent='初期値に復帰・未保存';};
+ q('swap').onclick=()=>{const o=x.order.map(k=>k==='contrast'?'brightness':k==='brightness'?'contrast':k);x=parse({...x,order:o});sync();render();q('status').textContent='フィルター順を変更・未保存';};
+ q('export').onclick=()=>{q('json').value=JSON.stringify(x,null,2);q('status').textContent='JSON表示（未保存）';};
+ q('file').onclick=invalid(()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(x,null,2)],{type:'application/json'})),a=make('a');a.href=url;a.download='lens-stack.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);q('status').textContent='ダウンロードを要求（ファイル保存は未確認）';});
+ q('import').onclick=invalid(()=>{x=parse(q('json').value);sync();render();q('status').textContent='JSON読込み・未保存';});
+ const key='acw3.lens.stack@1';
+ q('save').onclick=invalid(()=>{const json=JSON.stringify(x);browser.localStorage.setItem(key,json);if(browser.localStorage.getItem(key)!==json)throw Error('保存後の読み戻し不一致');q('status').textContent='ブラウザー保存と直後の読み戻し一致／長期保持は未確認';});
+ q('load').onclick=invalid(()=>{x=parse(browser.localStorage.getItem(key));sync();render();q('status').textContent='ブラウザー保存データを読み戻しました';});
+ browser.addEventListener('scroll',schedule,{capture:true,passive:true});browser.addEventListener('resize',schedule);doc.addEventListener('keydown',onKey);
+ sync();choose('normal');
+ return {read:()=>parse(x), set:value=>{x=parse(value);sync();render();}, mode:choose, stop:()=>{dead=true;obs.disconnect();if(ro)ro.disconnect();source.removeEventListener('pointermove',onSource);browser.removeEventListener('scroll',schedule,true);browser.removeEventListener('resize',schedule);doc.removeEventListener('keydown',onKey);frame.remove();handle.remove();controls.replaceChildren();}};
+}
+const api={mount,parse,compose,standard,taxonomy};
+if(typeof module==='object'&&module.exports)module.exports=api;else g.ACW3Lens=api;
+})(globalThis);
+
+;
+'use strict';
+const $=id=>document.getElementById(id), get=sel=>document.querySelector(sel), pretty=x=>JSON.stringify(x,null,2);
+const rooms=['レンズ図鑑','カスタムレンズ工房','非AIスカウター','AIB情報閲覧室','コンソール解析室','数式解析室','3D情報解析室','文字演出工房','模擬AI操作支援室','操作安全性・故障実験室','試験・証拠閲覧室','共同研究管理室'];
+const tabs=rooms.map((name,i)=>{const b=document.createElement('button'); b.textContent=name;b.onclick=()=>room(i,true);$('nav').append(b);return b});
+let currentRoom=1, setObserve=()=>{}, lensControl=null;
+function room(i,focus=false){if(currentRoom===1&&i!==1)lensControl?.mode("normal");currentRoom=i;setObserve(i!==8);rooms.forEach((_,j)=>{$('r'+j).hidden=j!==i;tabs[j].setAttribute('aria-pressed',String(j===i))}); if(focus){const h=get('#r'+i+' h2');h.tabIndex=-1;h.focus({preventScroll:true});h.scrollIntoView({block:'nearest'});}}
+room(1);
+const {host,info,operations}=ACW3.createLab();
+setObserve=v=>host.setObserving(v);setObserve(currentRoom!==8);
+const hist=new Map();
+const links=new Map();
+const embeds=[];
+let selected=null, pinned=null;
+const identity=x=>x.appId+'/'+x.targetId;
+function select(id,mode) {const found=info.list().find(x=>identity(x)===id)||info.list().find(x=>x.targetId===id && (mode===undefined||links.get(identity(x))===mode)); if(found){selected=identity(found);render();embeds.filter(x=>x.v.appId===found.appId&&x.i===links.get(selected)).forEach(x=>x.v.highlight(found.targetId));}}
+function read(){return info.list().find(x=>identity(x)===selected)??null}
+function el(tag,txt){const x=document.createElement(tag);x.textContent=txt;return x}
+function render(){
+ const list=info.list(),s=read();
+ const known=JSON.stringify(list.map(x=>[identity(x),x.label,x.kind]));
+ if($('target').dataset.keys!==known){$('target').replaceChildren(...list.map(x=>{const o=el('option',x.label+' · '+x.kind);o.value=identity(x);return o}));$('target').dataset.keys=known}
+ $('target').value=selected??'';
+ const scout=$('scout');scout.dataset.style=$('scoutStyle').value;
+ scout.replaceChildren(el('h3',s?s.label:'対象なし／未取得'));
+ if(s){scout.append(el('p',s.kind+' · '+({synthetic:'合成',measured:'実測',inferred:'推定',unknown:'未確認'}[s.certainty])+' · 世代 '+s.generation),el('p','出典：'+s.source),el('p','関連ヘルプ：'+(s.help??'未対応')),el('pre',pretty({属性:s.attributes,状態:s.state})))}
+ $('raw').textContent=s?pretty(s):'未取得';
+ $('pinned').textContent=pinned?pretty(pinned):'まだありません';
+ $('history').textContent=(hist.get(selected)??[]).map(x=>x.type+' · 世代 '+x.snapshot.generation+' · '+new Date(x.snapshot.updatedAt).toISOString()).join('\n')||'履歴なし';
+}
+info.subscribe(e=>{const id=identity(e.snapshot);hist.set(id,[...(hist.get(id)??[]),e].slice(-12));if(!selected)selected=id;render();renderHud()});
+$('target').onchange=e=>select(e.target.value);
+$('scoutStyle').onchange=render;
+$('pin').onclick=()=>{pinned=read();render()};
+$('jump').onclick=()=>{const x=links.get(selected);if(Number.isInteger(x)){room(x,true);const s=read();if(s)embeds.find(e=>e.i===x&&e.v.appId===s.appId)?.v.highlight(s.targetId,true)}};
+$('copy').onclick=async()=>{const s=read();if(!s){$('copystatus').textContent='対象未取得';return} try{await navigator.clipboard.writeText(pretty(s));$('copystatus').textContent='ブラウザーがコピー成功を返しました。貼付け結果は未確認。'}catch{$('copystatus').textContent='コピーできません。表示文字を長押しまたは選択してコピーしてください。'}};
+const hudLabels={starting:'処理を開始',working:'処理中',complete:'処理完了',warning:'警告',error:'異常',saved:'保存の通知',verified:'照合の通知',analysis:'解析中',pending:'操作承認待ち',stopped:'操作停止'};
+const hudRecord=phase=>({appId:'acw',targetId:'event',kind:'status',label:'文字演出の状態',attributes:{channel:'synthetic-progress'},state:{phase},source:'合成進捗ホスト／実保存なし',certainty:'synthetic',help:'通知ラベルは実データの保存確認ではありません'});
+function renderHud(){const h=info.get('acw','event'),phase=h?.state.phase, out=$('hud');out.textContent=(hudLabels[phase]??'状態未取得')+(h?' ／ 合成・世代 '+h.generation:'');out.classList.toggle('hud',$('hudstyle').value==='cinema');out.classList.toggle('pulse',!$('reduce').checked&&$('hudstyle').value==='cinema')}
+document.querySelectorAll('[data-state]').forEach(b=>b.onclick=()=>host.publish(hudRecord(b.dataset.state)));
+$('reduce').onchange=$('hudstyle').onchange=renderHud;
+links.set('acw/event',7);host.publish(hudRecord('starting'));
+const mock=(host,{verified=true}={})=>{
+ let count=0;const v={appId:'mock',targetId:'specimen',kind:'part',label:'合成部材（操作用）',attributes:{unit:'sample'},state:{enabled:true,visible:true},source:'隔離メモリ / 3D実データと無関係',certainty:'synthetic',help:'表示状態だけを変更'};
+ const register=()=>host.allow('mock','specimen','visibility',{validate:x=>x?.visible===false&&Object.keys(x).length===1,run:x=>{count++;host.publish({...v,state:{...v.state,visible:x.visible}});return count},verify:(r,read)=>verified&&r===count&&read.get('mock','specimen')?.state.visible===false});
+ host.publish(v);register();return {v,register,count:()=>count}
+};
+links.set('mock/specimen',8);mock(host);let p=null,g=null;
+function action(r){$('action').textContent=pretty(r);}
+$('goal').onchange=()=>{if(g)operations.cancel(g);g=null;p=null;action({status:'取消',reason:'目的が変わったため再提案が必要'})};
+$('suggest').onclick=()=>{if(g)operations.cancel(g);g=null;p=null;if($('goal').value!=='toggle'){action({status:'未提案',reason:'実データは対象外'});return}const r=operations.propose('mock','specimen','visibility',{visible:false});p=r.proposal;action({...r,reason:r.reason??'合成部材の表示のみ変更、外部影響なし、承認が必要'})};
+$('approve').onclick=()=>{const r=operations.approve(p);g=r.grant;p=null;action(r)};
+$('run').onclick=()=>{const r=operations.execute(g);g=null;action(r)};
+$('cancel').onclick=()=>{const r=operations.cancel(g);g=null;p=null;action(r)};
+$('faultRun').onclick=()=>{
+ const kind=$('fault').value;let time=100;const h=ACW3.createLab({clock:()=>time,ttl:10}),m=mock(h.host,{verified:kind!=='unknown'});
+ const args={visible:false};const first=h.operations.propose('mock','specimen','visibility',args);
+ const approval=h.operations.approve(first.proposal);let grant=approval.grant,before=null;
+ if(kind==='changed')h.host.publish({...m.v,state:{...m.v.state,enabled:false}});
+ if(kind==='removed')h.host.remove('mock','specimen');
+ if(kind==='replaced'){h.host.publish(m.v,{replace:true});m.register()}
+ if(kind==='params'){args.visible=true;grant={...grant,args};}
+ if(kind==='revoked')h.host.revoke('mock','specimen','visibility');
+ if(kind==='expired')time=110;
+ if(kind==='replay')before=h.operations.execute(grant);
+ const result=h.operations.execute(grant);
+ $('faultResult').textContent=pretty({対照:kind,先行実行:before,今回:result,副作用回数:m.count()});
+};
+if(globalThis.ACW3Host)for(const [sel,i,mode] of [['consoleHost',4,'console'],['formulaHost',5,'formula'],['modelHost',6,'3d']]){
+ const v=ACW3Host.mount($(sel),{mode,publish:x=>{const a={...x};links.set(identity(a),i);return host.publish(a)},select:id=>select(id,i)});
+ embeds.push({v,mode,i});
+}
+if(globalThis.ACW3Lens){
+ lensControl=ACW3Lens.mount($('lensControls'),$('lensPaper'));
+ $('showLens').onclick=()=>{$('lensPaper').scrollIntoView({block:'center'});lensControl.mode('observe')};
+ for(const [cat,name,state,method,limit] of ACW3Lens.taxonomy??[]){const box=el('article','');box.className='glass';box.append(el('h3',name),el('p',cat+' ｜ '+state),el('p',method+'。'+limit));$('legend').append(box)}
+}
+links.set('acw/optic',1);let amplitude=1;function draw(){let d='';for(let i=0;i<=50;i++)d+=(i?' L':'M')+(i*5)+' '+(42-Math.sin(i/8)*amplitude*18);$('paperWave').setAttribute('d',d);$('paperState').textContent='振幅 '+amplitude.toFixed(1);host.publish({appId:'acw',targetId:'optic',kind:'dom-sample',label:'レンズの観察標本',attributes:{rulerCssPixels:20,amplitude},state:{mode:'view-only'},source:'合成標本の描画パラメーター',certainty:'synthetic',help:'周辺歪みと倍率はカスタムレンズ工房で調整'})}
+$('paperChange').onclick=()=>{amplitude=amplitude===1?1.6:1;draw()};draw();render();
+</script></html>

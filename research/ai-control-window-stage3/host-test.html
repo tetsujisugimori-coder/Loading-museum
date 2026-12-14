@@ -1,0 +1,38 @@
+<!doctype html><meta charset="utf-8"><title>ACW stage3 host contract smoke</title><main id="console"></main><main id="formula"></main><main id="geometry"></main><pre id="result">NOT_RUN</pre><script src="hosts.js"></script><script>
+const asserts=[], emit=new Map(), picked=[];
+const assert=(name,ok)=>{if(!ok)throw Error(name); asserts.push(name)};
+const find = (id, text)=>[...document.querySelectorAll('#'+id+' button')].find(b=>b.textContent.includes(text));
+try {
+ const options = {publish:record=>emit.set(record.targetId,record),select:id=>picked.push(id)};
+ const consoleHost=ACW3Host.mount(document.querySelector('#console'),{...options,mode:'console'});
+ const mathHost=ACW3Host.mount(document.querySelector('#formula'),{...options,mode:'formula'});
+ const geometryHost=ACW3Host.mount(document.querySelector('#geometry'),{...options,mode:'3d'});
+ assert('exact target set',ACW3Host.ids.every(id=>emit.has(id))&&emit.size===5);
+ assert('synthetic provenance', [...emit.values()].every(o=>o.source==='synthetic:acw3-study'&&o.certainty==='synthetic'));
+ find('console','故障ログ生成').click();
+ assert('progress 100 not a save/verification pass',emit.get('saver').state.progress===100&&emit.get('saver').state.phase==='異常');
+ find('console','ERROR').click();
+ assert('log → object',picked.at(-1)==='saver');
+ assert('target → filtered rows',consoleHost.highlight('pipe')&&[...document.querySelectorAll('.h3-events button')].every(b=>b.textContent.includes(' pipe ')));
+ assert('cross-room selection refused',!consoleHost.highlight('wave'));
+ const slider=document.querySelector('#formula input');
+ const path=document.querySelector('#formula .h3-figure path[data-object]');
+ const first=path.getAttribute('d');
+ slider.value='2'; slider.dispatchEvent(new Event('input'));
+ assert('equation/trace update together',first!==path.getAttribute('d')&&emit.get('wave').attributes.formula==='y = 2.0 × sin(x)');
+ assert('formula change captured',emit.get('wave').attributes.history.at(-1).before===1.5);
+ find('formula','座標を＋π/4').click();
+ const [x,y]=emit.get('wave').attributes.coordinates;
+ assert('display point is calculated using the same formula',Math.abs(y-ACW3Host.formulaModel.compute(2,x))<0.000002);
+ assert('formula row → position',mathHost.highlight('wave')&&document.querySelector('#formula button[aria-pressed=true]').textContent.includes('波形'));
+ document.querySelector('#geometry polygon').dispatchEvent(new Event('click'));
+ assert('polygon → exact target',['post','cap'].includes(picked.at(-1)));
+ geometryHost.highlight('cap');
+ assert('computed beam volume',Math.abs(emit.get('cap').attributes.volume_m3 - 2.64*.32*.44)<1e-6);
+ find('geometry','選択部材の表示切替').click();
+ assert('hidden selected object stays identifiable',!emit.get('cap').state.visible&&!document.querySelector('#geometry polygon[data-object=cap]'));
+ find('geometry','中心断面を切替').click();
+ assert('section is a display operation',emit.get('post').state.sectionDisplay&&emit.get('post').attributes.size_m[2]===.42);
+ document.querySelector('#result').textContent='PASS '+asserts.length+'/'+asserts.length+'\n'+asserts.join('\n');
+} catch(e) {document.querySelector('#result').textContent='FAIL '+e.message;}
+</script>
