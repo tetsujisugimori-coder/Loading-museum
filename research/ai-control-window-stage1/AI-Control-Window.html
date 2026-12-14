@@ -253,7 +253,7 @@ g.ACWLens=Object.freeze({mount,presets,sampling,normalize});
   if(!(host instanceof HTMLElement)||!(panel instanceof HTMLElement)||host===panel||host.contains(panel)||!registry)throw new TypeError('An opted-in host and separate panel are required');
   const map=registry instanceof Map?registry:new Map(Object.entries(registry)), shield=e('div',undefined,'acw-hit-shield'),box=e('div',undefined,'acw-target-box');
   for(const x of [shield,box]){x.setAttribute('aria-hidden','true');x.hidden=true;document.body.append(x);}
-  let mode='off',phase='off',oldInert=false,p=null,result='',timer=0,deadline=0,epoch=0,level='basic',scenario='success',frame=0,quiet=false;
+  let mode='off',phase='off',oldInert=false,p=null,result='',timer=0,deadline=0,epoch=0,level='basic',scenario='success',frame=0,quiet=false,pressed=null;
   const reporter=e('p','停止','acw-scout-status'),pickList=e('select'),levelList=e('select'),scenarioList=e('select'),start=e('button','模擬分析を開始'),stop=e('button','分析を取り消す'),detail=e('dl');
   start.type=stop.type='button';reporter.setAttribute('role','status');pickList.setAttribute('aria-label','登録対象');levelList.setAttribute('aria-label','ヘルプの深さ');scenarioList.setAttribute('aria-label','模擬分析条件');
   fill(levelList,[['basic','初心者向け'],['detail','詳細解説'],['dev','開発者向け']]);fill(scenarioList,[['success','正常対照'],['fail','失敗対照'],['timeout','時間切れ対照']]);
@@ -269,15 +269,17 @@ g.ACWLens=Object.freeze({mount,presets,sampling,normalize});
   function layout(){if(mode==='off')return;if(!host.isConnected){setMode('off');return;}position(shield,host.getBoundingClientRect());if(p&&!still()){clear();p=null;show('removed');}if(p)position(box,p.el.getBoundingClientRect());else box.hidden=true;}
   function update(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;layout();if(mode!=='off')controls();});}
   function pick(id){if(mode==='off')return false;clear();const match=rows().find(([key])=>key===id);p=match?{id,el:match[1],meta:map.get(id)}:null;show(p?'picked':'unknown');layout();return !!p;}
-  function inspect(ev){if(mode==='off')return;ev.preventDefault();ev.stopImmediatePropagation();const {clientX:x,clientY:y}=ev;const hits=rows().flatMap(([id,el],i)=>Array.from(el.getClientRects()).filter(r=>r.left<=x&&x<=r.right&&r.top<=y&&y<=r.bottom).map(r=>({id,i,area:r.width*r.height}))).sort((a,b)=>a.area-b.area||b.i-a.i);pick(hits[0]?.id);}
+  function pointTarget(x,y){return rows().flatMap(([id,el],i)=>Array.from(el.getClientRects()).filter(r=>r.left<=x&&x<=r.right&&r.top<=y&&y<=r.bottom).map(r=>({id,el,i,area:r.width*r.height}))).sort((a,b)=>a.area-b.area||b.i-a.i)[0]||null;}
+  function inspect(ev){if(mode==='off')return;ev.preventDefault();ev.stopImmediatePropagation();const hit=pointTarget(ev.clientX,ev.clientY), startPoint=pressed;pressed=null;
+   if(hit&&startPoint&&hit.el===startPoint.el&&hit.id===startPoint.id)pick(hit.id);else pick(null);}
   function run(){if(mode!=='scout'||!still()||phase==='running')return;clear();const k=epoch, req=p, kind=scenario;box.classList.add('acw-scanning');show('running');
    function settle(next,value){if(k!==epoch||phase!=='running'||mode!=='scout')return;if(req!==p||!still()){clear();p=null;show('removed');layout();return;}clear();result=value;show(next);}
    deadline=setTimeout(()=>settle('timeout','規定時間内に模擬応答なし'),timeoutMs);
    if(kind!=='timeout')timer=setTimeout(()=>kind==='fail'?settle('failed','合成エラー対照。対象の状態は変更しません。'):settle('done','登録対象 '+req.id+' の説明を参照できます。'),quiet?0:340);
   }
   function cancel(){if(phase==='running'){clear();show('cancelled');return true;}return false;}
-  function setMode(next){if(!['off','scout','help'].includes(next))throw new TypeError('Invalid mode');if(next!=='off'&&!('inert' in HTMLElement.prototype))throw new Error('誤操作防止に必要な inert 非対応');if(mode===next)return;clear();p=null;box.hidden=shield.hidden=true;if(mode==='off'&&next!=='off'){oldInert=host.inert;host.inert=true;}else if(next==='off')host.inert=oldInert;mode=next;show(next==='off'?'off':'ready');layout();}
-  shield.addEventListener('click',inspect);shield.addEventListener('contextmenu',ev=>{ev.preventDefault();ev.stopImmediatePropagation();});
+  function setMode(next){if(!['off','scout','help'].includes(next))throw new TypeError('Invalid mode');if(next!=='off'&&!('inert' in HTMLElement.prototype))throw new Error('誤操作防止に必要な inert 非対応');if(mode===next)return;clear();p=null;pressed=null;box.hidden=shield.hidden=true;if(mode==='off'&&next!=='off'){oldInert=host.inert;host.inert=true;}else if(next==='off')host.inert=oldInert;mode=next;show(next==='off'?'off':'ready');layout();}
+  shield.addEventListener('pointerdown',ev=>{pressed=mode==='off'?null:pointTarget(ev.clientX,ev.clientY);});shield.addEventListener('pointercancel',()=>{pressed=null;});shield.addEventListener('click',inspect);shield.addEventListener('contextmenu',ev=>{ev.preventDefault();ev.stopImmediatePropagation();});
   pickList.addEventListener('change',()=>pick(pickList.value));levelList.addEventListener('change',()=>{level=levelList.value;report();});scenarioList.addEventListener('change',()=>{scenario=scenarioList.value;});start.addEventListener('click',run);stop.addEventListener('click',cancel);
   window.addEventListener('scroll',update,true);window.addEventListener('resize',update);window.visualViewport?.addEventListener('resize',update);
   const mo=new MutationObserver(update);mo.observe(host,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','style','class','data-acw-id']});if(host.parentNode)mo.observe(host.parentNode,{childList:true});const ro=new ResizeObserver(update);ro.observe(host);controls();

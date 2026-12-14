@@ -23,7 +23,7 @@
 ## 組込み契約
 1. `hosts.js` は見本。既存アプリは opt-in された表示コンテナに `data-lens-source`、読取対象に一意の `data-acw-id`。内容・HTML・テキストを任意サイトから採取しない。
 2. `ACWLens.mount(surface)` で表示源を接続し、`show/hide/update/move/freeze/refresh/destroy` をホストが呼ぶ。位置の単位はコンテナ内を基準とする表示CSS座標。完成したソースを指定し、表示後の変化はMutationObserver/ResizeObserverで追う。
-3. `ACWScout.mount({host:surface,panel,registry})`。別DOMのパネルに明示登録情報だけを出す。registryは名称、種類、目的、操作法、条件、注意、現状態（または読取関数）、関連、版、根拠。HELP/SCOUT中は [HTML inert](https://html.spec.whatwg.org/multipage/interaction.html#the-inert-attribute) と専用透明面で元の入力を無効化。通常操作へ戻ると元の inert 状態を復元する。対象のDOM個体が入れ替わったときは同じIDでも古い結果を出さない。
+3. `ACWScout.mount({host:surface,panel,registry})`。別DOMのパネルに明示登録情報だけを出す。registryは名称、種類、目的、操作法、条件、注意、現状態（または読取関数）、関連、版、根拠。HELP/SCOUT中は [HTML inert](https://html.spec.whatwg.org/multipage/interaction.html#the-inert-attribute) と専用透明面で元の入力を無効化。通常操作へ戻ると元の inert 状態を復元する。対象のDOM個体が入れ替わったときは同じIDでも古い結果を出さない。押下時と確定時の対象個体が違う場合も捕捉しない（Design Library DS-0002）。
 4. `mockContract` は登録説明を返せるだけで、通信・操作はない。`actionContract.execute=false`。将来は明示の同意と操作結果の照合を設計してから。今回は実接続しない。
 5. `app.js` はモード、プリセット、テーマ、隔離設定を管理。保存成功は読戻し比較後のみ。破損や利用不可なら設定JSONによる受け渡し。設定にはホスト本文や分析データを保存しない。
 6. 再生成は `python -B build.py`。独立ホストBも同ファイルから生成。既存Loading本体のビルドと回帰は別。
