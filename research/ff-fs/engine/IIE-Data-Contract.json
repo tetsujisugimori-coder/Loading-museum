@@ -1,0 +1,14 @@
+{
+  "name":"Interaction Integrity Engine",
+  "version":"0.1.0",
+  "scope":"No production effects; one in-memory JavaScript realm.",
+  "target":{"required":["id","instance","generation","content"],"invariant":"Updates for a given id use strictly increasing nonnegative safe integer generations, even after removal."},
+  "intent":{"required":["targetId","action","args","destination"],"optional":["rect"],"resultFields":["id","risk","policy","target","action","args","destination","rect","selectedAt","expiresAt","confirmedAt","recheckedAt","executedAt","phase"]},
+  "observation":{"required":["hitId","hitInstance","ready"],"ready":"Observation declaration by trusted test adapter, not evidence of real paint."},
+  "actionLevels":{"VIEW":1,"SELECT":2,"SAVE":3,"OVERWRITE":3,"SEND":3,"DELETE":4,"PUBLISH":4},
+  "stages":["register","confirm","prepare","execute","result"],
+  "permit":{"oneUse":true,"serializable":false,"proposal":"Optional exact {args,destination}; reject discrepancy and consume permit.","changesAfterRecheck":"Version-conditioned in-memory synchronous update."},
+  "receipt":{"serializableCopyForAuditOnly":true,"requiredSameIdentityAtAcceptance":true,"deeplyFrozen":true,"receiptFields":["operationId","action","args","destination","previousGeneration","resultGeneration","simulated"]},
+  "status":["READY","CONFIRMED","ALLOW","HOLD","INVALID","CANCELLED","EXPIRED","REPLAY","EXECUTED","VERIFIED","STALE","DUPLICATE","UNKNOWN","UPDATED"],
+  "auditFields":["seq","t","id","status","phase","reason"]
+}

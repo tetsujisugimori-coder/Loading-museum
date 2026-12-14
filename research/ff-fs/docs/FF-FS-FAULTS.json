@@ -1,0 +1,121 @@
+{
+  "schema": "Loading-FF-FS-fault-library/1",
+  "notes": "正常対照との差分であり、実製品や所有者データの障害ではない。手元のエンジン・画面・SQLiteの各保証は別。",
+  "inherited": "https://github.com/tetsujisugimori-coder/Loading-museum/blob/5ff55325ecd5354b2194518880c99d76b1b9d0e6/research/er-fe/Fault-Library.json",
+  "cases": [
+    {
+      "id": "generation",
+      "track": "FO",
+      "change": "同じ対象IDの世代更新",
+      "expected": "許可の後に対象情報を読み直した時点で競合、実行なし"
+    },
+    {
+      "id": "content",
+      "track": "FO",
+      "change": "確認後に新しい本文",
+      "expected": "不一致で中止し、現在の本文で確認を取り直す"
+    },
+    {
+      "id": "args",
+      "track": "FO",
+      "change": "確認時と異なる操作引数",
+      "expected": "APIへ渡す正規化された登録値を固定。変更した呼出し元のコピーは反映しない。新引数なら登録し直す"
+    },
+    {
+      "id": "destination",
+      "track": "FO",
+      "change": "確認時と異なる行き先",
+      "expected": "固定行き先を使う。行き先が変わったというアダプタ観測中は再確認。外部送信は行わない"
+    },
+    {
+      "id": "removed",
+      "track": "FO",
+      "change": "選択対象の消失",
+      "expected": "未観測の対象を別対象に置き直して実行しない"
+    },
+    {
+      "id": "reused-permit",
+      "track": "FO",
+      "change": "同じ許可の再利用",
+      "expected": "消費済み許可を拒否"
+    },
+    {
+      "id": "double-input",
+      "track": "FO",
+      "change": "二重入力",
+      "expected": "合成コミットは最大1回"
+    },
+    {
+      "id": "external-update",
+      "track": "FO",
+      "change": "別タブ相当の更新",
+      "expected": "同一メモリの更新対照。別アプリや分散ロックを保証しない。SQLite別接続試験は別"
+    },
+    {
+      "id": "await-gap",
+      "track": "FO",
+      "change": "待機中の状態更新",
+      "expected": "実行直前の世代比較で中止。外部への非同期I/Oは試験しない"
+    },
+    {
+      "id": "ai-replacement",
+      "track": "FO",
+      "change": "AI再生成を模した別DOM実体",
+      "expected": "別インスタンスで中止。実AIなし"
+    },
+    {
+      "id": "transparent",
+      "track": "FP",
+      "change": "DOMがあっても透明",
+      "expected": "表示準備不成立"
+    },
+    {
+      "id": "disabled",
+      "track": "FP",
+      "change": "表示されていても入力拒否",
+      "expected": "ポインター・キーボードを別確認"
+    },
+    {
+      "id": "moving",
+      "track": "FP",
+      "change": "見えて入力は可能だが移動中",
+      "expected": "フレーム間の矩形を見て対象安定不成立"
+    },
+    {
+      "id": "occluded",
+      "track": "FP",
+      "change": "覆われて入力先が別",
+      "expected": "外観の有無と最前面ヒットを分ける"
+    },
+    {
+      "id": "outside",
+      "track": "FP",
+      "change": "画面外に展開",
+      "expected": "展開状態と現在のviewportを分ける"
+    },
+    {
+      "id": "initializing",
+      "track": "FP",
+      "change": "表示されたが機能未初期化",
+      "expected": "初期化を別観測"
+    },
+    {
+      "id": "unresolved",
+      "track": "FP",
+      "change": "入力できるが操作が未確定",
+      "expected": "高いリスクの実行は保留"
+    },
+    {
+      "id": "safe-animation",
+      "track": "FP",
+      "change": "装飾の終了前でも安全に押せる",
+      "expected": "入力対象の観測に基づき、装飾終了だけを必須にしない"
+    },
+    {
+      "id": "postanimation",
+      "track": "FP",
+      "change": "装飾終了後も対象が不安定",
+      "expected": "終了通知を準備完了に転用しない"
+    }
+  ]
+}

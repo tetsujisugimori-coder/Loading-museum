@@ -1,0 +1,599 @@
+<!doctype html><html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Loading Museum | 操作準備・意図整合性</title>
+<style>
+:root{color-scheme:dark;--ink:#e7f2ed;--muted:#b4ccc1;--bg:#131d1a;--card:#1c2a26;--line:#4c6b61;--accent:#a1e2ba;--warn:#ffce92}
+*{box-sizing:border-box}html{scroll-padding-top:.5rem}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.6 system-ui,sans-serif;overflow-wrap:anywhere}
+main{width:min(100% - 2rem,68rem);margin:auto}header{border-bottom:1px solid var(--line);padding:2rem 0 1.5rem}h1,h2,h3{line-height:1.35;margin:.65em 0}h1{font-size:clamp(1.75rem,5vw,3rem)}h2{font-size:1.4rem}h3{font-size:1.1rem}
+p{margin:.6rem 0 1rem}a{color:var(--accent)}small{color:var(--muted)}.overline{color:var(--accent);letter-spacing:.1em;font-weight:bold;font-size:.82rem}.toc{display:flex;flex-wrap:wrap;gap:.55rem;margin:.75rem 0}a.jump{border:1px solid var(--line);border-radius:2rem;padding:.2rem .58rem}
+section,footer{margin:1rem 0;padding:clamp(.8rem,3vw,1.3rem);background:var(--card);border:1px solid var(--line);border-radius:.8rem}fieldset{min-width:0;border:1px solid var(--line);border-radius:.5rem;margin:.6rem 0}button,select{font:inherit;color:var(--ink);background:#273d35;border:1px solid #6a9486;border-radius:.45rem;padding:.55rem;max-width:100%;min-height:44px}button{cursor:pointer}button.primary{background:#326145}button:disabled{color:#96aaa1;cursor:not-allowed;border-style:dashed}button:hover:not(:disabled){background:#426a5b}button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #f5c584;outline-offset:2px}.controls{display:flex;flex-wrap:wrap;gap:.55rem;align-items:end}.controls label{display:grid;gap:.15rem}.controls>*{min-width:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:.8rem}.grid>div{min-width:0}.well{background:#13201b;border-radius:.5rem;border:1px solid var(--line);padding:.65rem}.bad{color:var(--warn)}.ok{color:var(--accent)}dl{margin:.5rem 0}dl.facts{display:grid;grid-template-columns:minmax(6rem,.9fr) minmax(0,2fr);column-gap:.6rem}dt,dd{border-block-end:1px solid #334e45;padding:.13rem 0;margin:0}dt{font-weight:600}summary{cursor:pointer}.output{padding:.65rem;border-inline-start:4px solid var(--accent);background:#172620;min-height:3rem}.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));margin:0;padding:0;list-style:none;gap:.35rem}.steps li{padding:.35rem .5rem;border:1px solid var(--line);border-radius:.3rem}.fixture{min-height:8rem;position:relative;overflow:hidden;background:repeating-linear-gradient(0deg,#1c3129 0px,#1c3129 1px,transparent 1px,transparent 16px),repeating-linear-gradient(90deg,#1c3129 0px,#1c3129 1px,transparent 1px,transparent 16px);border:1px solid var(--line);border-radius:.55rem}.fixture button{position:absolute;top:2rem;left:1rem}.fixture .cover{position:absolute;inset:1.4rem auto auto .6rem;width:10.4rem;height:3.9rem;z-index:1;background:#724d28;border:1px solid #c69973;border-radius:.4rem;padding:.65rem;color:#fff}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:22rem;overflow:auto;margin:0}.matrix{display:grid;gap:.7rem}.metric{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:.3rem .6rem;align-items:center;margin:.2rem 0}.bar{background:#263b32;border:1px solid var(--line);min-height:.6rem;border-radius:.2rem}.bar>span{display:block;background:var(--accent);height:.55rem}.minor{margin:.3rem 0;color:var(--muted)}.phase{font-variant-numeric:tabular-nums}.trial-table{width:100%;border-collapse:collapse;font-size:.9rem}.trial-table th,.trial-table td{text-align:left;border-bottom:1px solid var(--line);padding:.3rem .2rem}.mono{font-family:ui-monospace,monospace}@media(max-width:420px){main{width:calc(100% - 1rem)}.trial-table{font-size:.78rem}.controls label{width:100%}.controls label select{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.001s!important;transition-duration:.001s!important}}
+</style></head>
+<body><main>
+<header>
+<div class="overline">LOADING MUSEUM · 第9次 FF–FS · 隔離研究</div>
+<h1>見える・押せる・<br>意図どおりを分ける</h1>
+<p>表示の準備と操作の許可は別です。「再照合の後に別タブで更新」と「DOMはあるが透明」を試してください。データはこのページの合成標本だけ。外部送信、現用台帳更新、実際の削除・公開はありません。</p>
+<nav class="toc" aria-label="研究室">
+<a class="jump" href="#exhibits">既存展示</a><a class="jump" href="#iie">IIE工房</a><a class="jump" href="#readiness">UI Readiness</a><a class="jump" href="#metrics">六方式の比較</a><a class="jump" href="#state">共通UIの状態</a><a class="jump" href="#faults">故障実験</a><a class="jump" href="#preservation">保全・実機</a>
+</nav></header>
+<noscript><section>操作はJavaScriptを必要とします。静的閲覧版は試験結果と残件をHTMLだけで読めます。</section></noscript>
+<section id="exhibits">
+<h2>01　既存展示・歴史的UI</h2>
+<p>固定#123の13室、298展示、BBS12作品を追跡。Appleは保持するフェードと準備観測を分離。Chrome旧初回読込タイムアウトとMacintoshの操作実験は別件です。</p>
+<p>第8次固定：Appleの開室16/16、説明項目の展開96/96。一方、開室直後のopacity 0は11/16。</p><p>第9次クラウド対照：6方式を含む42試行で、Appleの安定後の章リンク操作42/42。レイアウトだけを先に確定した比較案では、Chromiumでまだ透明な説明リンクが押せて、3/3で遷移。WPEでは透明時のヒット先は確認、透明時の実遷移は未確認。製品は変更していません。</p><p>Chrome：旧95/96の初回タイムアウトは保持。クラウドの通常対照2/2、主文書600msの合成遅延で350ms制限の失敗2/2。JSだけ遅らせる対照ではDOM準備と全読込の時刻が分かれました。旧Windowsの原因はUNKNOWN。</p>
+<p class="bad">既存展示の正式受入・マージ・公開はこのページでは成立しません。</p>
+</section>
+<section id="iie">
+<div class="overline">選択 → 意図 → 許可 → 実行 → 結果照合</div>
+<h2>02　操作意図整合性・IIEエンジン工房</h2>
+<div class="controls">
+<label>組込み試作
+<select id="adapter"></select></label>
+<label>重要度比較<select id="risk-case"><option value="default">組込み例の既定</option><option value="VIEW">1 閲覧</option><option value="SELECT">2 取消可能な選択</option><option value="SAVE">3 保存</option><option value="PUBLISH">4 公開（合成）</option></select></label><label>操作準備との接続<select id="ready-link"><option value="fixture">標準の合成観測</option><option value="live">下のReadiness観測を参照</option></select></label><label>実行直前の故障
+<select id="race"></select></label>
+</div>
+<p id="adapter-info" class="minor"></p>
+<div class="controls">
+<button id="register" class="primary" type="button">1 対象・意図を登録</button>
+<button id="confirm" type="button" disabled>2 この内容を確認</button>
+<button id="prepare" type="button" disabled>3 入力先・内容を照合</button>
+<button id="execute" type="button" disabled>4 合成実行</button>
+<button id="receipt" type="button" disabled>5 結果を照合</button>
+<button id="cancel" type="button" disabled>取り消す</button>
+</div>
+<p id="iie-status" class="output" role="status" aria-live="polite">最初に意図を登録してください。</p>
+<div class="grid"><div class="well"><h3>選択・確認した範囲</h3><dl class="facts" id="intent-facts"></dl></div><div class="well"><h3>リスクと実行直前の競合</h3><ol id="flow" class="steps"></ol></div></div>
+<details><summary>合成エンジンの監査とブラウザー入力</summary><pre id="iie-log"></pre></details>
+</section>
+<section id="readiness">
+<div class="overline">観測値を個別に採る</div>
+<h2>03　UI Readiness 表示・操作準備</h2>
+<p>合成標本のDOM・CSS・ヒット先・複数フレームの位置・実イベントを採ります。視認性の指標はCSSと形状による代理値で、見え方や実画面の描画完了を保証しません。アニメーションの終了だけでは判定しません。</p>
+<div class="controls"><label>正常／異常対照<select id="ready-case"></select></label><button type="button" id="ready-run">観測を開始</button></div>
+<div class="grid"><div><div class="fixture" id="fixture" aria-label="合成操作標本"></div><p id="ready-status" class="output" role="status"></p></div><div class="well"><dl class="facts" id="ready-facts"></dl></div></div>
+<details><summary>フレーム時系列・実イベント受信</summary><pre id="ready-log"></pre></details>
+</section>
+<section id="metrics">
+<div class="overline">既存78試行を保持・分母を分ける</div>
+<h2>04　ITS 6方式定量比較</h2>
+<p>同じ隔離標本・研究条件の結果です。一般利用者の誤操作率、物理端末の応答性能、F方式の普遍的優位性は示しません。</p>
+<div class="controls"><label>表示する指標<select id="metric"></select></label></div>
+<div id="metric-out" role="status" class="matrix" aria-live="polite"></div>
+<p class="minor">固定した第8次ワークショップ、携帯幅390px、許容1px。ChromiumとWPE、実ブラウザーの信頼属性付き入力。504試行の合成標本。iPhoneや第9次IIEの性能試験ではありません。</p><table class="trial-table"><thead><tr><th scope="col">方式</th><th scope="col">正常成立</th><th scope="col">異常防止</th><th scope="col">不要取消</th><th scope="col">完了p95</th></tr></thead><tbody><tr><th scope="row">A</th><td>42/42</td><td>12/42</td><td>0/42</td><td>1.0ms</td></tr><tr><th scope="row">B</th><td>36/42</td><td>12/42</td><td>0/42</td><td>688.0ms</td></tr><tr><th scope="row">C</th><td>27/42</td><td>12/42</td><td>9/42</td><td>1.0ms</td></tr><tr><th scope="row">D</th><td>36/42</td><td>42/42</td><td>0/42</td><td>2.0ms</td></tr><tr><th scope="row">E</th><td>21/42</td><td>42/42</td><td>15/42</td><td>1.3ms</td></tr><tr><th scope="row">F</th><td>36/42</td><td>42/42</td><td>0/42</td><td>684.6ms</td></tr></tbody></table><div class="metric"><strong>A 正常成立</strong><div>42/42<div class="bar" aria-hidden="true"><span style="width:100.0%"></span></div></div></div><div class="metric"><strong>B 正常成立</strong><div>36/42<div class="bar" aria-hidden="true"><span style="width:85.7%"></span></div></div></div><div class="metric"><strong>C 正常成立</strong><div>27/42<div class="bar" aria-hidden="true"><span style="width:64.3%"></span></div></div></div><div class="metric"><strong>D 正常成立</strong><div>36/42<div class="bar" aria-hidden="true"><span style="width:85.7%"></span></div></div></div><div class="metric"><strong>E 正常成立</strong><div>21/42<div class="bar" aria-hidden="true"><span style="width:50.0%"></span></div></div></div><div class="metric"><strong>F 正常成立</strong><div>36/42<div class="bar" aria-hidden="true"><span style="width:85.7%"></span></div></div></div><p>D/Fとも異常防止 42/42、正常成立 36/42。初回入力から正しい完了までのp95はD 2.0ms、F 684.6ms。この差にはFの待機・再入力対照が含まれ、特定装置の性能差や一般的なFの欠点を示しません。</p><p class="minor">第8次のChromium実マウス6方式×13条件＝78試行を保持。A/B/Cは各2件、D/E/Fは各0件の意図不一致。第9次の集計と分母・ケースを混ぜません。</p>
+</section>
+<section id="state">
+<h2>05　Selection・Progress・保存状態・補助表示</h2>
+<div class="controls"><label>進捗の表示対照<select id="progress-case"><option value="event">現在の実験</option><option value="fail">100%でも結果FAIL</option><option value="unknown">分母や結果が未確定</option></select></label><label>保存の表示対照<select id="storage-case"><option value="event">研究の状態</option><option value="old">古い世代</option><option value="partial">書込み応答のみ</option></select></label><label>介入研究<select id="assist"><option value="show">状態を案内</option><option value="hold">提案を保留</option><option value="reject">提案を拒否</option></select></label></div>
+<p id="assist-result" class="output" role="status"></p>
+<div class="grid"><div class="well"><h3>Progress 12軸</h3><dl class="facts" id="progress"></dl></div><div class="well"><h3>保存状態6層</h3><dl class="facts" id="storage"></dl></div></div>
+</section>
+<section id="faults"><h2>06　共通故障実験・組込み</h2><p>六つの組込み例は操作の形だけを模擬し、実サービスのAPIや仕様を変更しません。ケースを選んでIIE工房へ反映できます。</p><div class="controls"><label>故障カタログ<select id="fault-index"></select></label><button type="button" id="load-fault">該当の研究室に移る</button></div><p id="fault-info" class="output" role="status"></p><button type="button" id="export">研究記録JSONを書き出す</button></section>
+<section id="preservation"><h2>07　原証拠・実機・完成審査</h2><p>原証拠44件は引継ぎ依頼 LM-ER44-20261214 を継続。新規正式保全0/44、個票未取得、ギャラリア作業待ち。既存の正式保全3件を維持し、31メンバー版と4メンバー版の原ZIPを混同しません。 12月15日19:30 JSTの既存の接続再確認予定を維持。</p><p>物理iPhone・Windows実起動・家庭内LANは未試験。正式受入・本番適用・マージ・公開と、研究の合格は別です。</p><p>旧DN01/DN02試験は旧版と修正版を各3回ずつ、計12試行。Windows実起動・家庭内LAN・物理iPhoneのSafariで行う契約は変えていません。クラウドWPEやタッチ相当入力で代用しません。</p></section>
+<footer><small>単体HTML・オフライン。追記される研究記録はセッション内の合成データのみ。明示したJSON書き出し以外に保存しません。</small></footer>
+</main>
+<script>
+/** IIE 0.1: single-realm sandbox simulator. No callbacks for operation execution. */
+const IIE_VERSION = '0.1.0';
+const IIE_ACTIONS = Object.freeze({VIEW:1, SELECT:2, SAVE:3, OVERWRITE:3, SEND:3, DELETE:4, PUBLISH:4});
+function createIIE({now=()=>Date.now(),ttlMs=10000,initial=[]}={}) {
+  if (typeof now!=='function'||!Number.isSafeInteger(ttlMs)||ttlMs<1||ttlMs>300000||!Array.isArray(initial)) throw new TypeError('Invalid IIE configuration');
+  const records=new Map(), high=new Map(), intents=new Map(), tokenBook=new WeakMap(), receipts=new WeakMap(), journal=[];
+  let sequence=0, lastTime=-1;
+  const plain=v=>v!==null&&typeof v==='object'&&(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);
+  const positive=v=>Number.isSafeInteger(v)&&v>=0;
+  const word=v=>typeof v==='string'&&v.length>0&&v.length<=1024;
+  const own=(o,k)=>Object.hasOwn(o,k);
+  const fields=(o,allowed,required=allowed)=>plain(o)&&Reflect.ownKeys(o).every(k=>typeof k==='string'&&allowed.includes(k)&&Object.hasOwn(Object.getOwnPropertyDescriptor(o,k),'value'))&&required.every(k=>own(o,k));
+  const clone=v=>JSON.parse(JSON.stringify(v));
+  const freezeTree=v=>{if(v!==null&&typeof v==="object"){Object.values(v).forEach(freezeTree);Object.freeze(v);}return v;};
+  function jsonValue(v, depth=0) {
+    if (depth>8) throw new TypeError('argument depth');
+    if (v===null || typeof v==='boolean' || (typeof v==='string'&&v.length<=4096) || (typeof v==='number'&&Number.isFinite(v)&&!Object.is(v,-0))) return v;
+    if (Array.isArray(v) && v.length<=64 && Reflect.ownKeys(v).length===v.length+1) {
+      const result=[];
+      for(let i=0;i<v.length;i++) {
+        const d=Object.getOwnPropertyDescriptor(v,i);
+        if(!d||!own(d,'value')) throw new TypeError('argument array');
+        result.push(jsonValue(d.value,depth+1));
+      }
+      return result;
+    }
+    if (plain(v)) {
+      const names=Reflect.ownKeys(v).sort();
+      if (names.length>64) throw new TypeError('argument size');
+      const result=Object.create(null);
+      for (const k of names) {
+        const d=Object.getOwnPropertyDescriptor(v,k);
+        if (!word(k)||['__proto__','prototype','constructor'].includes(k)||!own(d,'value')) throw new TypeError('argument key');
+        result[k]=jsonValue(d.value,depth+1);
+      }
+      return result;
+    }
+    throw new TypeError('argument value');
+  }
+  const capture=()=>{const t=now(); if(!positive(t)||t<lastTime)return null;lastTime=t;return t;};
+  const targetKeys=['id','instance','generation','content'];
+  const validTarget=s=>fields(s,targetKeys)&&word(s.id)&&word(s.instance)&&positive(s.generation)&&word(s.content);
+  const policy=r=>r===1?'F-READ':r===2?'F-REVERSIBLE':r===3?'F-MUTATION':'F-IRREVERSIBLE';
+  const match=(a,b)=>!!a&&!!b&&targetKeys.every(k=>a[k]===b[k]);
+  function log(t,id,status,phase,reason,extra={}){
+    const row=Object.freeze({seq:++sequence,t,id,status,phase,reason,...extra});
+    journal.push(row); return {status,reason,...extra};
+  }
+  function terminal(e,t,status,reason){
+    e.phase=status; return log(t,e.id,status,'terminal',reason);
+  }
+  function checkLive(e,t,opts={}) {
+    if(!e) return 'UNKNOWN_INTENT';
+    if(t===null) return 'CLOCK_UNKNOWN';
+    if(t>=e.expiresAt) return 'EXPIRED';
+    if(e.phase==='CANCELLED'||e.phase==='EXPIRED') return 'REPLAY';
+    if(e.phase==='EXECUTED'||(e.phase==='PREPARED'&&!opts.prepared)) return 'REPLAY';
+    if(!match(e.target,records.get(e.target.id))) return 'TARGET_CHANGED';
+    return null;
+  }
+  function stop(e,t,reason,stage) {
+    if(!e || reason==='REPLAY'||reason==='CLOCK_UNKNOWN') return log(t,e?.id??null,reason==='REPLAY'?'REPLAY':'HOLD',stage,reason);
+    return terminal(e,t,reason==='EXPIRED'?'EXPIRED':'CANCELLED',reason);
+  }
+  function saveFixture(s){const c=clone(s);records.set(c.id,c);high.set(c.id,c.generation);}
+  for(const s of initial){ if(!validTarget(s)||high.has(s.id)) throw new TypeError('Invalid/duplicate initial target'); saveFixture(s); }
+  const api={
+    target(id){const s=records.get(id); return s?clone(s):null;},
+    register(input){
+      const t=capture();
+      if(t===null) return log(t,null,'HOLD','register','CLOCK_UNKNOWN');
+      const keys=['targetId','action','args','destination','rect'];
+      if(!fields(input,keys,keys.slice(0,4))||!word(input.targetId)||!word(input.action)||!own(IIE_ACTIONS,input.action)||!word(input.destination)) return log(t,null,'INVALID','register','INTENT_SHAPE');
+      let args, encoded, rect=null;
+      try{
+        args=jsonValue(input.args); encoded=JSON.stringify(args);
+        if(encoded.length>16384) throw new TypeError('argument size');
+        if (own(input,'rect')) {
+          const r=input.rect, ks=['x','y','width','height'];
+          if(!fields(r,ks)||!ks.every(k=>Number.isFinite(r[k]))||r.width<=0||r.height<=0) throw new TypeError('rect');
+          rect=clone(r);
+        }
+      }catch{return log(t,null,'INVALID','register','VALUE_OR_GEOMETRY');}
+      const target=records.get(input.targetId);
+      if(!target) return log(t,null,'HOLD','register','TARGET_ABSENT');
+      if(!Number.isSafeInteger(t+ttlMs)) return log(t,null,'HOLD','register','CLOCK_RANGE');
+      const id='intent-'+(sequence+1), risk=IIE_ACTIONS[input.action];
+      const e={id,risk,policy:policy(risk),target:clone(target),action:input.action,args:clone(args),destination:input.destination,rect, selectedAt:t,expiresAt:t+ttlMs,confirmedAt:null,recheckedAt:null,executedAt:null,phase:'READY'};
+      intents.set(id,e);
+      log(t,id,'READY','register','INTENT_RECORDED',{risk,policy:e.policy});
+      return {status:'READY',intent:clone(e)};
+    },
+    confirm(id){
+      const t=capture(),e=intents.get(id),err=checkLive(e,t);
+      if(err) return stop(e,t,err,'confirm');
+      if(e.risk<3) return log(t,id,'READY','confirm','NOT_REQUIRED');
+      if(e.confirmedAt!==null) return log(t,id,'CONFIRMED','confirm','ALREADY_CONFIRMED');
+      e.confirmedAt=t;
+      return log(t,id,'CONFIRMED','confirm','EXPLICIT_CONFIRMATION');
+    },
+    prepare(id,obs){
+      const t=capture(),e=intents.get(id),err=checkLive(e,t);
+      if(err) return stop(e,t,err,'prepare');
+      if(!fields(obs,['hitId','hitInstance','ready'])||typeof obs.ready!=='boolean'||
+          !(obs.hitId===null||word(obs.hitId))||!(obs.hitInstance===null||word(obs.hitInstance)))
+        return log(t,id,'HOLD','prepare','OBSERVATION_UNKNOWN');
+      if(!obs.ready) return log(t,id,'HOLD','prepare','UI_NOT_READY');
+      if(obs.hitId!==e.target.id||obs.hitInstance!==e.target.instance) return terminal(e,t,'CANCELLED','INPUT_TARGET_CHANGED');
+      if(e.risk>=3&&e.confirmedAt===null) return log(t,id,'HOLD','prepare','CONFIRM_REQUIRED');
+      e.recheckedAt=t;
+      e.phase='PREPARED';
+      const token=Object.freeze({});
+      tokenBook.set(token,e);
+      log(t,id,'ALLOW','prepare','RECHECKED',{risk:e.risk});
+      return {status:'ALLOW',token,expiresAt:e.expiresAt};
+    },
+    cancel(id){
+      const t=capture(),e=intents.get(id),err=checkLive(e,t,{prepared:true});
+      if(err) return stop(e,t,err,'cancel');
+      return terminal(e,t,'CANCELLED','REQUESTED');
+    },
+    replace(s){
+      const t=capture(); if(t===null)return log(t,null,'HOLD','fixture','CLOCK_UNKNOWN');
+      if(!validTarget(s)||(high.has(s.id)&&s.generation<=high.get(s.id)))return log(t,null,'INVALID','fixture','MONOTONIC_GENERATION_REQUIRED');
+      saveFixture(s); return log(t,null,'UPDATED','fixture','SYNTHETIC_TARGET_UPDATED');
+    },
+    remove(id){
+      const t=capture(); if(t===null)return log(t,null,'HOLD','fixture','CLOCK_UNKNOWN');
+      if(!word(id)||!records.has(id))return log(t,null,'HOLD','fixture','TARGET_ABSENT');
+      records.delete(id);return log(t,null,'UPDATED','fixture','SYNTHETIC_TARGET_REMOVED');
+    },
+    execute(token,proposal){
+      const t=capture(), e=tokenBook.get(token);
+      if(!e)return log(t,null,'REPLAY','execute','UNKNOWN_OR_CONSUMED_PERMIT');
+      if(t===null)return log(t,e.id,'HOLD','execute','CLOCK_UNKNOWN');
+      tokenBook.delete(token);
+      const err=checkLive(e,t,{prepared:true});
+      if(err) return stop(e,t,err,'execute');
+      if(e.phase!=='PREPARED')return terminal(e,t,'CANCELLED','PERMIT_STATE_MISMATCH');
+      if(proposal!==undefined){
+        let sameProposal=false;
+        try {
+          sameProposal=fields(proposal,['args','destination'])&&proposal.destination===e.destination&&
+            JSON.stringify(jsonValue(proposal.args))===JSON.stringify(e.args);
+        }catch{}
+        if(!sameProposal)return terminal(e,t,'CANCELLED','EXECUTION_PROPOSAL_CHANGED');
+      }
+      const curr=records.get(e.target.id);
+      if(!match(e.target,curr))return terminal(e,t,'CANCELLED','CAS_MISMATCH');
+      // Atomic within one JavaScript agent: no await, DOM, user callback, IO, or storage between CAS and simulated commit.
+      let after=curr;
+      if(e.action==='DELETE') {records.delete(curr.id);after=null;}
+      else if(e.risk>=2){
+        if(curr.generation===Number.MAX_SAFE_INTEGER)return terminal(e,t,'CANCELLED','GENERATION_RANGE');
+        after={...curr,generation:curr.generation+1};
+        saveFixture(after);
+      }
+      e.phase='EXECUTED'; e.executedAt=t;
+      const payload={operationId:e.id,action:e.action,args:clone(e.args),destination:e.destination,previousGeneration:curr.generation,resultGeneration:after?.generation??null,simulated:true};
+      const receipt=freezeTree(payload);
+      receipts.set(receipt,{id:e.id,targetId:curr.id,after:after?clone(after):null,high:high.get(curr.id),seen:false});
+      log(t,e.id,'EXECUTED','execute','SYNTHETIC_ONLY',{risk:e.risk,resultGeneration:payload.resultGeneration});
+      return {status:'EXECUTED',receipt};
+    },
+    acceptResult(receipt){
+      const t=capture(), r=receipts.get(receipt);
+      if(t===null)return log(t,r?.id??null,'HOLD','result','CLOCK_UNKNOWN');
+      if(!r)return log(t,null,'UNKNOWN','result','UNRECOGNIZED_RECEIPT');
+      if(r.seen)return log(t,r.id,'DUPLICATE','result','RESULT_ALREADY_OBSERVED');
+      r.seen=true;
+      const cur=records.get(r.targetId);
+      if(high.get(r.targetId)!==r.high||!(r.after?match(r.after,cur):!cur))return log(t,r.id,'STALE','result','TARGET_ADVANCED');
+      return log(t,r.id,'VERIFIED','result','SYNTHETIC_RECEIPT_MATCH');
+    },
+    audit(){return clone(journal);},
+    intent(id){const e=intents.get(id);return e?clone(e):null;}
+  };
+  return Object.freeze(api);
+}
+
+</script>
+<script>
+window.lmNumbers={"perEngineMode": [{"engine": "Chromium", "mode": "A", "n": 42, "observed": 42, "n_normal": 21, "n_guard": 21, "success_normal": 21, "wrong_normal": 0, "wrong_guard": 15, "wrong_all": 15, "cancel_normal": 0, "unnecessary_cancel_normal": 0, "other_cancel_normal": 0, "required_cancel": 6, "blocked_guard": 6, "wait_first": 0, "explicit_retries": 0, "first_decision_ms": {"n": 42, "p50": 0.3, "p95": 0.5, "max": 1.0}, "recheck_inclusive_ms": {"n": 42, "p50": 0.2, "p95": 0.4, "max": 0.6}, "wait_remaining_ms": {"n": 0, "p50": null, "p95": null, "max": null}, "matched_completion_ms": {"n": 21, "p50": 0.3, "p95": 0.5, "max": 0.5}, "arm_to_matched_completion_ms": {"n": 21, "p50": 20.7, "p95": 34.0, "max": 40.7}}, {"engine": "Chromium", "mode": "B", "n": 42, "observed": 42, "n_normal": 21, "n_guard": 21, "success_normal": 18, "wrong_normal": 0, "wrong_guard": 15, "wrong_all": 15, "cancel_normal": 3, "unnecessary_cancel_normal": 0, "other_cancel_normal": 3, "required_cancel": 6, "blocked_guard": 6, "wait_first": 3, "explicit_retries": 3, "first_decision_ms": {"n": 42, "p50": 0.3, "p95": 0.9, "max": 2.3}, "recheck_inclusive_ms": {"n": 42, "p50": 0.2, "p95": 0.5, "max": 1.0}, "wait_remaining_ms": {"n": 3, "p50": 622.0, "p95": 632.0, "max": 632.0}, "matched_completion_ms": {"n": 18, "p50": 0.35, "p95": 674.9, "max": 674.9}, "arm_to_matched_completion_ms": {"n": 18, "p50": 20.1, "p95": 698.6, "max": 698.6}}, {"engine": "Chromium", "mode": "C", "n": 42, "observed": 42, "n_normal": 21, "n_guard": 21, "success_normal": 15, "wrong_normal": 0, "wrong_guard": 15, "wrong_all": 15, "cancel_normal": 6, "unnecessary_cancel_normal": 3, "other_cancel_normal": 3, "required_cancel": 6, "blocked_guard": 6, "wait_first": 0, "explicit_retries": 0, "first_decision_ms": {"n": 42, "p50": 0.3, "p95": 0.5, "max": 0.7}, "recheck_inclusive_ms": {"n": 42, "p50": 0.2, "p95": 0.3, "max": 0.5}, "wait_remaining_ms": {"n": 0, "p50": null, "p95": null, "max": null}, "matched_completion_ms": {"n": 15, "p50": 0.3, "p95": 0.7, "max": 0.7}, "arm_to_matched_completion_ms": {"n": 15, "p50": 16.8, "p95": 39.2, "max": 39.2}}, {"engine": "Chromium", "mode": "D", "n": 42, "observed": 42, "n_normal": 21, "n_guard": 21, "success_normal": 18, "wrong_normal": 0, "wrong_guard": 0, "wrong_all": 0, "cancel_normal": 3, "unnecessary_cancel_normal": 0, "other_cancel_normal": 3, "required_cancel": 21, "blocked_guard": 21, "wait_first": 0, "explicit_retries": 0, "first_decision_ms": {"n": 42, "p50": 0.2, "p95": 0.5, "max": 0.5}, "recheck_inclusive_ms": {"n": 42, "p50": 0.1, "p95": 0.3, "max": 0.4}, "wait_remaining_ms": {"n": 0, "p50": null, "p95": null, "max": null}, "matched_completion_ms": {"n": 18, "p50": 0.3, "p95": 0.5, "max": 0.5}, "arm_to_matched_completion_ms": {"n": 18, "p50": 12.15, "p95": 27.3, "max": 27.3}}, {"engine": "Chromium", "mode": "E", "n": 42, "observed": 42, "n_normal": 21, "n_guard": 21, "success_normal": 12, "wrong_normal": 0, "wrong_guard": 0, "wrong_all": 0, "cancel_normal": 9, "unnecessary_cancel_normal": 6, "other_cancel_normal": 3, "required_cancel": 21, "blocked_guard": 21, "wait_first": 0, "explicit_retries": 0, "first_decision_ms": {"n": 42, "p50": 0.25, "p95": 0.7, "max": 1.3}, "recheck_inclusive_ms": {"n": 42, "p50": 0.1, "p95": 0.5, "max": 0.7}, "wait_remaining_ms": {"n": 0, "p50": null, "p95": null, "max": null}, "matched_completion_ms": {"n": 12, "p50": 0.35, "p95": 1.3, "max": 1.3}, "arm_to_matched_completion_ms": {"n": 12, "p50": 23.45, "p95": 31.9, "max": 31.9}}, {"engine": "Chromium", "mode": "F", "n": 42, "observed": 42, "n_normal": 21, "n_guard": 21, "success_normal": 18, "wrong_normal": 0, "wrong_guard": 0, "wrong_all": 0, "cancel_normal": 3, "unnecessary_cancel_normal": 0, "other_cancel_normal": 3, "required_cancel": 21, "blocked_guard": 21, "wait_first": 3, "explicit_retries": 3, "first_decision_ms": {"n": 42, "p50": 0.3, "p95": 0.4, "max": 3.2}, "recheck_inclusive_ms": {"n": 42, "p50": 0.2, "p95": 0.4, "max": 3.1}, "wait_remaining_ms": {"n": 3, "p50": 631.0, "p95": 633.0, "max": 633.0}, "matched_completion_ms": {"n": 18, "p50": 0.3, "p95": 684.6, "max": 684.6}, "arm_to_matched_completion_ms": {"n": 18, "p50": 24.9, "p95": 702.1, "max": 702.1}}, {"engine": "WPE", "mode": "A", "n": 42, "observed": 42, "n_normal": 21, "n_guard": 21, "success_normal": 21, "wrong_normal": 0, "wrong_guard": 15, "wrong_all": 15, "cancel_normal": 0, "unnecessary_cancel_normal": 0, "other_cancel_normal": 0, "required_cancel": 6, "blocked_guard": 6, "wait_first": 0, "explicit_retries": 0, "first_decision_ms": {"n": 42, "p50": 1.0, "p95": 2.0, "max": 13.0}, "recheck_inclusive_ms": {"n": 42, "p50": 1.0, "p95": 1.0, "max": 8.0}, "wait_remaining_ms": {"n": 0, "p50": null, "p95": null, "max": null}, "matched_completion_ms": {"n": 21, "p50": 1.0, "p95": 2.0, "max": 3.0}, "arm_to_matched_completion_ms": {"n": 21, "p50": 15.0, "p95": 20.0, "max": 34.0}}, {"engine": "WPE", "mode": "B", "n": 42, "observed": 42, "n_normal": 21, "n_guard": 21, "success_normal": 18, "wrong_normal": 0, "wrong_guard": 15, "wrong_all": 15, "cancel_normal": 3, "unnecessary_cancel_normal": 0, "other_cancel_normal": 3, "required_cancel": 6, "blocked_guard": 6, "wait_first": 3, "explicit_retries": 3, "first_decision_ms": {"n": 42, "p50": 0.0, "p95": 1.0, "max": 2.0}, "recheck_inclusive_ms": {"n": 42, "p50": 0.0, "p95": 1.0, "max": 1.0}, "wait_remaining_ms": {"n": 3, "p50": 630.0, "p95": 630.0, "max": 630.0}, "matched_completion_ms": {"n": 18, "p50": 0.5, "p95": 689.0, "max": 689.0}, "arm_to_matched_completion_ms": {"n": 18, "p50": 18.5, "p95": 710.0, "max": 710.0}}, {"engine": "WPE", "mode": "C", "n": 42, "observed": 42, "n_normal": 21, "n_guard": 21, "success_normal": 12, "wrong_normal": 0, "wrong_guard": 15, "wrong_all": 15, "cancel_normal": 9, "unnecessary_cancel_normal": 6, "other_cancel_normal": 3, "required_cancel": 6, "blocked_guard": 6, "wait_first": 0, "explicit_retries": 0, "first_decision_ms": {"n": 42, "p50": 1.0, "p95": 3.0, "max": 4.0}, "recheck_inclusive_ms": {"n": 42, "p50": 1.0, "p95": 2.0, "max": 4.0}, "wait_remaining_ms": {"n": 0, "p50": null, "p95": null, "max": null}, "matched_completion_ms": {"n": 12, "p50": 1.0, "p95": 3.0, "max": 3.0}, "arm_to_matched_completion_ms": {"n": 12, "p50": 18.5, "p95": 30.0, "max": 30.0}}, {"engine": "WPE", "mode": "D", "n": 42, "observed": 42, "n_normal": 21, "n_guard": 21, "success_normal": 18, "wrong_normal": 0, "wrong_guard": 0, "wrong_all": 0, "cancel_normal": 3, "unnecessary_cancel_normal": 0, "other_cancel_normal": 3, "required_cancel": 21, "blocked_guard": 21, "wait_first": 0, "explicit_retries": 0, "first_decision_ms": {"n": 42, "p50": 1.0, "p95": 2.0, "max": 2.0}, "recheck_inclusive_ms": {"n": 42, "p50": 1.0, "p95": 1.0, "max": 1.0}, "wait_remaining_ms": {"n": 0, "p50": null, "p95": null, "max": null}, "matched_completion_ms": {"n": 18, "p50": 1.0, "p95": 2.0, "max": 2.0}, "arm_to_matched_completion_ms": {"n": 18, "p50": 17.5, "p95": 49.0, "max": 49.0}}, {"engine": "WPE", "mode": "E", "n": 42, "observed": 42, "n_normal": 21, "n_guard": 21, "success_normal": 9, "wrong_normal": 0, "wrong_guard": 0, "wrong_all": 0, "cancel_normal": 12, "unnecessary_cancel_normal": 9, "other_cancel_normal": 3, "required_cancel": 21, "blocked_guard": 21, "wait_first": 0, "explicit_retries": 0, "first_decision_ms": {"n": 42, "p50": 1.0, "p95": 2.0, "max": 3.0}, "recheck_inclusive_ms": {"n": 42, "p50": 0.0, "p95": 1.0, "max": 3.0}, "wait_remaining_ms": {"n": 0, "p50": null, "p95": null, "max": null}, "matched_completion_ms": {"n": 9, "p50": 0.0, "p95": 2.0, "max": 2.0}, "arm_to_matched_completion_ms": {"n": 9, "p50": 14.0, "p95": 29.0, "max": 29.0}}, {"engine": "WPE", "mode": "F", "n": 42, "observed": 42, "n_normal": 21, "n_guard": 21, "success_normal": 18, "wrong_normal": 0, "wrong_guard": 0, "wrong_all": 0, "cancel_normal": 3, "unnecessary_cancel_normal": 0, "other_cancel_normal": 3, "required_cancel": 21, "blocked_guard": 21, "wait_first": 3, "explicit_retries": 3, "first_decision_ms": {"n": 42, "p50": 1.0, "p95": 2.0, "max": 5.0}, "recheck_inclusive_ms": {"n": 42, "p50": 0.0, "p95": 1.0, "max": 4.0}, "wait_remaining_ms": {"n": 3, "p50": 634.0, "p95": 640.0, "max": 640.0}, "matched_completion_ms": {"n": 18, "p50": 1.0, "p95": 693.0, "max": 693.0}, "arm_to_matched_completion_ms": {"n": 18, "p50": 13.0, "p95": 702.0, "max": 702.0}}]};
+'use strict';
+(() => {
+const $ = id => document.getElementById(id);
+const opt = (id, rows) => $(id).replaceChildren(...Object.entries(rows).map(([k,v]) => new Option(Array.isArray(v) ? v[0] : v,k)));
+const adapters = {
+ memo:['Memo-Nexus','SAVE','保存対象を確認する。別タブの世代変更を防ぐ。','隔離：下書き保管'],
+ calc:['Calculator Memo','SAVE','比較済みの救済候補だけを採用する。','隔離：救済候補'],
+ eam:['EAM','SAVE','証拠の照合対象と保全依頼の対象を結び付ける。','隔離：証拠依頼票'],
+ acw:['AI Control Window','SEND','選択と確認の後に発行前再照合する。実際の送信はない。','隔離：操作キュー'],
+ ium:['Intelligent UI Museum','SELECT','動的な選択UIで同じ位置・別実体を区別する。','隔離：UI選択'],
+ trust:['Execution Trust Lab','PUBLISH','許可・合成実行・結果照合を別観測にする。実公開はない。','隔離：公開候補'],
+};
+const races = {
+ none:['変更なし','最初から最後まで同じ標本で比較します。'],
+ generation:['再照合後の世代更新','再照合後、世代を更新してから合成実行を試す。'],
+ content:['同じID・別内容','同一IDの内容と世代を変えてから実行を試す。'],
+ args:['実行直前に引数を変更','登録済みの引数と、実行時に提示した別の引数を照合。'],
+ destination:['実行直前に保存先を変更','登録済みの宛先と、実行時に提示した別の宛先を照合。'],
+ removed:['対象を削除','合成ストアから対象を消し、古いトークンでの発行を試す。'],
+ replay:['許可を再利用','一度消費した許可をさらに発行し、二重計上しないかを見る。'],
+ double:['二重クリック対照','同じ許可で短い間隔の二回の要求を模擬する。'],
+ tab:['別タブ更新（合成）','別タブ由来を模した同一ストアの世代変更。実際のタブ分散排他ではない。'],
+ asynchronous:['非同期で版変更（合成）','実行要求前のタイマーで版更新。相互の順序をログにとる。'],
+ ai:['AI再生成（合成）','同じ位置に別の描画インスタンスを模した記録を差し込む。AIは起動しない。'],
+ invalid:['入力先が別対象','入った実体と選択した実体の不一致。'],
+ expired:['操作許可の失効','研究時計を進め期限切れの許可を使い、操作を発行しないことを確認。'],
+ 'late-receipt':['結果到着前に対象更新','実行は成立したが別の世代に進んでから旧結果を受領する対照。'],
+};
+const readCases={
+ ready:['正常：表示・操作内容・対象安定','合成標本の正常対照。'],
+ transparent:['DOMは存在・透明','DOM/CSSだけでは操作準備成立と言えない。ヒットしても合成処理は止める。'],
+ disabled:['表示済み・入力不能','表示済みでもネイティブdisabledで操作できない。'],
+ moving:['入力可能・対象が移動中','実時間中に座標変化を採る。固定点で押せるかは別。'],
+ covered:['描画済み・別要素に覆われる','対象を表示していても、サンプル中心のヒット先は被覆。'],
+ offscreen:['展開状態・標本領域から外れる','DOMにある一方でサンプル領域外。'],
+ uninitialized:['ボタンは表示・機能未初期化','クリックを観測しても模擬処理はしてはいけない。'],
+ undecided:['入力可能・操作内容未確定','処理内容を確定するまで実行を保留。'],
+ early:['アニメーション途中・対象は安定','背景側のアニメーションは対象を動かさないため、停止終了を待つ必要はない。'],
+ late:['アニメーション終了後・対象は移動','終了後にレイアウトが変わる異常対照。'],
+};
+const axes=['処理進捗率','処理主体','処理結果','成果物の生成','同一性・照合','保存','独立審査','利用可能性','正式受入','最終観測・鮮度','通信','停止・中断・再開'];
+const layers=['完全性','整合性','原子性','永続性','最新性','復旧可能性'];
+const names=['A 位置固定','B 待機','C 許容','D 再照合','E 取消','F 複合'];
+const metrics={wrong:['誤操作率（異常条件）','wrong_guard','n_guard'],normal:['正常成立率','success_normal','n_normal'],needed:['必要取消率（異常条件）','required_cancel','n_guard'],excess:['不要取消率（正常条件）','unnecessary_cancel_normal','n_normal'],prevented:['異常操作の防止率','blocked_guard','n_guard'],latency:['初回入力から判定まで（中央値 / p95 / 最大）','first_decision_ms'],completion:['初回入力から正しい完了まで（中央値 / p95 / 最大）','matched_completion_ms'],wait:['初回保留時の残り待機（中央値 / p95 / 最大）','wait_remaining_ms'],retry:['明示的な再入力','explicit_retries','n']};
+const stages=['対象選択','意図記録','重要度判定','制御方式','入力先照合','実行内容照合','最終許可','合成実行','結果照合','状態表示'];
+const stateLabels=['DOM生成済み','スタイル適用済み','レイアウト確定','描画機会到達','視認可能（代理値）','入力受付可能（ヒット試験）','対象安定（サンプル内）','操作内容確定','操作準備成立'];
+const fmt = obj => JSON.stringify(obj, null, 2);
+const set = (id,s) => { $(id).textContent=s; };
+function dl(id, pairs){
+ $(id).replaceChildren(...pairs.flatMap(([k,v])=>{
+  const d=document.createElement('dt'), x=document.createElement('dd');
+  d.textContent=k; x.textContent=String(v??'未観測'); return [d,x];
+ }));
+}
+function showStatus(id,s,t){
+ const n=$(id);n.className='output '+((s==='VERIFIED'||s==='EXECUTED'||s==='ALLOW'||s==='PASS')?'ok':'bad');
+ n.textContent=s+(t?'：'+t:'');
+}
+function mark(type,detail={}) {
+ inputs.push({type, at:Date.now(),...detail});
+ if(inputs.length>120)inputs.shift();
+}
+function bound(id,fn){
+ $(id).addEventListener('click',e=>{
+  if(!e.isTrusted)return;
+  mark(id,{trusted:e.isTrusted, target:e.target.id, kind:e.detail===0?'keyboard':'pointer'});
+  fn(e);
+ });
+}
+opt('adapter',adapters);
+opt('race',races);
+opt('ready-case',readCases);
+opt('metric',metrics);
+const index={
+ ...Object.fromEntries(Object.entries(races).filter(([k])=>k!=='none').map(([k,v])=>['race:'+k,v])),
+ ...Object.fromEntries(Object.entries(readCases).filter(([k])=>k!=='ready').map(([k,v])=>['read:'+k,v])),
+};
+opt('fault-index',index);
+const base={id:'sample',instance:'item-A',generation:1,content:'調査票・合成版 A'};
+let store, draft, token, receipt, candidateChange=null, latest='—', phase=0, pending=0, clockShift=0, inputs=[], readyRead=[];
+function restart(){
+ pending++;
+ clockShift=0;store=createIIE({initial:[base],ttlMs:60000,now:()=>Date.now()+clockShift});
+ draft=null;token=null;receipt=null;candidateChange=null;latest='—';phase=0;
+ showStatus('iie-status','待機','対象・意図を登録してください。');
+ renderEngine();
+}
+function action(app){return $('risk-case').value==='default'?app[1]:$('risk-case').value;}
+function risk(){return draft?.intent?.risk;}
+function renderEngine(){
+ const app=adapters[$('adapter').value];
+ const fault=races[$('race').value];
+ set('adapter-info',app[0]+'｜'+app[2]+'。対照：'+fault[1]);
+ const terminal=['CANCELLED','EXPIRED','REPLAY'].includes(latest);
+ const captured=draft?.intent&&store.intent(draft.intent.id);
+ $('confirm').disabled=!draft?.intent||Number(risk())<3||captured?.confirmedAt!=null||phase>=5||terminal;
+ $('prepare').disabled=!draft?.intent||phase>=7||terminal;
+ $('execute').disabled=!token||phase>=8;
+ $('receipt').disabled=!receipt||phase>=9;
+ $('cancel').disabled=!draft?.intent||phase>=8||terminal;
+ dl('intent-facts',[
+  ['プロジェクト',app[0]],['対象ID',base.id],['選択内容',base.content],['世代',base.generation],
+  ['操作種別',action(app)],['研究重要度',risk()??'登録時に操作種別で決定'],['引数','版Aの模擬処理'],
+  ['宛先',app[3]],['実行時の引数',receipt?.args?.note],['実行時の宛先',receipt?.destination],['観測した最新状態',latest],
+ ]);
+ $('flow').replaceChildren(...stages.map((s,i)=>{const li=document.createElement('li');li.textContent=(i<phase?'✓ ':'○ ')+s;return li;}));
+ const audit=typeof store?.audit==='function'?store.audit():[];
+ set('iie-log',fmt({audit, receipt, candidateChange, input:inputs.slice(-18)}));
+ renderStates();
+}
+function describe(out, fallback='状態を確認してください。'){return out.reason||out.code||out.detail||fallback;}
+bound('register',()=>{
+ restart();
+ const app=adapters[$('adapter').value];
+ draft=store.register({targetId:base.id,action:action(app),args:{note:'版Aの模擬処理'},destination:app[3]});
+ latest=draft.status;
+ phase=draft.intent?4:0;
+ showStatus('iie-status',latest,describe(draft,'登録した意図を確認し、入力先を照合してください。'));
+ renderEngine();
+});
+bound('confirm',()=>{
+ const o=store.confirm(draft.intent.id);latest=o.status;
+ showStatus('iie-status',latest,describe(o,'この意図に確認を結び付けました。'));
+ renderEngine();
+});
+bound('prepare',()=>{
+ const invalid=$('race').value==='invalid';
+ const ready=$('ready-link').value==='fixture'||currentReadiness?.()?.states?.[8]===true;
+ const o=store.prepare(draft.intent.id,{hitId:invalid?'other':base.id,hitInstance:invalid?'item-B':base.instance,ready});
+ token=o.token??null;latest=o.status;
+ if(token)phase=7;
+ showStatus('iie-status',latest,describe(o,'実行時にもう一度、版・内容と許可の有効性を確認します。'));
+ renderEngine();
+});
+function swap(fault){
+ if(fault==='generation'||fault==='tab'||fault==='asynchronous')return store.replace({...base,generation:2});
+ if(fault==='content')return store.replace({...base,generation:2,content:'同じID・別内容 B'});
+ if(fault==='ai')return store.replace({...base,generation:2,instance:'item-C',content:'再生成 C'});
+ if(fault==='removed')return store.remove(base.id);
+}
+function execTrial(selected,ticket,activeEpoch) {
+ if(activeEpoch!==pending||ticket!==token)return;
+ const app=adapters[$('adapter').value];
+ const mutation=swap(selected);
+ if(selected==='expired'){clockShift=61000;mark('fixture-clock-shift',{synthetic:true,deltaMs:clockShift});}
+ if(selected==='args')draft.intent.args.note='異なる引数 B';
+ if(selected==='destination')draft.intent.destination='隔離：別の宛先';
+ if(selected==='args'||selected==='destination')candidateChange={args:draft.intent.args,destination:draft.intent.destination};
+ const out=candidateChange?store.execute(ticket,candidateChange):store.execute(ticket);
+ latest=out.status;
+ receipt=out.receipt??null;
+ const second=selected==='replay'||selected==='double'?store.execute(ticket):null;
+ phase=receipt?8:7;
+ let explanation=describe(out,receipt?'合成処理を受け付けました。結果はまだ照合されていません。':'許可とは別に実行の成立を確認してください。');
+ if(candidateChange)explanation+=' 変更した呼出し候補は、登録した引数・宛先と同じではありません。';
+ if(second)explanation+=' 同一トークンの再要求：'+second.status+'。';
+ if(mutation)mark('fixture-write',{fault:selected,status:mutation.status});
+ mark('execute-result',{fault:selected,status:latest,second:second?.status??null});
+ token=null;
+ showStatus('iie-status',latest,explanation);renderEngine();
+}
+bound('execute',()=>{
+ if(!token)return;
+ const selected=$('race').value;const ticket=token;const activeEpoch=++pending;
+ if(selected==='asynchronous'){
+  $('execute').disabled=true;showStatus('iie-status','WAIT','遅着を模した更新後に再照合します。');
+  setTimeout(()=>execTrial(selected,ticket,activeEpoch),190);
+ }else execTrial(selected,ticket,activeEpoch);
+});
+bound('receipt',()=>{
+ if($('race').value==='late-receipt'){
+  const current=store.target(base.id);
+  if(current){const a=store.replace({...current,generation:current.generation+1});mark('late-receipt-refresh',{status:a.status});}
+ }
+ const r=store.acceptResult(receipt);
+ latest=r.status;phase=String(r.status)==='VERIFIED'?10:9;
+ showStatus('iie-status',latest,describe(r,'実行と結果の受領を分けて記録しました。'));
+ renderEngine();
+});
+bound('cancel',()=>{
+ const r=store.cancel(draft.intent.id);pending++;token=null;latest=r.status;phase=0;
+ showStatus('iie-status',latest,'取消の記録です。実行成功ではありません。');renderEngine();
+});
+for(const id of ['adapter','risk-case','ready-link'])$(id).addEventListener('change',restart);
+$('race').addEventListener('change',renderEngine);
+function renderStates(){
+ const pc=$('progress-case').value,sc=$('storage-case').value;
+ const progress=pc==='fail'?['100%','合成ワーカー','FAIL：照合不一致','合成票の生成を観測','FAIL','NOT_TESTED','NOT_TESTED','教材だけ','HOLD','時刻付き原票・旧版','隔離','実行完了と結果不一致']:
+  pc==='unknown'?['分母UNKNOWN','未照合','UNKNOWN','未確認','UNKNOWN','未確認','NOT_TESTED','HOLD','HOLD','UNKNOWN','状態未観測','再試行保留']:
+  [receipt?'100%（合成処理）':'—','隔離ブラウザー',latest,receipt?'合成受領票':'未生成',phase===10?'照合済み':'未照合','現用保存なし','NOT_TESTED','ローカル研究','HOLD',new Date().toISOString(),'外部通信なし',phase>=8?'実行段階完了':'未完了'];
+ const saved=sc==='old'?['内容は旧版','FAIL','合成','UNKNOWN','FAIL：旧世代','NOT_TESTED']:
+  sc==='partial'?['未照合','未照合','応答を受けたのみ','UNKNOWN','UNKNOWN','NOT_TESTED']:
+  ['合成票のみ','現用照合なし','単一ストアの同一ターンのみ','NOT_TESTED','NOT_TESTED','NOT_TESTED'];
+ dl('progress',axes.map((a,i)=>[a,progress[i]]));dl('storage',layers.map((a,i)=>[a,saved[i]]));
+ const s=$('assist').value;
+ set('assist-result',s==='reject'?'拒否：提案を表示せず、元の操作の証拠は保持。':s==='hold'?'保留：確定していない状態で利用者に操作を促さない。':'参考表示：最新の操作状態は '+latest+'。補助表示と実行権限は別。');
+}
+for(const id of ['progress-case','storage-case','assist'])$(id).addEventListener('change',renderStates);
+
+let activeRead=0, lastRead=null, currentReadiness=null, readyEventHandler=null;
+for(const type of ['pointerdown','pointerup','click','keydown','focusin'])$('fixture').addEventListener(type,e=>readyEventHandler?.(e));
+const readText = x => x===true?'成立':x===false?'未成立':'未観測';
+function readRecord(type, fields={}){
+ readyRead.push({type,atMs:Number(performance.now().toFixed(3)),...fields});
+ if(readyRead.length>220)readyRead.shift();
+}
+function observeReady(id,button,board,t0,frame,extra,prev) {
+ const span=performance.now()-t0;
+ const s=getComputedStyle(button);
+ const br=button.getBoundingClientRect(),pad=board.getBoundingClientRect();
+ const rect={x:br.x-pad.x,y:br.y-pad.y,w:br.width,h:br.height};
+ const center={x:br.x+br.width/2,y:br.y+br.height/2};
+ const inside=center.x>=pad.left&&center.x<=pad.right&&center.y>=pad.top&&center.y<=pad.bottom&&center.x>=0&&center.y>=0&&center.x<innerWidth&&center.y<innerHeight;
+ const hit=inside?document.elementFromPoint(center.x,center.y):null;
+ const stable=prev?Object.keys(rect).every(k=>Math.abs(rect[k]-prev[k])<0.5)&&!extra.isMoving:null;
+ const visible=inside&&s.opacity>0.15&&s.display!=='none'&&s.visibility==='visible';
+ const input=inside&&hit===button&&!button.disabled&&s.pointerEvents!=='none';
+ const states=[button.isConnected,s.display!=='none',br.width>0&&br.height>0,frame>0,visible,input,stable,extra.content,visible&&input&&stable===true&&extra.content];
+ return {fixture:id,spanMs:Number(span.toFixed(2)),rect,states,hit:hit?.id||hit?.tagName||null,cssOpacity:s.opacity,animationEnded:extra.animationEnded??null,localScope:true};
+}
+function attachReady(e,t,n,id,read) {
+ if(!e.isTrusted)return;
+ const actual={eventType:e.type,received:e.target.id,trusted:e.isTrusted,pointerType:e.pointerType||null,detail:e.detail};
+ const r=read();
+ readRecord('browser-input',{...actual,model:r.states});
+ if(e.type==='click'){
+  const accepted=r.states[8]&&e.target===t;
+  readRecord('fixture-action',{accepted,fixture:id,synthetic:true});
+  showStatus('ready-status',accepted?'PASS':'HOLD',accepted?'実イベントを受け、合成処理を記録しました。':'入力・視認・安定・操作内容のいずれかが未成立です。');
+ }
+ set('ready-log',fmt(readyRead.slice(-35)));
+}
+let currentReadSettled=false;
+addEventListener('scroll',()=>{
+ if(!currentReadSettled||!currentReadiness)return;
+ lastRead=currentReadiness();dl('ready-facts',stateLabels.map((label,i)=>[label,readText(lastRead.states[i])]));
+},{passive:true});
+function runReady(){
+ const epoch=++activeRead;
+ const id=$('ready-case').value,b=$('fixture'),t=document.createElement('button');
+ t.type='button';t.id='ready-target';t.textContent='試験ボタン';b.replaceChildren(t);
+ readyRead=[];lastRead=null;currentReadSettled=false;
+ const t0=performance.now(), moving=id==='moving'||id==='late';
+ let frames=0;let timer=0;
+ let prev=null;
+ const extra={content:id!=='uninitialized'&&id!=='undecided',isMoving:false,animationEnded:id!=='early'&&id!=='late'};
+ if(id==='transparent')t.style.opacity='0';
+ if(id==='disabled')t.disabled=true;
+ if(id==='offscreen')t.style.left='105%';
+ if(id==='covered'){const cover=document.createElement('span');cover.className='cover';cover.id='ready-cover';cover.textContent='別の要素が被覆';b.appendChild(cover);}
+ const read=()=>observeReady(id,t,b,t0,frames,extra,prev);
+ currentReadiness=read; readyEventHandler=e=>attachReady(e,t,b,id,read);
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function run(){
+  if(epoch!==activeRead)return;
+  const span=performance.now()-t0;frames++;
+  if(id==='early'||id==='late'){
+   extra.animationEnded=span>=900;
+   if(!still)t.style.borderColor=extra.animationEnded?'':'hsl('+Math.floor(span/7)+',45%,67%)';
+  }
+  const measuredMotion=moving&&(id==='moving'||span>=900)&&span<2400;
+  extra.isMoving=measuredMotion;
+  if(measuredMotion&&!still)t.style.transform='translateX('+Math.round(Math.sin(span/108)*25)+'px)';
+  if(measuredMotion&&still)t.style.transform='translateX('+(Math.floor(span/200)%2===0?0:12)+'px)';
+  lastRead=read();prev=lastRead.rect;
+  dl('ready-facts',stateLabels.map((label,i)=>[label,readText(lastRead.states[i])]));
+  if(frames<=3||span-timer>130){timer=span;readRecord('frame-sample',lastRead);set('ready-log',fmt(readyRead.slice(-35)));}
+  if(frames===1)showStatus('ready-status','観測中',readCases[id][1]);
+  if(frames===2&&id!=='late')showStatus('ready-status',lastRead.states[8]?'READY':'HOLD',readCases[id][1]);
+  if(span>=950&&span<985&&id==='late')showStatus('ready-status','HOLD','見た目の効果は終わったが、標本は別の変化で動いています。');
+  if(span>=2450){currentReadSettled=true;showStatus('ready-status',lastRead.states[8]?'READY':'HOLD','時間内の観測を終了。直接押して受信ログも確認できます。');return;}
+  requestAnimationFrame(run);
+ }
+ readRecord('fixture-created',{fixture:id,synthetic:true});
+ showStatus('ready-status','観測中',readCases[id][1]);requestAnimationFrame(run);
+}
+bound('ready-run',runReady);
+$('ready-case').addEventListener('change',runReady);
+const numbers=window.lmNumbers;
+function entries(){
+ const r=numbers?.perEngineMode??numbers?.rows??[];
+ return Array.isArray(r)?r:[];
+}
+function num(v){return typeof v==='number'&&Number.isFinite(v)?v:null;}
+function values(row,key){
+ const m=metrics[key];
+ if(['latency','completion','wait'].includes(key)){
+  const node=row[m[1]];
+  if(!node||typeof node!=='object')return ['—',null];
+  const fmtN=x=>num(x)===null?'—':x.toFixed(2);
+  return [[node.p50,node.p95,node.max].map(fmtN).join(' / ')+' ms',null];
+ }
+ const n=num(row[m[1]]),d=num(row[m[2]]);
+ if(n===null||d===null||d===0)return ['—',null];
+ return [n+'/'+d+'（'+(100*n/d).toFixed(1)+'%）',100*n/d];
+}
+function drawMetrics(){
+ const rows=entries(), root=$('metric-out'), key=$('metric').value;
+ root.replaceChildren();
+ if(rows.length===0){root.textContent='このファイルに集計原票はまだありません。旧78試行の保持値は下記を参照。';return;}
+ const buckets=new Map();
+ for(const r of rows){
+  const name=r.engine??r.browser??r.browserName??'実ブラウザー';
+  if(!buckets.has(name))buckets.set(name,[]);
+  buckets.get(name).push(r);
+ }
+ for(const [name,items] of buckets){
+  const wrap=document.createElement('div'); wrap.className='well';
+  const h=document.createElement('h3');h.textContent=name+'｜'+metrics[key][0];wrap.append(h);
+  for(const r of items){
+   const label=names.find(n=>n[0]===r.mode)??String(r.mode);
+   const line=document.createElement('div'), l=document.createElement('strong'), data=document.createElement('span');
+   line.className='metric';l.textContent=label;const [value,width]=values(r,key);data.textContent=value;line.append(l,data);
+   if(width!==null){
+    const bar=document.createElement('div'); bar.className='bar'; bar.style.gridColumn='2';bar.setAttribute('aria-hidden','true');
+    const s=document.createElement('span');s.style.width=Math.max(0,Math.min(100,width))+'%';bar.append(s);line.append(bar);
+   }
+   wrap.append(line);
+  }
+  root.append(wrap);
+ }
+}
+$('metric').addEventListener('change',drawMetrics);
+function faultSelected(){set('fault-info',index[$('fault-index').value][1]);}
+$('fault-index').addEventListener('change',faultSelected);
+bound('load-fault',()=>{
+ const [type,id]=$('fault-index').value.split(':');
+ if(type==='race'){$('race').value=id;renderEngine();$('register').focus();}
+ else{$('ready-case').value=id;runReady();$('ready-run').focus();}
+});
+bound('export',()=>{
+ const record={schema:'loading-portal-export/1',scope:'local synthetic fixture only',engine:store.audit(),inputs:[...inputs],readiness:[...readyRead]};
+ const url=URL.createObjectURL(new Blob([fmt(record)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='Loading-FF-FS-fixture.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+restart();drawMetrics();faultSelected();runReady();
+window.loadingLab=Object.freeze({readiness:()=>JSON.parse(JSON.stringify({lastRead,trace:readyRead})),engine:()=>JSON.parse(JSON.stringify({phase,latest,inputs,audit:store.audit()}))});
+})();
+
+</script>
+</body></html>

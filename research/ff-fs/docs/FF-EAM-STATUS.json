@@ -1,0 +1,99 @@
+{
+  "schema": "loading-eam-handoff-status/2",
+  "requestId": "LM-ER44-20261214",
+  "requestIdIsEvidenceId": false,
+  "repository": "tetsujisugimori-coder/Loading-museum",
+  "submitted": "https://github.com/tetsujisugimori-coder/git-preservation-gate/issues/46#issuecomment-7698777881",
+  "submittedBodyReadback": "EXACT",
+  "requestState": "SUBMITTED",
+  "recipientAcknowledgement": "UNKNOWN",
+  "liveEamWriteCount": 0,
+  "reportedExpectedCount": 44,
+  "individualManifestStatus": "NOT_OBTAINED",
+  "individuallyIdentifiedCount": 0,
+  "individualItems": [],
+  "sourceClaims": [
+    {
+      "kind": "workflow attempt raw ZIP",
+      "reportedCount": 37
+    },
+    {
+      "kind": "Artifact",
+      "reportedCount": 6
+    }
+  ],
+  "claimSource": "https://github.com/tetsujisugimori-coder/git-preservation-gate/issues/46#issuecomment-7672570594",
+  "claimNote": "旧工程の集計。44件の個別台帳ではなく、差分1件の帰属は不明。",
+  "separateCandidate": {
+    "run": 49111451601,
+    "attempt": 1,
+    "job": 151071940638,
+    "kind": "GitHub workflow original aggregate ZIP",
+    "knownRelationToReported44": "UNKNOWN",
+    "historicallyReportedSize": 37100,
+    "historicallyReportedSha256": "e150a4c74dd95c6a59478d4dc12f47114e298bf97cd9ccb46c312914bf0347d2",
+    "currentBytes": "NOT_OBTAINED",
+    "currentConfidentialityClass": "UNKNOWN",
+    "currentSourceExpiry": "UNKNOWN",
+    "currentCRC": "UNKNOWN",
+    "source": "https://github.com/tetsujisugimori-coder/Loading-museum/issues/107#issuecomment-7672733622"
+  },
+  "environmentQueue": {
+    "local": "WAITING_LOCAL: GalleriaにてDN–ECの原物と個別台帳を読取確認",
+    "cloud": "HOLD: 認証済みGitHub原ZIP経路または一致する既存原物、分類、対象認定の確認",
+    "owner": "NOT_TESTED: 物理iPhone実測は独立ゲート。現時点でサインイン再要求なし"
+  },
+  "newFormalCount": 0,
+  "priorFormal": {
+    "count": 3,
+    "keepUnchanged": true,
+    "liveListingRestored": 0,
+    "restoration": "HOLD",
+    "certification": "Drive #001 (existing reviewed scope only)",
+    "retentionThrough": "2027-12-31",
+    "matchedAllBytesByStage26": 3,
+    "crcByStage26": 60,
+    "existingReceipt": "https://github.com/tetsujisugimori-coder/Loading-museum/issues/100#issuecomment-7652560728",
+    "subsequentReadback": "https://github.com/tetsujisugimori-coder/git-preservation-gate/pull/75#issuecomment-7697176582",
+    "doNotSubstitute": "Run 48236119348 Library-origin 31-member ZIP is not the later 4-member GitHub ZIP."
+  },
+  "operators": "元の取得記録担当 → 移送担当 → 保存先受領担当 → 独立した再取得・照合担当",
+  "rowTemplateFields": [
+    "evidenceId",
+    "repo",
+    "pr",
+    "run",
+    "attempt",
+    "job",
+    "artifactId",
+    "kind",
+    "origin",
+    "acquiredAt",
+    "acquiredBy",
+    "acquiredEnvironment",
+    "staging",
+    "accessibleFrom",
+    "size",
+    "sha256",
+    "crc",
+    "sourceExpiry",
+    "certifiedDestination",
+    "transferBy",
+    "receivedBy",
+    "independentBy",
+    "receipt",
+    "state",
+    "remaining"
+  ],
+  "reviewedAt": "2026-12-14T21:50:00+09:00",
+  "schedule": {
+    "nextCheckJST": "2026-12-15 19:30",
+    "existing": true,
+    "duplicateCreated": false
+  },
+  "registerStatus": "HOLD_NO_ORIGINAL",
+  "conditionChange": "No new eligible environment or authenticated delivery route observed; do not retry the blocked route without a change.",
+  "receipt": null,
+  "certifiedCapacity": "UNKNOWN_NOT_ASSUMED_FOR_UNCLASSIFIED_44",
+  "design": "A receipt remains absent until received and independently verified eligible bytes arrive."
+}
