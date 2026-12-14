@@ -1,0 +1,8 @@
+Chromium 158.0.8127.0 SHA: 109f505d8fde043247901dbd1f5503b0468f4d6e2717dae0966d1fe29c26c7e8
+Traceback (most recent call last):
+  File "/tmp/acw3/src/browser.test.py", line 61, in <module>
+    ok(first!=q('#formulaHost path').first.get_attribute('d'),'formula parameter changes actual path')
+  File "/tmp/acw3/src/browser.test.py", line 9, in ok
+    assert condition, label
+           ^^^^^^^^^
+AssertionError: formula parameter changes actual path
