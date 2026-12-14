@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>AI Control Window | 光学・観測室</title><style>/*ACW-CSS*/</style></head>
+<body>
+<header class="acw-heading"><div><p class="acw-brand">LOADING MUSEUM <span>／</span> RESEARCH 01</p><h1>AI Control Window</h1><p class="acw-kicker">拡大して読む。選んで調べる。操作は、まだしない。</p></div><aside class="acw-badge">隔離試作 <b>01</b><br><small>実AI・外部通信なし</small></aside></header>
+<main>
+<section class="acw-controls" aria-label="観測モード">
+  <div class="acw-modegrid" role="group" aria-label="モード切替">
+    <button type="button" data-acw-mode="lens"><span>01 ／ OPTICS</span>レンズ</button>
+    <button type="button" data-acw-mode="scout"><span>02 ／ SCOUT</span>スカウター</button>
+    <button type="button" data-acw-mode="help"><span>03 ／ HELP</span>ヘルプ</button>
+    <button type="button" data-acw-mode="off"><span>00 ／ NORMAL</span>通常操作</button>
+  </div>
+  <p id="acw-how" role="status"></p>
+  <div class="acw-row">
+    <label>組込み先 <select id="acw-host-kind"><option value="museum">展示ホスト（4場面）</option><option value="workbench">別構造の点検ホスト</option></select></label>
+    <button id="acw-dock-jump" type="button">小窓へ</button>
+    <button id="acw-dock-toggle" type="button" aria-controls="acw-dock" aria-expanded="true">小窓を収納</button>
+    <button id="acw-settings-toggle" type="button" aria-controls="acw-settings" aria-expanded="false">設定</button>
+  </div>
+  <div id="acw-settings" hidden>
+    <div class="acw-settingsgrid">
+      <label>テーマ<select data-pref="theme"><option value="optical">光学レンズ型</option><option value="sf">SFスカウター型</option><option value="type">大胆なタイポグラフィ型</option><option value="plain">標準ヘルプ型</option></select></label>
+      <label>小窓の位置<select data-pref="dock"><option value="right">右</option><option value="left">左</option><option value="below">下</option></select></label>
+      <label>小窓幅 <output data-read="width"></output><input type="range" data-pref="width" min="250" max="460" step="10"></label>
+      <label>背景の不透明度 <output data-read="opacity"></output><input type="range" data-pref="opacity" min="65" max="100" step="5"></label>
+      <label>演出時間 <output data-read="duration"></output><input type="range" data-pref="duration" min="0" max="900" step="50"></label>
+      <label class="acw-check"><input type="checkbox" data-pref="quiet">演出なし・即時説明</label>
+    </div>
+    <div class="acw-row"><button id="acw-save" type="button">設定を保存</button><button id="acw-load" type="button">保存から復元</button><button id="acw-reset" type="button">初期設定</button><button id="acw-copy" type="button">設定JSONを表示</button></div>
+    <p id="acw-storage" role="status">このブラウザーだけに保存します。プレビューでは保存できない場合があります。</p>
+    <details id="acw-json-wrap"><summary>JSON設定の受け渡し</summary><textarea id="acw-json" aria-label="設定JSON" rows="4"></textarea><button id="acw-import" type="button">検査して適用</button></details>
+  </div>
+</section>
+<div id="acw-layout" class="acw-layout">
+  <section class="acw-stage" aria-label="観測するコンテンツ">
+    <div id="acw-host"></div>
+  </section>
+  <aside id="acw-dock" class="acw-dock" aria-label="補助小窓">
+    <div class="acw-dockhead"><span id="acw-dock-eyebrow">SIGNAL 01</span><h2 id="acw-docktitle" tabindex="-1">光学比較</h2></div>
+    <div id="acw-lens-panel">
+      <fieldset><legend>レンズの方式（同じ内容に適用）</legend>
+        <div class="acw-presets"><button data-optics="A" type="button">A 装飾</button><button data-optics="B" type="button">B 均一</button><button data-optics="C" type="button">C 中央明瞭</button><button data-optics="D" type="button">D 自由設定</button></div>
+      </fieldset>
+      <p id="acw-optics-info" class="acw-note"></p>
+      <div class="acw-lensfields">
+         <label>倍率 <output data-read="zoom"></output><input type="range" data-pref="zoom" min="1" max="4" step=".1"></label>
+         <label>サイズ <output data-read="size"></output><input type="range" data-pref="size" min="96" max="340" step="1"></label>
+         <label>形<select data-pref="shape"><option value="circle">円</option><option value="ellipse">楕円</option><option value="rect">矩形</option></select></label>
+         <label>外周の歪み <output data-read="distortion"></output><input type="range" data-pref="distortion" min="0" max="100"></label>
+         <label>反射 <output data-read="reflection"></output><input type="range" data-pref="reflection" min="0" max="100"></label>
+         <label>縁の強さ <output data-read="rim"></output><input type="range" data-pref="rim" min="0" max="100"></label>
+         <label>影 <output data-read="shadow"></output><input type="range" data-pref="shadow" min="0" max="100"></label>
+      </div>
+      <div class="acw-row"><button id="acw-freeze" type="button" aria-pressed="false">レンズを固定</button><button id="acw-lens-focus" type="button">レンズをキーで動かす</button></div>
+      <p id="acw-optics-metrics" class="acw-note"></p>
+    </div>
+    <div id="acw-scout-panel" hidden></div>
+    <p id="acw-off-panel" hidden class="acw-note">通常操作中です。観測モードに戻すまでホストのボタンはそのまま操作できます。</p>
+  </aside>
+</div>
+<footer class="acw-foot"><details><summary>試作の範囲と戻り方</summary><p>レンズは参加ホストの許可済み表示を読むためのものです。画像・文字・表・インラインSVGの比較用。ブラウザー全体、別のサイト、動画、OSは対象外です。外周は段階的な拡大の切替で、Appleの実装を再現したものではありません。</p><p>Esc または「通常操作」で観測を抜けます。画面を閉じ込める全画面・履歴操作はありません。ChatGPT内で反応しない場合は、このファイルを「ファイル」に保存してブラウザーで開いてください。</p></details></footer>
+</main><noscript><p>JavaScriptが無効のため、操作は起動しません。HTMLを保存し、対応ブラウザーで開いてください。</p></noscript>
+<script>/*ACW-JS*/</script></body></html>
