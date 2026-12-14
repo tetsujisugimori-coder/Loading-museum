@@ -1,0 +1,12 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema","title":"ACW common help v1",
+ "type":"object","additionalProperties":false,"required":["schema","hostId","version","records"],
+ "properties":{"schema":{"const":"acw-help@1"},"hostId":{"$ref":"#/$defs/id"},"version":{"type":"string","minLength":1,"maxLength":64},"records":{"type":"array","maxItems":256,"items":{"$ref":"#/$defs/record"}}},
+ "$defs":{
+  "id":{"type":"string","pattern":"^[A-Za-z0-9][A-Za-z0-9_.:-]{0,79}$"},
+  "text":{"type":"string","minLength":1,"maxLength":500},
+  "record":{"type":"object","additionalProperties":false,"required":["id","name","purpose","how","conditions","caution","version","evidence","related","risk"],
+   "properties":{"id":{"$ref":"#/$defs/id"},"name":{"$ref":"#/$defs/text"},"purpose":{"$ref":"#/$defs/text"},"how":{"$ref":"#/$defs/text"},"conditions":{"$ref":"#/$defs/text"},"caution":{"$ref":"#/$defs/text"},"version":{"type":"string","minLength":1,"maxLength":64},"evidence":{"$ref":"#/$defs/text"},"related":{"type":"array","uniqueItems":true,"maxItems":16,"items":{"$ref":"#/$defs/id"}},"risk":{"enum":["NONE","LOW","HIGH","UNKNOWN"]}}
+  }
+ }
+}
