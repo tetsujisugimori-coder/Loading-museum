@@ -44,6 +44,8 @@ function ExhibitVisual({
 
 export default function AppleEarlyEraExhibitRoom() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isInputReady, setIsInputReady] = useState(false);
+  const panelRef = useRef<HTMLDivElement>(null);
   const [isPageVisible, setIsPageVisible] = useState(true);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -64,9 +66,55 @@ export default function AppleEarlyEraExhibitRoom() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!isOpen) return;
+
+    // Inert covers sequential focus and pointer targets. A link may have
+    // opacity 1 while its panel or another ancestor is still transparent.
+    let frame = 0;
+    let framesRemaining = 120;
+    let settled = false;
+    const checkOpeningFrame = () => {
+      const panel = panelRef.current;
+      if (!panel || panel.dataset.open !== "true" || settled) return;
+      let element: HTMLElement | null = panel;
+      for (; element; element = element.parentElement) {
+        const style = getComputedStyle(element);
+        if (Number(style.opacity) < 1 || style.visibility !== "visible" || style.display === "none") break;
+      }
+      if (!element) {
+        settled = true;
+        setIsInputReady(true);
+        return;
+      }
+      // Bound frame work if a stylesheet or another ancestor never reveals
+      // the room. Relevant CSS end/cancel events can restart the check.
+      if (framesRemaining-- > 0) frame = requestAnimationFrame(checkOpeningFrame);
+    };
+    const transitionChanged = (event: Event) => {
+      const panel = panelRef.current;
+      if (settled || !panel || !(event.target instanceof HTMLElement) || !event.target.contains(panel)) return;
+      cancelAnimationFrame(frame);
+      framesRemaining = 120;
+      frame = requestAnimationFrame(checkOpeningFrame);
+    };
+    const events = ["transitionend", "transitioncancel", "animationend", "animationcancel"];
+    for (const event of events) document.addEventListener(event, transitionChanged, true);
+    frame = requestAnimationFrame(checkOpeningFrame);
+    return () => {
+      cancelAnimationFrame(frame);
+      for (const event of events) document.removeEventListener(event, transitionChanged, true);
+    };
+  }, [isOpen]);
+
   const closeRoom = () => {
+    setIsInputReady(false);
     setIsOpen(false);
-    requestAnimationFrame(() => toggleRef.current?.focus());
+    requestAnimationFrame(() => {
+      const opener = toggleRef.current;
+      // Do not reclaim focus if the room was already reopened.
+      if (opener?.getAttribute("aria-expanded") === "false") opener.focus();
+    });
   };
 
   return (
@@ -78,7 +126,10 @@ export default function AppleEarlyEraExhibitRoom() {
         className="roomToggle"
         aria-expanded={isOpen}
         aria-controls={panelId}
-        onClick={() => setIsOpen((open) => !open)}
+        onClick={() => {
+          setIsInputReady(false);
+          setIsOpen((open) => !open);
+        }}
       >
         <span className="roomIndex">ROOM / 1976–1979</span>
         <span className="roomTitle" id="apple-early-room-title">Apple I / Apple II 展示室</span>
@@ -88,13 +139,15 @@ export default function AppleEarlyEraExhibitRoom() {
       </button>
 
       <div
+        ref={panelRef}
         id={panelId}
         className="roomPanel"
         data-open={isOpen}
+        data-input-ready={isOpen && isInputReady}
         role="region"
         aria-labelledby={toggleId}
-        aria-hidden={!isOpen}
-        inert={!isOpen}
+        aria-hidden={!isOpen || !isInputReady}
+        inert={!isOpen || !isInputReady}
       >
         <div className="roomPanelInner">
           <div className="appleEarlyRoomBody">
