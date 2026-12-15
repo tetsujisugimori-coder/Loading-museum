@@ -1,0 +1,43 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Loading Museum 第11次｜共通実機試験</title>
+<style>body{max-width:74rem;padding:1rem;margin:auto;background:#111724;color:#fff;font:1rem/1.55 system-ui}a{color:#91dafe}main{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}.card{min-width:0;overflow-wrap:anywhere;padding:1rem;border:1px solid #536785;border-radius:12px}label{display:block}input,select,textarea,button{box-sizing:border-box;font:inherit;max-width:100%;margin:.25rem .25rem .25rem 0}textarea{width:min(95%,65rem)}li{margin:.45rem 0}summary{cursor:pointer}output{display:block;color:#c0edfa}:focus-visible{outline:3px solid #ffda6c}code{overflow-wrap:anywhere}.row{margin:0 0 .65rem}.closed{margin:0 0 1rem}</style>
+<h1>Loading Museum｜共通実機試験</h1><p><a href="Loading-GH-GU-Static.html">静的報告</a> ／ <a href="Loading-GH-GU.html">発展研究の操作版</a></p>
+<main>
+<section class="card"><h2>1. 入口と固定版</h2><p>このページは実機観察票です。展示で実操作を行ってから戻って記録します。この票は展示の自動合格判定、ブラウザ・OSの自動認定、正式保全を行いません。</p>
+<ul><li><a href="https://github.com/tetsujisugimori-coder/Loading-museum/pull/121">Macintosh比較元 #121</a>・<a href="https://github.com/tetsujisugimori-coder/Loading-museum/pull/123">候補 #123</a>。下記12試行は2版×2項目×3回。同じ画面幅・入力種別で比較します。</li><li><a href="https://github.com/tetsujisugimori-coder/Loading-museum/pull/105">#105</a>・<a href="https://github.com/tetsujisugimori-coder/Loading-museum/pull/106">#106</a>・<a href="https://github.com/tetsujisugimori-coder/Loading-museum/pull/110">#110</a>・<a href="https://github.com/tetsujisugimori-coder/Loading-museum/pull/119">#119</a>：既存試験器の来歴と契約。GitHub参照は展示の起動先ではありません。</li><li><a href="https://chatgpt.com/library?file_id=libfile_fde3_f-c43893bb5e0c81919cf5cd67a41acec0_c77beca0783481919e680ade4d6310ad&amp;account_id=personal">第10次 Windows確認ZIP</a>を取得済みなら、展開先の <code>START-FT-GG-DEVICE-PC.cmd</code>（PC）または <code>START-FT-GG-DEVICE-LAN.cmd</code>（信頼できる自宅LAN内だけ）を起動。表示URL末尾に <code>FT-GG-Devices.html</code> を追加し、対象版を確認します。外部へ公開しないでください。動作環境は前回READMEを参照。</li></ul>
+<p><b>Macintosh：</b>毎回開室し直し、最初の入力だけを判定します。ドラッグは初回から点線が出て放すと窓の位置が確定、閉じるは前面窓が初回操作で閉じ背面窓に操作が戻ること。再開・取消とフォーカスの観察は備考に。</p><p><b>Apple：</b>開室直後の見えない説明リンクは反応せず、表示後は一度だけ動作し、閉室後は起点へフォーカスが戻ること。通常と動き軽減＋高速再開を分けます。高速時はいつ・何にフォーカスがあったかを記録します。</p></section>
+<form id="form" class="card"><h2>2. この試行の条件</h2>
+<label>セッション識別子 <input id="sid" maxlength="64" required></label>
+<label>環境 <select id="env"><option>未指定</option><option>Windows Edge 実機</option><option>Windows Chrome 実機</option><option>iPhone Safari 実機</option><option>ChatGPTプレビュー</option><option>Cloud Chromium</option><option>Cloud WPE</option></select></label>
+<label>OS・ブラウザー版・画面幅・入力種別 <input id="versions" maxlength="350"></label>
+<label>Appleの実行対象版（該当時のHEADまたは配布物SHA-256） <input id="apple" maxlength="90"></label>
+<h2>3. 試行結果と観測</h2>
+<p>「合格」と「失敗」は手動印です。観測を入力してください。未入力は未実施のままです。</p>
+<div id="trials"></div><template id="row"><details class="row"><summary></summary><label>判定 <select><option>未実施</option><option>取消</option><option>失敗</option><option>合格</option></select></label><label>観測・実際の結果 <textarea rows="2" maxlength="1100"></textarea></label></details></template>
+<h2>4. 保存と復元</h2><p>別セッション・旧版の記録はJSONを別ファイルとして保存。自動保存はありません。読込みは内容を検査し、確認後にだけ画面を差し替えます。</p><button id="write" type="button">JSONを出力</button><label>JSONを取り込む <input id="file" type="file" accept=".json,application/json"></label><button id="apply" disabled type="button">確認した記録を復元</button><output id="status" role="status" aria-live="polite">未保存</output></form></main>
+<noscript><p>この環境では観察票は操作できません。上記のリンクから静的報告を開いてください。</p></noscript>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const specs=[];
+for(const [p,sha] of [['121','3be6d1a20aca20005ce82bf1e8345a1b479ff9cb'],['123','b9ce5f5462594a45d1e9ff7784ebed22bbc84ace']])for(const [c,name] of [['D','初回ドラッグ'],['C','初回閉じる']])for(let n=1;n<=3;n++) specs.push({id:'DN-'+p+'-'+c+n,label:'#'+p+' '+name+' '+n,sha});
+for(const [id,label] of [['A0','通常・透明中の誤発火なし'],['A1','通常・表示後と閉室時フォーカス'],['A2','動き軽減・高速再開時のTab／Enter'],['A3','動き軽減・閉室と再開後の復帰']]) specs.push({id,label:'Apple '+label,sha:'operator-entered'});
+const states=['未実施','取消','失敗','合格'];
+const controls=specs.map(s=>{const d=$('row').content.firstElementChild.cloneNode(true);d.querySelector('summary').textContent=s.id+'｜'+s.label+' ・ 未実施';$('trials').append(d);return{d,status:d.querySelector('select'),obs:d.querySelector('textarea'),s};});
+const controlIds=['sid','env','versions','apple'];
+const status=t=>$('status').textContent=t;
+const refresh=()=>controls.forEach(({d,status,s})=>{d.querySelector('summary').textContent=s.id+'｜'+s.label+' ・ '+status.value;});
+$('form').addEventListener('input',e=>{if(e.target.id!=='file'){refresh();status('未保存の編集あり');}});
+$('sid').value='GH-GU-'+new Date().toISOString().replace(/[.:]/g,'-');
+function snapshot(){return {schema:'lm-gh-gu-device-v1',recordedAt:new Date().toISOString(),...Object.fromEntries(controlIds.map(k=>[k,$(k).value])),trials:controls.map(({s,status,obs})=>({id:s.id,sha:s.sha,state:status.value,observed:obs.value}))};}
+function valid(x){
+  if(!x||x.schema!=='lm-gh-gu-device-v1'||typeof x.recordedAt!=='string'||!Number.isFinite(Date.parse(x.recordedAt)))return false;
+  if(controlIds.some(k=>typeof x[k]!=='string'||x[k].length>({sid:64,env:50,versions:350,apple:90}[k])))return false;
+  if(!x.sid.trim()||![...$('env').options].some(o=>o.value===x.env)||!Array.isArray(x.trials)||x.trials.length!==specs.length)return false;
+  if(x.trials.some(t=>t?.state!=='未実施')&&(x.env==='未指定'||!x.versions.trim())) return false;
+  return x.trials.every((t,i)=>t&&t.id===specs[i].id&&t.sha===specs[i].sha&&states.includes(t.state)&&typeof t.observed==='string'&&t.observed.length<=1100&&(!['合格','失敗'].includes(t.state)||Boolean(t.observed.trim()))&&(!['合格','失敗'].includes(t.state)||!t.id.startsWith('A')||/^[0-9a-f]{40}$|^[0-9a-f]{64}$/i.test(x.apple)));
+}
+$('write').onclick=()=>{const s=snapshot(); if(!valid(s)){status('出力しません。セッション、環境・版、合否の観測とApple固定版を確認してください。');return;}const u=URL.createObjectURL(new Blob([JSON.stringify(s,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download=s.sid.replace(/[^A-Za-z0-9_-]/g,'_')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),3000);status('出力を要求しました。ダウンロードの保存と開き直しは未確認です。');};
+let pending=null, loadNonce=0;
+$('file').onchange=async()=>{const id=++loadNonce; pending=null;$('apply').disabled=true;const f=$('file').files[0];if(!f)return;if(f.size>65536){status('大きすぎるため拒否。画面の既存記録は維持しました。');return;}try{const v=JSON.parse(await f.text());if(id!==loadNonce)return;if(!valid(v))throw Error('invalid');pending=v;status('検査済み：'+v.sid+'／'+v.env+'。適用すると画面の内容のみ差し替えます。');$('apply').disabled=false;}catch{if(id===loadNonce)status('版または内容が不正。画面の既存記録は維持しました。');}};
+$('apply').onclick=()=>{if(!pending)return;if(!confirm('今の画面の内容を、取り込んだ記録で差し替えますか？'))return;const p=pending;pending=null;$('apply').disabled=true;for(const k of controlIds)$(k).value=p[k];controls.forEach((c,i)=>{c.status.value=p.trials[i].state;c.obs.value=p.trials[i].observed;});refresh();status('画面に復元しました。ディスク上の既存JSONは変更していません。');};
+</script></html>

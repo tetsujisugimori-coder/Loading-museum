@@ -1,0 +1,125 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Loading Museum 第11次｜動きと操作</title><style>
+*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#0a1120;color:#eef4ff;font:16px/1.65 system-ui,sans-serif}main,header{max-width:1080px;margin:auto;padding:1.2rem}header{border-bottom:1px solid #2a4160;padding-block:2rem}h1{line-height:1.14;font-family:Georgia,serif;font-size:clamp(2.1rem,6vw,4.8rem);margin:.3rem 0}.kicker{letter-spacing:.15em;color:#9be5d7;font-size:.82rem}nav{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:1rem}a{color:#a6f6e6}nav a{border:1px solid #3a5478;padding:.25rem .7rem;border-radius:1em;text-decoration:none}section{background:#121e33;border:1px solid #324766;border-radius:.8rem;padding:clamp(.8rem,3vw,1.5rem);margin:0 0 1rem}h2{font-size:1.45rem;margin:.1rem 0}p{margin:.6em 0}.muted{color:#bed0e7}button,select,input:not([type=range]){font:inherit;color:inherit;background:#182a49;border:1px solid #677eab;border-radius:.45em;padding:.4em .65em;max-width:100%}button:enabled{cursor:pointer}button:disabled{opacity:.45}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f6d69d;outline-offset:4px}label{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap}input[type=range]{max-width:100%;width:110px}.controls,.actions{display:flex;gap:.55rem 1rem;flex-wrap:wrap;align-items:center;margin-block:.6rem}.stage{border:1px solid #476288;border-radius:.65rem;background:#090f1e;margin:.7rem 0}.stage canvas{display:block;width:100%;height:clamp(180px,34vw,310px);border-radius:inherit}.glow-shell{min-height:150px;display:grid;place-items:center;padding:1rem;overflow:hidden}.glow-inner{position:relative;z-index:0;border-radius:1.15rem;padding:1rem 1.4rem;background:#121a2e;box-shadow:0 0 calc(var(--blur,20px) * .7) var(--g1,#77ddee);border:2px solid var(--g1,#77ddee);max-width:100%;text-align:center}.glow-inner::before{content:"";position:absolute;inset:-5px;z-index:-1;border-radius:inherit;background:linear-gradient(var(--angle,90deg),var(--g1,#77ddee),var(--g2,#b4a0ff),transparent 75%);filter:blur(var(--blur,20px));opacity:var(--power,.55);pointer-events:none}.folder-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}.folder-grid button{min-height:76px;touch-action:manipulation}.folder-grid #ticket{touch-action:none}.folder-grid .hit{border-color:#f7dda2;background:#303049}.folder-grid .armed{border-color:#96f0aa;background:#193426}#folder-path,#folder-result,#event-state,#glow-status{display:block;padding:.38rem .65rem;background:#0a1426;border-left:3px solid #8ef2dc;min-height:2em;margin:.35rem 0}.source{border-top:1px solid #314761;padding-top:.45rem;margin-top:.7rem}.read-lines{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.4rem;list-style:none;padding:0}.read-lines li{background:#0a1426;border:1px solid #3b5272;padding:.38rem .55rem}.read-lines li[data-yes=true]{border-color:#9ceabb}.read-lines strong{display:block}summary{cursor:pointer}.flag{color:#ffdc9c}.fake{display:inline-block;border:1px dashed #657ba3;padding:.35rem;color:#b5c6de}.mono{font-family:ui-monospace,monospace}.hidden{display:none!important}@media(max-width:440px){.folder-grid button{font-size:.85rem;padding:.25rem}header,main{padding:.8rem}}@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style><header><p class="kicker">LOADING MUSEUM / 11TH RESEARCH</p><h1>動きと、操作。</h1><p>光ること、見えること、扱えること、結果を確かめたこと。その違いを触って比べる研究展示です。</p><nav aria-label="展示"><a href="#points">点群</a><a href="#glow">発光</a><a href="#folders">スプリング式フォルダー</a><a href="#history">歴史解説</a><a href="#readiness">UI Readiness</a><a href="#help">共通ヘルプ</a></nav><noscript><p class="flag">操作版には JavaScript が必要です。下の説明は読めます。</p></noscript></header><main>
+<section id="points"><h2>GN｜点群「潮の文法」</h2><p>同じ粒が波、円、拡散、軌道に移る独自標本です。外部素材は使いません。</p><div class="stage"><canvas id="point-canvas" role="img" aria-label="点群の隊形・運動。停止中も設定した隊形が見えます。"></canvas></div><div class="controls">
+<label>隊形 <select id="point-form"><option value="wave">波</option><option value="circle">円環</option><option value="spread">拡散</option><option value="orbit">軌道</option></select></label>
+<label>点数 <input id="point-count" type="range" min="16" max="256" value="112"><output id="point-count-value">112</output></label>
+<label>速度 <input id="point-speed" type="range" min="0" max="200" value="85"></label>
+<label>振幅 <input id="point-amp" type="range" min="0" max="100" value="55"></label>
+<label>密度 <input id="point-density" type="range" min="20" max="95" value="74"></label>
+<label>色 <input id="point-color" type="color" value="#84e9d8"></label>
+<label>補間 <select id="point-ease"><option value="smooth">なめらか</option><option value="linear">直線</option></select></label>
+<label>隊形連動 <select id="point-cue"><option value="">手動</option><option value="wave">受付：波</option><option value="orbit">処理中：軌道</option><option value="circle">結果到着：円環</option><option value="spread">取消：拡散</option></select></label><button id="motion">動きを止める</button>
+</div><small class="muted">点群は Canvas で一括描画。CSS は枠と文字、SVG は静止・少数の要素向き。性能ランキングや実処理は測定していません。隊形連動は合成入力です。</small></section>
+<section id="glow"><h2>GO｜発光「光の縁」</h2><p>光を変えても、処理結果は変わりません。入力欄、通知、窓、待機、完了を切り替えて比べます。</p><div class="stage glow-shell"><div class="glow-inner" id="glow-sample"><label>サンプル入力 <input id="glow-input" placeholder="ここに入力"></label></div></div>
+<div class="controls"><label>用途 <select id="glow-purpose"><option>入力欄</option><option>通知</option><option>ウィンドウ</option><option>待機</option><option>完了</option></select></label><label>表現 <select id="glow-preset"><option value="gradient">移動グラデーション</option><option value="outline">輪郭</option><option value="pulse">パルス</option><option value="layers">二層発光</option></select></label><label>色 <input id="glow-color" type="color" value="#77ddee"></label><label>輝度 <input id="glow-bright" type="range" min="10" max="100" value="66"></label><label>ぼかし <input id="glow-blur" type="range" min="2" max="52" value="20"></label><label>透明度 <input id="glow-alpha" type="range" min="0" max="100" value="55"></label><label>周期 <input id="glow-period" type="range" min="1480" max="8500" value="4800"></label></div>
+<output id="glow-status">実処理：なし（様式見本）</output></section>
+<section id="folders"><h2>GP｜スプリング式フォルダー</h2><p>券を「重ねて開く」に置いたまま待ち、新しい階層に進みます。階層が変わっただけでは配置されません。配置したいときは、改めて配置枠へ入ってから離してください。Esc または「取消」で元の場所のまま終了します。</p>
+<output id="folder-path">机上</output><div class="folder-grid"><button id="ticket" type="button" draggable="false" aria-pressed="false">整理券<br>長押しせずドラッグ</button><button id="folder-open" type="button" disabled>重ねて開く／選択して開く</button><button id="folder-place" type="button" disabled>ここへ置く</button></div>
+<div class="actions"><button id="folder-back" disabled>一階層戻る</button><button id="folder-cancel" disabled>取消</button><button id="folder-reset">最初から</button></div><output id="folder-result" aria-live="polite" data-commits="0">券は机上にあります。</output>
+<p>キーボード・タッチでは、券を選択し、「開く」を押して移動先を確認してから「ここへ置く」を押せます。</p>
+<details class="source"><summary>1997年の確認範囲と、展示用の補助</summary><p>1997年の資料で、重ねたまま階層をたどり、深いフォルダーへ移す仕組みを確認できます。版ごとの待ち時間、取消や閉じ方、表示の精密な差は未確認です。この展示での600ms、再進入・Esc・代替ボタンは現代の安全・操作補助であり、当時のUIの再現ではありません。</p><ul><li><a href="https://macsonly.com/article/1997/mac-os-8-notes">Appleの告知文転載（1997年、配布元コピーではない）</a></li><li><a href="https://vintageapple.org/macbooks/pdf/Mac_OS8_Book_1997.pdf#page=93">The Mac OS 8 Book (1997), Fig. 3-14（当時の解説書）</a></li><li><a href="https://github.com/tetsujisugimori-coder/Loading-museum/pull/114">旧試作 #114</a></li></ul></details></section>
+<section id="history"><h2>GQ｜歴史展示の解説棚</h2><p>解説は操作面を覆わない折り畳みです。下は台帳の入口で、既存展示IDやURLは変更しません。</p>
+<details><summary>Xerox Alto／BitBLT</summary><p>画面上の領域を別の場所へ移す考え方。試すときは、移動前後の領域・重なり・背景の順で見ます。現代的な色や説明を実機表示と同一視しません。<a href="https://github.com/tetsujisugimori-coder/Loading-museum/pull/101">既存比較 #101</a></p></details>
+<details><summary>BBS ANSI</summary><p>文字列と制御コードが端末の表示を形づくります。装飾と情報内容を分け、文字や色の切替を観察します。<a href="https://github.com/tetsujisugimori-coder/Loading-museum/pull/102">既存比較 #102</a>／<a href="https://github.com/tetsujisugimori-coder/Loading-museum/pull/121">台帳監査 #121</a></p></details>
+<details><summary>Apple I／II</summary><p>文字主体の表示と色・描画能力の違いを観察します。展示を開く動きと操作が届く時点を区別します。<a href="https://github.com/tetsujisugimori-coder/Loading-museum/pull/103">既存比較 #103</a></p></details>
+<details><summary>Macintosh</summary><p>タイトルバーをつかみ、点線プレビューと実際の位置確定を比べます。展示の補助操作を実機当時の挙動とは分けます。<a href="https://github.com/tetsujisugimori-coder/Loading-museum/pull/104">既存比較 #104</a></p></details>
+<details><summary>Flash</summary><p>時間軸上で動きと入力を組み合わせる考え方を、現代環境で比較する解説です。Flash Playerの実行や旧素材の転載は行いません。<a href="https://github.com/tetsujisugimori-coder/Loading-museum/issues/90">展示候補台帳 #90</a></p></details>
+<details><summary>スプリング式フォルダー</summary><p><a href="#folders">実際に重ねて待つ</a>と「選んで開く」を比べます。問い：開いたという表示だけで、券は移動済みでしょうか。<details><summary>答えを見る</summary><p>移動していません。意図した配置操作とその結果の確認が必要です。</p></details></details>
+<p class="source muted"><a href="https://github.com/tetsujisugimori-coder/Loading-museum/issues/100">共通解説 #100</a> ・ <a href="https://github.com/tetsujisugimori-coder/Loading-museum/pull/111">研究 #111</a>。各展示の原典の追加調査は別工程です。</p></section>
+<section id="readiness"><h2>GR｜見えた。だが、まだ使えない。</h2><p>合成デモです。AI呼出も添付も行いません。要求、初表示、有用情報、入力準備、結果照合を別々に観測できます。</p><div class="controls"><label>シナリオ <select id="ready-scenario"><option value="text">文章先行</option><option value="ui">UI先行</option><option value="both">同時</option><option value="stage">段階的公開</option><option value="fail">失敗</option><option value="late">取消後に遅着</option></select></label><button id="ready-start">合成要求を開始</button><button id="ready-cancel">取消</button><button id="ready-verify" disabled>結果を照合</button></div><output id="event-state" aria-live="polite">未開始</output><ol class="read-lines" id="read-lines"></ol><div id="ready-panel" class="hidden"><label>合成条件 <input id="ready-input" type="range" min="1" max="9" value="4" disabled> <output id="ready-val">4</output></label></div>
+<details class="source"><summary>スライダー外観・承認代替の故障対照</summary><p><span class="fake" role="img" aria-label="スライダーの静止イラスト。操作できません">━━●━━━━</span> 静止図（操作不可）。こちらは本物のコントロール：<label>合成比較値 <input id="real-range" type="range" min="0" max="10" value="4"><output id="real-out">4</output></label></p><p>合成承認代替（送信されません）：要件A「試験のみ」、要件B「公開なし」。項目が表示されないときは本文で同じ選択対象を読めるようにします。</p><p><a href="https://github.com/tetsujisugimori-coder/Loading-museum/issues/107#issuecomment-7739909557">GUICASE-20261216-001615</a>。観測報告を参照した模擬対照です。ChatGPT内部の原因は未確認です。別処理への誤伝達はこの展示では発生させません。</p></details></section>
+<section id="help"><h2>GS｜人間・AI共通ヘルプ（試作）</h2><p>説明文と機械可読の索引は同じローカル正本から表示します。説明を表示しても実行権限は生じません。AI風表示は模擬であり外部へ接続しません。</p><div class="controls"><label>対象 <select id="help-id"><option value="folder.place">フォルダーの配置</option><option value="ready.verify">結果照合</option><option value="motion.stop">動きの停止</option></select></label><label>詳しさ <select id="help-level"><option value="simple">初心者</option><option value="detail">詳細</option><option value="developer">開発者</option></select></label><label>表示 <select id="help-mode"><option value="manual">人間向け</option><option value="mock">模擬AI向け（JSON）</option></select></label></div><p id="help-out" style="white-space:pre-wrap;overflow-wrap:anywhere"></p><p><a href="https://github.com/tetsujisugimori-coder/Loading-museum/issues/109">共通ヘルプ #109</a> ・ Neo カイル君 接続なし ・ 実AI／操作代行なし</p></section>
+</main><script>
+'use strict';
+const $=id=>document.getElementById(id), on=(id,evt,f)=>$(id).addEventListener(evt,f), val=id=>$(id).value;
+const media=matchMedia('(prefers-reduced-motion: reduce)');
+let moving=!media.matches, overridden=false, elapsed=0, prev=0, raf=0, pointForm='wave', fromForm='wave', fromAt=-1000;
+const cvs=$('point-canvas'), ctx=cvs.getContext('2d');
+function chooseForm(next){if(next!==pointForm){fromForm=pointForm;pointForm=next;fromAt=elapsed;}draw();}
+const phase=(i,s)=>((i*137.508+s*13.75)%360)*Math.PI/180;
+function coords(form,i,n,t){
+ const u=i/Math.max(n-1,1), amp=Number(val('point-amp'))/100, d=Number(val('point-density'))/100;
+ const a=phase(i,0)+t*.2, r=(.13+.34*Math.sqrt(u))*d;
+ if(form==='circle')return [.5+Math.cos(a)*r,.5+Math.sin(a)*r];
+ if(form==='spread')return [.5+Math.cos(a)*r*(1+.3*amp*Math.sin(t*2+i)),.5+Math.sin(a)*r*(1+.25*amp*Math.cos(t*2+i))];
+ if(form==='orbit')return [.5+Math.sin(a*(i%2===0?1:-1)+t)*r,.5+Math.cos(a+t*.22)*r*.79];
+ const lanes=7,x=(i%37)/36-.5,row=Math.floor(i/37)%lanes; return [.5+x*d,.5+(row-3)*.06+amp*.22*Math.sin(x*10+t)+.035*Math.cos(row+x*13)];
+}
+function draw(){
+ const b=cvs.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);if(!b.width||!b.height||!ctx)return;
+ const width=Math.round(b.width*dpr),height=Math.round(b.height*dpr);
+ if(cvs.width!==width||cvs.height!==height){cvs.width=width;cvs.height=height;}
+ ctx.clearRect(0,0,width,height);const n=Number(val('point-count')),t=elapsed*Number(val('point-speed'))/85000,q=moving?Math.min(1,(elapsed-fromAt)/480):1,e=val('point-ease')==='smooth'?q*q*(3-2*q):q;
+ ctx.fillStyle=val('point-color');ctx.beginPath();const radius=Math.max(1.3,dpr*(2.1-n/200));
+ for(let i=0;i<n;i++){const [x,y]=coords(fromForm,i,n,t),[X,Y]=coords(pointForm,i,n,t),px=(x+(X-x)*e)*width,py=(y+(Y-y)*e)*height;ctx.moveTo(px+radius,py);ctx.arc(px,py,radius,0,Math.PI*2);}ctx.fill();
+}
+function glow(){const p=val('glow-preset'),s=$('glow-sample'),q=(elapsed%Number(val('glow-period')))/Number(val('glow-period')),alpha=Number(val('glow-alpha'))/100,bright=Number(val('glow-bright'))/100;const f=p==='pulse'&&moving?.65+.35*Math.cos(Math.PI*2*q):1; s.style.setProperty('--g1',val('glow-color'));s.style.setProperty('--g2',p==='layers'?'#ffe49e':'#b4a0ff');s.style.setProperty('--blur',val('glow-blur')+'px');s.style.setProperty('--power',String((p==='outline'?0:alpha)*bright*f));s.style.setProperty('--angle',String(90+(moving&&p==='gradient'?q*360:0))+'deg');}
+function tick(ts){raf=0;if(!moving)return; if(prev)elapsed+=Math.min(64,ts-prev);prev=ts;draw();glow();raf=requestAnimationFrame(tick);}
+function motion(){prev=0;$('motion').textContent=moving?'動きを止める':'動きを再生する';$('motion').setAttribute('aria-pressed',String(!moving));if(moving&&!raf)raf=requestAnimationFrame(tick);if(!moving&&raf){cancelAnimationFrame(raf);raf=0;}draw();glow();}
+on('motion','click',()=>{overridden=true;moving=!moving;motion();});media.addEventListener('change',()=>{if(!overridden){moving=!media.matches;motion();}});
+addEventListener('resize',()=>{draw();glow();});
+on('point-form','change',()=>{$('point-cue').value='';chooseForm(val('point-form'));});
+on('point-cue','change',()=>chooseForm(val('point-cue')||val('point-form')));
+for(const k of ['count','speed','amp','density','color','ease'])on('point-'+k,'input',()=>{$('point-count-value').textContent=val('point-count');draw();});
+for(const k of ['preset','color','bright','blur','alpha','period'])on('glow-'+k,'input',glow);
+const initialGlow=$('glow-sample').firstElementChild;
+on('glow-purpose','change',()=>{const s=$('glow-sample');if(val('glow-purpose')==='入力欄')s.replaceChildren(initialGlow);else s.replaceChildren(document.createTextNode(val('glow-purpose')+' の様式見本'));});
+const ticket=$('ticket'), folderOpen=$('folder-open'), folderPlace=$('folder-place'), pathOut=$('folder-path'), folderResult=$('folder-result');
+const paths=['机上','机上 / 展示資料','机上 / 展示資料 / 1997'];let depth=0, stored=0, selected=false, commits=0, drag=null, timer=0, suppressClickUntil=0;
+function status(s){folderResult.textContent=s;folderResult.dataset.commits=commits;}
+function paintFolder(){pathOut.textContent=paths[depth];ticket.setAttribute('aria-pressed',String(selected));folderOpen.disabled=!selected||depth===paths.length-1;folderPlace.disabled=!selected||!depth;folderPlace.classList.toggle('armed',Boolean(drag?.armed));$('folder-back').disabled=!selected||!depth;$('folder-cancel').disabled=!selected&&!drag;}
+function clearHover(){if(timer)clearTimeout(timer);timer=0;folderOpen.classList.remove('hit');}
+function isOver(el,x,y){const r=el.getBoundingClientRect();return x>=r.left&&x<r.right&&y>=r.top&&y<r.bottom&&r.width>0&&r.height>0;}
+function openFolder(){if(!selected||depth>=paths.length-1)return;depth++; if(drag){drag.enter={x:drag.x,y:drag.y};drag.out=!isOver(folderPlace,drag.x,drag.y);drag.armed=false;drag.openWait=false;}clearHover();paintFolder();status(paths[depth]+' を開きました。まだ移動していません。');}
+function stopDrag(){clearHover();const old=drag;drag=null;if(old&&ticket.hasPointerCapture(old.id))ticket.releasePointerCapture(old.id);}
+function cancel(msg='取消。券は '+paths[stored]+' のままです。'){stopDrag();selected=false;depth=stored;paintFolder();status(msg);}
+function commit(){if(!selected||!depth)return;const didMove=stored!==depth;if(didMove){stored=depth;commits++;}stopDrag();selected=false;paintFolder();status(didMove?'配置確定：'+paths[stored]+'。':'元と同じ場所です。移動はありません。');}
+on('ticket','click',e=>{if(e.detail!==0&&performance.now()<suppressClickUntil)return;selected=!selected;if(!selected)depth=stored;paintFolder();status(selected?'券を選択しました。':'選択を解除しました。');});
+on('folder-open','click',openFolder);on('folder-place','click',commit);
+on('folder-back','click',()=>{if(!selected||!depth)return;depth--;paintFolder();status(paths[depth]+' に戻りました。');});
+on('folder-cancel','click',()=>cancel());on('folder-reset','click',()=>{stopDrag();depth=0;stored=0;selected=false;commits=0;suppressClickUntil=0;paintFolder();status('券は机上にあります。');});
+on('ticket','pointerdown',e=>{if(e.button!==0||!e.isPrimary||drag)return;drag={id:e.pointerId,startX:e.clientX,startY:e.clientY,x:e.clientX,y:e.clientY,moved:false,out:false,armed:false,openWait:true,enter:{x:e.clientX,y:e.clientY}};});
+on('ticket','pointermove',e=>{
+ if(drag?.id!==e.pointerId)return;
+ const {clientX:x,clientY:y}=e, didMove=(drag.x!==x||drag.y!==y);drag.x=x;drag.y=y;if(!didMove)return;
+ if(!drag.moved){if(Math.hypot(x-drag.startX,y-drag.startY)<5)return;drag.moved=true;selected=true;ticket.setPointerCapture(e.pointerId);paintFolder();status('券を移動中です。');}
+ const overOpen=isOver(folderOpen,x,y)&&!folderOpen.disabled,overPlace=depth>0&&isOver(folderPlace,x,y)&&!folderPlace.disabled;
+ if(!overOpen){clearHover();drag.openWait=true;} else if(!timer&&drag.openWait){drag.openWait=false;folderOpen.classList.add('hit'); const id=e.pointerId;timer=setTimeout(()=>{timer=0;if(drag?.id===id&&isOver(folderOpen,drag.x,drag.y))openFolder();},600);}
+ if(!overPlace){drag.out=true;drag.armed=false;}else if(drag.out&&Math.hypot(x-drag.enter.x,y-drag.enter.y)>=3){drag.armed=true;}
+ paintFolder();
+});
+function pointerEnd(e){if(drag?.id!==e.pointerId)return;if(!drag.moved){stopDrag();return;} suppressClickUntil=performance.now()+300;if(drag.armed&&isOver(folderPlace,e.clientX,e.clientY)){commit();}else cancel();}
+addEventListener('pointerup',pointerEnd);
+addEventListener('pointercancel',e=>{if(drag?.id===e.pointerId)cancel();});
+on('ticket','lostpointercapture',()=>{if(drag)cancel();});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&(selected||drag)){e.preventDefault();cancel();ticket.focus();}});
+addEventListener('blur',()=>{if(drag)cancel();});
+
+const labels=['要求送信','処理受付','最初の文字','有用情報','UI表示','入力準備','処理完了','結果照合'];let events=[], epoch=0, pending=[], captured=0;
+const scenarios={text:[0,240,490,770,1050,1330,1650],ui:[0,260,780,1060,500,1340,1640],both:[0,220,490,800,490,1110,1500],stage:[0,160,470,850,630,1220,1840],fail:[0,180,430,null,750,null,null],late:[0,210,450,null,530,null,1590]};
+const state=$('event-state');
+function applyRead(){const ol=$('read-lines');ol.replaceChildren(...labels.map((name,i)=>{const li=document.createElement('li');const b=document.createElement('strong');b.textContent=name;li.dataset.yes=String(Boolean(events[i]));li.append(b,document.createTextNode(events[i]?'観測済み':'未観測'));return li;}));$('ready-panel').classList.toggle('hidden',!events[4]);$('ready-input').disabled=!events[5]||state.dataset.status==='cancelled';$('ready-verify').disabled=!events[6]||events[7]||state.dataset.status==='cancelled';$('ready-cancel').disabled=!['running','done'].includes(state.dataset.status);state.dataset.generation=epoch;}
+function statusReady(k,t){state.dataset.status=k;state.textContent=t;applyRead();}
+function expire(){for(const p of pending)clearTimeout(p);pending=[];}
+function readyCancel(){epoch++;statusReady('cancelled','取消済み。遅着は反映しません。');}
+on('ready-start','click',()=>{
+ expire();const id=++epoch, mode=val('ready-scenario'), times=scenarios[mode];events=Array(8).fill(false);captured=0;
+ statusReady('running','合成処理中');
+ times.forEach((ms,i)=>{if(ms===null)return;const emit=()=>{if(id!==epoch){if(state.dataset.status==='cancelled'&&i===6)statusReady('cancelled','取消済み。旧要求の遅着を破棄しました。');return;}events[i]=true;if(i===6){captured=Number(val('ready-input'));statusReady('done','処理完了（未照合）。合成結果：'+captured);}else applyRead();};if(ms===0)emit();else pending.push(setTimeout(emit,ms));});
+ if(mode==='fail')pending.push(setTimeout(()=>{if(id===epoch)statusReady('error','合成失敗。入力準備・処理完了・照合は未観測。');},1150));
+ if(mode==='late')pending.push(setTimeout(()=>{if(id===epoch)readyCancel();},850));
+});
+on('ready-cancel','click',readyCancel);
+on('ready-verify','click',()=>{if(events[6]&&state.dataset.status!=='cancelled'){events[7]=true;statusReady('verified','照合済み。受信時の合成値 '+captured+' を読み戻しました。');}});
+on('ready-input','input',()=>{$('ready-val').textContent=val('ready-input');});
+on('real-range','input',()=>{$('real-out').textContent=val('real-range');});
+const help=Object.freeze({
+ 'folder.place':{version:'11.0',source:'GP・スプリング式フォルダー',simple:'券を選び、目的の階層を開いて「ここへ置く」を押します。',detail:'ドラッグは新しい階層を開いただけでは確定しません。配置対象へ実際に入り直し、そこで離してください。',developer:'pointermove を使って移動実績を観測。pointerup は確定済みの進入だけを受理。クリック経路は独立。'},
+ 'ready.verify':{version:'11.0',source:'GR・合成UI Readiness',simple:'「処理完了」が出てから「結果を照合」を押します。',detail:'完了は結果到着を示すだけです。登録した合成値を読み戻すと、別の観測点として表示します。',developer:'世代IDで旧タイマーの処理確定を拒否。未到達状態は推測しない。'},
+ 'motion.stop':{version:'11.0',source:'GN／GO・運動と発光',simple:'「動きを止める」を押せば静止します。',detail:'OSの動き軽減が有効なら初期状態が静止します。停止しても本文やコントロールは残ります。',developer:'matchMedia とユーザー選択を分離。requestAnimationFrameを停止し静止像を保持。'}
+});
+function renderHelp(){const id=val('help-id'),l=val('help-level'),h=help[id];$('help-out').textContent=val('help-mode')==='mock'?JSON.stringify({id,version:h.version,source:h.source,level:l,text:h[l],executionAllowed:false},null,2):h[l]+'〔'+h.version+'／'+h.source+'〕';}
+for(const k of ['id','level','mode'])on('help-'+k,'change',renderHelp);
+motion();paintFolder();statusReady('idle','未開始');renderHelp();
+</script></html>
