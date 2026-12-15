@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { appleEarlyExhibits, type AppleEarlyVisualType } from "../data/appleEarlyExhibits";
 import { LowResolutionGraphicsDemo, HighResolutionGraphicsDemo } from "./AppleEarlyGraphicsDemos";
 import {
@@ -66,7 +66,7 @@ export default function AppleEarlyEraExhibitRoom() {
     };
   }, []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!isOpen) return;
 
     // Inert covers sequential focus and pointer targets. A link may have
@@ -100,7 +100,10 @@ export default function AppleEarlyEraExhibitRoom() {
     };
     const events = ["transitionend", "transitioncancel", "animationend", "animationcancel"];
     for (const event of events) document.addEventListener(event, transitionChanged, true);
-    frame = requestAnimationFrame(checkOpeningFrame);
+    // A reduced-motion panel can already be visible on commit. Waiting for
+    // a frame makes a fast Tab skip the still-inert room entirely. Check the
+    // same visibility predicate now, before paint; fading panels still wait.
+    checkOpeningFrame();
     return () => {
       cancelAnimationFrame(frame);
       for (const event of events) document.removeEventListener(event, transitionChanged, true);
