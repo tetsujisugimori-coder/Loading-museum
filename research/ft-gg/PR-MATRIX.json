@@ -1,0 +1,717 @@
+{
+  "main": {
+    "head": "c7ab36abb2654866eb34b8ee6d2e0623bdd37fb9",
+    "tree": "1f8538086da8bfd57437d420ed1d5eb4d9155d85",
+    "rooms": 13,
+    "unique": 298,
+    "bbs": 12
+  },
+  "issues": [
+    {
+      "n": 90,
+      "title": "歴史的モーション採取：既存13展示室を活かした横断コレクションと重複許容分類",
+      "url": "https://github.com/tetsujisugimori-coder/Loading-museum/issues/90",
+      "state": "open"
+    },
+    {
+      "n": 100,
+      "title": "歴史技術展示の共通解説構成・操作連動型ガイド（学習シリーズ連携）",
+      "url": "https://github.com/tetsujisugimori-coder/Loading-museum/issues/100",
+      "state": "open"
+    },
+    {
+      "n": 107,
+      "title": "所有者方針：品質重視のWeb制作リファレンスと部品収集・開発",
+      "url": "https://github.com/tetsujisugimori-coder/Loading-museum/issues/107",
+      "state": "open"
+    },
+    {
+      "n": 108,
+      "title": "Neo カイル君（仮称）：複数の自作Webアプリに搭載できるキャラクター型AIアシスタント",
+      "url": "https://github.com/tetsujisugimori-coder/Loading-museum/issues/108",
+      "state": "open"
+    },
+    {
+      "n": 109,
+      "title": "横断開発方針：人間とAIが参照できる共通ヘルプの整備",
+      "url": "https://github.com/tetsujisugimori-coder/Loading-museum/issues/109",
+      "state": "open"
+    },
+    {
+      "n": 125,
+      "title": "共通支援ツール構想：カスタムレンズ・ヘルプスカウター（Neo カイル君連携）",
+      "url": "https://github.com/tetsujisugimori-coder/Loading-museum/issues/125",
+      "state": "open"
+    },
+    {
+      "n": 126,
+      "title": "上位構想：AI Control Window（AI統合操作ウィンドウ・エンタメ型ヘルプ）",
+      "url": "https://github.com/tetsujisugimori-coder/Loading-museum/issues/126",
+      "state": "open"
+    }
+  ],
+  "pr": [
+    {
+      "n": 101,
+      "title": "Alto／BitBLT試作に共通の比較ガイドを追加",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "7ce881c5e129a50b94df08c6ec35e229cb23122a",
+      "headRef": "alto-exhibit-explainer",
+      "base": "c7ab36abb2654866eb34b8ee6d2e0623bdd37fb9",
+      "baseRef": "main",
+      "url": "https://github.com/tetsujisugimori-coder/Loading-museum/pull/101",
+      "reviews": [],
+      "runs": [
+        {
+          "id": 47337392891,
+          "name": "Verify Image Annotation",
+          "conclusion": "success"
+        },
+        {
+          "id": 47337393173,
+          "name": "Flash Then & Now phase 2",
+          "conclusion": "success"
+        },
+        {
+          "id": 47337392775,
+          "name": "Verify Phase 7B Small Motion",
+          "conclusion": "success"
+        },
+        {
+          "id": 47337393015,
+          "name": "Verify Pan and Zoom",
+          "conclusion": "success"
+        },
+        {
+          "id": 47337392745,
+          "name": "WAAPI Stage 2B timing",
+          "conclusion": "success"
+        },
+        {
+          "id": 47337393057,
+          "name": "Verify Layer Composer",
+          "conclusion": "success"
+        },
+        {
+          "id": 47337392885,
+          "name": "WAAPI Stage 2A integration",
+          "conclusion": "success"
+        },
+        {
+          "id": 47337392831,
+          "name": "Verify Dial-up BBS registration",
+          "conclusion": "success"
+        },
+        {
+          "id": 47337392821,
+          "name": "Verify Phase 7A Small Motion",
+          "conclusion": "success"
+        },
+        {
+          "id": 47337392894,
+          "name": "Verify Before After Compare",
+          "conclusion": "success"
+        },
+        {
+          "id": 47337392785,
+          "name": "Regression timing reacceptance",
+          "conclusion": "success"
+        },
+        {
+          "id": 47337393153,
+          "name": "Verify Image Crop",
+          "conclusion": "success"
+        },
+        {
+          "id": 47337392984,
+          "name": "Verify museum and practical UI",
+          "conclusion": "success"
+        },
+        {
+          "id": 47337392780,
+          "name": "Physics lifecycle RED to GREEN",
+          "conclusion": "success"
+        },
+        {
+          "id": 47337392906,
+          "name": "Verify practical phase 5B",
+          "conclusion": "success"
+        },
+        {
+          "id": 47337392836,
+          "name": "Verify Phase 7C Motion Composition",
+          "conclusion": "success"
+        }
+      ],
+      "tree": "128f3ddb95b61a4408951b0993ed2e6c3057bc29",
+      "parents": [
+        "304ad4fe66d37c6d94b28d49efd96553a7537b64"
+      ],
+      "originalEvidence": "UNKNOWN: original archives not reacquired in this audit",
+      "acceptance": "HOLD (open draft, unmerged)"
+    },
+    {
+      "n": 102,
+      "title": "BBS第2便のANSI展示3作品に共通解説を適用",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "c10bf2ee46ec794d84e570918f3027e8b9893e4f",
+      "headRef": "bbs-wave2-exhibit-guide",
+      "base": "c7ab36abb2654866eb34b8ee6d2e0623bdd37fb9",
+      "baseRef": "main",
+      "url": "https://github.com/tetsujisugimori-coder/Loading-museum/pull/102",
+      "reviews": [],
+      "runs": [
+        {
+          "id": 47338749768,
+          "name": "Physics lifecycle RED to GREEN",
+          "conclusion": "success"
+        },
+        {
+          "id": 47338749718,
+          "name": "WAAPI Stage 2B timing",
+          "conclusion": "success"
+        },
+        {
+          "id": 47338749983,
+          "name": "Verify Phase 7B Small Motion",
+          "conclusion": "success"
+        },
+        {
+          "id": 47338749731,
+          "name": "Verify Phase 7A Small Motion",
+          "conclusion": "success"
+        },
+        {
+          "id": 47338749756,
+          "name": "WAAPI Stage 2A integration",
+          "conclusion": "success"
+        },
+        {
+          "id": 47338749852,
+          "name": "Verify Layer Composer",
+          "conclusion": "success"
+        },
+        {
+          "id": 47338750061,
+          "name": "Verify Phase 7C Motion Composition",
+          "conclusion": "success"
+        },
+        {
+          "id": 47338749787,
+          "name": "Verify Image Annotation",
+          "conclusion": "success"
+        },
+        {
+          "id": 47338750262,
+          "name": "Verify Before After Compare",
+          "conclusion": "success"
+        },
+        {
+          "id": 47338749759,
+          "name": "Verify museum and practical UI",
+          "conclusion": "success"
+        },
+        {
+          "id": 47338749820,
+          "name": "Verify Pan and Zoom",
+          "conclusion": "success"
+        },
+        {
+          "id": 47338749840,
+          "name": "Verify Dial-up BBS registration",
+          "conclusion": "success"
+        },
+        {
+          "id": 47338749823,
+          "name": "Verify Image Crop",
+          "conclusion": "success"
+        },
+        {
+          "id": 47338749727,
+          "name": "Regression timing reacceptance",
+          "conclusion": "success"
+        },
+        {
+          "id": 47338749796,
+          "name": "Flash Then & Now phase 2",
+          "conclusion": "success"
+        },
+        {
+          "id": 47338749949,
+          "name": "Verify practical phase 5B",
+          "conclusion": "success"
+        }
+      ],
+      "tree": "85e1f1492a6ad9d2a4eccb0ed0ef1667e02bc668",
+      "parents": [
+        "2d5ad9649d5564093a43b889d1dce121517a85fe"
+      ],
+      "originalEvidence": "UNKNOWN: original archives not reacquired in this audit",
+      "acceptance": "HOLD (open draft, unmerged)"
+    },
+    {
+      "n": 103,
+      "title": "Apple I／IIの入門ツアーと詳しい解説をつなぐ",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "d4c991da206aba05436f9fa42560c408da1e7dd8",
+      "headRef": "apple-exhibit-guide",
+      "base": "c10bf2ee46ec794d84e570918f3027e8b9893e4f",
+      "baseRef": "bbs-wave2-exhibit-guide",
+      "url": "https://github.com/tetsujisugimori-coder/Loading-museum/pull/103",
+      "reviews": [],
+      "runs": [],
+      "tree": "a30cafe8b23a8d3950dfde30e616d2f331d8e537",
+      "parents": [
+        "c10bf2ee46ec794d84e570918f3027e8b9893e4f"
+      ],
+      "originalEvidence": "Earlier recognized Apple Artifact + aggregate from separate run; not a renewed retrieval",
+      "acceptance": "HOLD (open draft, unmerged)"
+    },
+    {
+      "n": 104,
+      "title": "Macintosh第4便の解説を既存のウィンドウ操作展示へ統合",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "35b295138f977bdb40b4cd5d6c493c560afb431d",
+      "headRef": "macintosh-window-guide",
+      "base": "d4c991da206aba05436f9fa42560c408da1e7dd8",
+      "baseRef": "apple-exhibit-guide",
+      "url": "https://github.com/tetsujisugimori-coder/Loading-museum/pull/104",
+      "reviews": [
+        {
+          "id": "PRR_kwDOTkBUG88AAAABeE508g",
+          "state": "COMMENTED",
+          "at": "2026-12-12T14:37:02Z",
+          "body": "## CH〜CW 独立技術審査・現行固定版\n\n現行 `35b295138f977bdb40b4cd5d6c493c560afb431d` / tree `6b9b8f147829d1bf27b2706f41642b017f6bf201` の局所修正を限定PASSと判定します。旧固定版は同一試験器で 7/8（WebKit 390px通常の点線）、現行8/8。独立の現行追加試験16/16・144観測。\n\n初回現行Run [48985372131](https://github.com/tetsujisugimori-coder/Loading-museum/actions/runs/48985372131) は契約と主要8/8が成功、追加試験を始める前にハーネス初期化で停止。候補と試験条件を固定してハーネスだけ修正した [48985816927](https://github.com/tetsujisugimori-coder/Loading-museum/actions/runs/48985816927) はフル契約、主要8/8・44観測、追加16/16・144観測が成功。旧版の結果は旧版に帰属します。\n\nWebKit内部原因はUNKNOWN。物理iPhone Safariの固定配布版"
+        }
+      ],
+      "runs": [],
+      "tree": "6b9b8f147829d1bf27b2706f41642b017f6bf201",
+      "parents": [
+        "a5bc47a091cb652f82b1c760eeefc6124a2024c8"
+      ],
+      "originalEvidence": "UNKNOWN: original archives not reacquired in this audit",
+      "acceptance": "HOLD (open draft, unmerged)"
+    },
+    {
+      "n": 105,
+      "title": "[Draft] iPhone実機共通試験ポータルを整備",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "04683221cbaea466047a4cc760dfab60f8e43e00",
+      "headRef": "iphone-test-portal",
+      "base": "9716db190532b0cf437d5ee2bfa54c3ca6ce972c",
+      "baseRef": "macintosh-window-guide",
+      "url": "https://github.com/tetsujisugimori-coder/Loading-museum/pull/105",
+      "reviews": [],
+      "runs": [
+        {
+          "id": 47656618857,
+          "name": "Verify iPhone test portal",
+          "conclusion": "success"
+        }
+      ],
+      "tree": "0ba7e15fe03252d5a9212aacea10eab1c6be6fd1",
+      "parents": [
+        "db09592a98704c78a44ce17b5cb915bbf556eb26"
+      ],
+      "originalEvidence": "UNKNOWN: original archives not reacquired in this audit",
+      "acceptance": "HOLD (open draft, unmerged)"
+    },
+    {
+      "n": 106,
+      "title": "iPhone試験ポータルにMath-Art-Lab 022・023を追加",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "631d9d18c8441759651cd35007dd2fa061cf3d3c",
+      "headRef": "feat/iphone-portal-math-art",
+      "base": "04683221cbaea466047a4cc760dfab60f8e43e00",
+      "baseRef": "iphone-test-portal",
+      "url": "https://github.com/tetsujisugimori-coder/Loading-museum/pull/106",
+      "reviews": [],
+      "runs": [
+        {
+          "id": 47696412274,
+          "name": "Verify iPhone test portal",
+          "conclusion": "success"
+        }
+      ],
+      "tree": "38201b2ceccbf261987bc061051a8ace3223f32b",
+      "parents": [
+        "04683221cbaea466047a4cc760dfab60f8e43e00"
+      ],
+      "originalEvidence": "UNKNOWN: original archives not reacquired in this audit",
+      "acceptance": "HOLD (open draft, unmerged)"
+    },
+    {
+      "n": 110,
+      "title": "iPhone試験の観察カードと独立した判定基準",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "f9ca290330a037fbe29bdc4e90b18f0c0a9adac6",
+      "headRef": "review/m-y-portal-20261209",
+      "base": "631d9d18c8441759651cd35007dd2fa061cf3d3c",
+      "baseRef": "feat/iphone-portal-math-art",
+      "url": "https://github.com/tetsujisugimori-coder/Loading-museum/pull/110",
+      "reviews": [],
+      "runs": [],
+      "tree": "e2d99299f5fdc7e3ffb57a136ee54f2c5c4291a7",
+      "parents": [
+        "fa6cc01d93109b2806bb384647df327d3c39947a"
+      ],
+      "originalEvidence": "Preserve existing published reports/fixtures, formal original archive UNKNOWN",
+      "acceptance": "HOLD (open draft, unmerged)"
+    },
+    {
+      "n": 111,
+      "title": "Flashのコマ連動解説と補間の比較",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "95cc3ce21ae8ad1d1e73b45666c41864ab1b0382",
+      "headRef": "review/m-y-flash-20261209",
+      "base": "c7ab36abb2654866eb34b8ee6d2e0623bdd37fb9",
+      "baseRef": "review/m-y-base-20261209",
+      "url": "https://github.com/tetsujisugimori-coder/Loading-museum/pull/111",
+      "reviews": [],
+      "runs": [],
+      "tree": "3dd9df66748af17c824080f6bb8c2830ec07dd5e",
+      "parents": [
+        "05d206ec702996f87bda492cd8ac1c682ae50583"
+      ],
+      "originalEvidence": "Preserve existing published reports/fixtures, formal original archive UNKNOWN",
+      "acceptance": "HOLD (open draft, unmerged)"
+    },
+    {
+      "n": 112,
+      "title": "正本から人間・AI共通の読取専用ヘルプを生成",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "e73086f11c0dc31cbe73df6a9b94be2e7ef3b5d4",
+      "headRef": "review/m-y-help-20261209",
+      "base": "c7ab36abb2654866eb34b8ee6d2e0623bdd37fb9",
+      "baseRef": "review/m-y-base-20261209",
+      "url": "https://github.com/tetsujisugimori-coder/Loading-museum/pull/112",
+      "reviews": [],
+      "runs": [],
+      "tree": "ac86874a8f4a844c99b43909571c704750c8b8ca",
+      "parents": [
+        "6565123997a52509e162ea27ee3553b3a804fc83"
+      ],
+      "originalEvidence": "Preserve existing published reports/fixtures, formal original archive UNKNOWN",
+      "acceptance": "HOLD (open draft, unmerged)"
+    },
+    {
+      "n": 113,
+      "title": "Selection UI Lab：選択の意味と見た目を分離",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "08fced2b8e23076cae0f7f5f16b069eaf5a12909",
+      "headRef": "review/m-y-selection-20261209",
+      "base": "c7ab36abb2654866eb34b8ee6d2e0623bdd37fb9",
+      "baseRef": "review/m-y-base-20261209",
+      "url": "https://github.com/tetsujisugimori-coder/Loading-museum/pull/113",
+      "reviews": [],
+      "runs": [],
+      "tree": "8db0a82c0f70ef021ce92331f451694fd79acad3",
+      "parents": [
+        "eb17ef3a24d600f2f9593bad2e5ca5f13e723b36"
+      ],
+      "originalEvidence": "Preserve existing published reports/fixtures, formal original archive UNKNOWN",
+      "acceptance": "HOLD (open draft, unmerged)"
+    },
+    {
+      "n": 114,
+      "title": "スプリング式フォルダー：Mac OS 8資料に基づく動作試作",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "f97deb0895b7d88426dc6986efd52970be78e623",
+      "headRef": "review/m-y-spring-20261209",
+      "base": "c7ab36abb2654866eb34b8ee6d2e0623bdd37fb9",
+      "baseRef": "review/m-y-base-20261209",
+      "url": "https://github.com/tetsujisugimori-coder/Loading-museum/pull/114",
+      "reviews": [],
+      "runs": [],
+      "tree": "e251092c129def3e9f1c90785d4e58219f79f1a4",
+      "parents": [
+        "722eedc21bc5688067382caa897244de67b23951"
+      ],
+      "originalEvidence": "Preserve existing published reports/fixtures, formal original archive UNKNOWN",
+      "acceptance": "HOLD (open draft, unmerged)"
+    },
+    {
+      "n": 115,
+      "title": "Neo カイル君：介入条件を比べる隔離試作",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "3aecc8ffb58550c079717cff6d8cfc96a0685cc0",
+      "headRef": "review/neo-trigger-20261211",
+      "base": "e73086f11c0dc31cbe73df6a9b94be2e7ef3b5d4",
+      "baseRef": "review/m-y-help-20261209",
+      "url": "https://github.com/tetsujisugimori-coder/Loading-museum/pull/115",
+      "reviews": [],
+      "runs": [],
+      "tree": "beddc338121a8c8c7ba28d2a817f2b1bc201d090",
+      "parents": [
+        "e73086f11c0dc31cbe73df6a9b94be2e7ef3b5d4"
+      ],
+      "originalEvidence": "Preserve existing published reports/fixtures, formal original archive UNKNOWN",
+      "acceptance": "HOLD (open draft, unmerged)"
+    },
+    {
+      "n": 116,
+      "title": "進捗の見せ方を比較する研究展示（総数不明→件数確定）",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "930237cf384415f1a3251599626ddd2712731d6e",
+      "headRef": "review/progress-disclosure-20261211",
+      "base": "c7ab36abb2654866eb34b8ee6d2e0623bdd37fb9",
+      "baseRef": "review/m-y-base-20261209",
+      "url": "https://github.com/tetsujisugimori-coder/Loading-museum/pull/116",
+      "reviews": [],
+      "runs": [],
+      "tree": "53d2d910d82ba4ccda7be710714687af3f2b9d12",
+      "parents": [
+        "c7ab36abb2654866eb34b8ee6d2e0623bdd37fb9"
+      ],
+      "originalEvidence": "Preserve existing published reports/fixtures, formal original archive UNKNOWN",
+      "acceptance": "HOLD (open draft, unmerged)"
+    },
+    {
+      "n": 119,
+      "title": "CH–CW：Selection復元と統合確認室の研究候補",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "6cee669d964ee48db0dffd7eef2449c10378a282",
+      "headRef": "review/ch-cw-integrated-20261212",
+      "base": "08fced2b8e23076cae0f7f5f16b069eaf5a12909",
+      "baseRef": "review/m-y-selection-20261209",
+      "url": "https://github.com/tetsujisugimori-coder/Loading-museum/pull/119",
+      "reviews": [
+        {
+          "id": "PRR_kwDOTkBUG88AAAABeE6CHA",
+          "state": "COMMENTED",
+          "at": "2026-12-12T14:37:53Z",
+          "body": "## 統合候補の独立技術審査\n\n固定 HEAD `6cee669d964ee48db0dffd7eef2449c10378a282` / tree `eedfd6e6c0d36b9073c955d88091a7976550f663`。GitHubから取得したソースから単体HTMLを再生成し、実動作版とともに所有者配布版のSHA-256・全バイト一致を照合。Windows ZIPの300項目・CRCを照合。最終LAN差分は両サーバーの待受先を同じ選択済み家庭内IPv4に限定します。\n\nChromium 158およびWPE WebKit 26.5 各11/11カテゴリ。5幅×7室、正常11・故障11、表示と内部状態の照合、IndexedDBの別タブ競合、旧版からの結果混入拒否を検証しました。正式受入・公開はHOLD。物理iPhone、VoiceOver、実Windowsと実LANは未試験。"
+        }
+      ],
+      "runs": [],
+      "tree": "eedfd6e6c0d36b9073c955d88091a7976550f663",
+      "parents": [
+        "2528a1bc43243ee1b3c211657fba3d6fe2ec95b5"
+      ],
+      "originalEvidence": "Preserve existing published reports/fixtures, formal original archive UNKNOWN",
+      "acceptance": "HOLD (open draft, unmerged)"
+    },
+    {
+      "n": 121,
+      "title": "CX〜DM 展示限定候補：BBS過去版監査のApple／Mac対応",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "3be6d1a20aca20005ce82bf1e8345a1b479ff9cb",
+      "headRef": "review/cxdm-exhibit-audit-20261213",
+      "base": "35b295138f977bdb40b4cd5d6c493c560afb431d",
+      "baseRef": "macintosh-window-guide",
+      "url": "https://github.com/tetsujisugimori-coder/Loading-museum/pull/121",
+      "reviews": [],
+      "runs": [],
+      "tree": "955b166a07561885fa495fc0c7c5d6ada0cc107c",
+      "parents": [
+        "35b295138f977bdb40b4cd5d6c493c560afb431d"
+      ],
+      "originalEvidence": "Preserve existing published reports/fixtures, formal original archive UNKNOWN",
+      "acceptance": "HOLD (open draft, unmerged)"
+    },
+    {
+      "n": 122,
+      "title": "CX〜DM：共通UI第5次・7室統合確認室の研究候補",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "fda47fbf0f4f64e1898bff5648b014ecfccdc9c8",
+      "headRef": "review/cxdm-ui-workshop-20261213",
+      "base": "6cee669d964ee48db0dffd7eef2449c10378a282",
+      "baseRef": "review/ch-cw-integrated-20261212",
+      "url": "https://github.com/tetsujisugimori-coder/Loading-museum/pull/122",
+      "reviews": [],
+      "runs": [],
+      "tree": "92a5dd9f7562d0d120102e850d6d4260b5890b33",
+      "parents": [
+        "a1ba0aaf66c87f24da01aa776b5d219f43b7501a"
+      ],
+      "originalEvidence": "Preserve existing published reports/fixtures, formal original archive UNKNOWN",
+      "acceptance": "HOLD (open draft, unmerged)"
+    },
+    {
+      "n": 123,
+      "title": "Macintosh DN〜EC — 初回ドラッグと閉じる操作の座標を安定させる",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "b9ce5f5462594a45d1e9ff7784ebed22bbc84ace",
+      "headRef": "review/dnec-macintosh-first-action-20261213",
+      "base": "3be6d1a20aca20005ce82bf1e8345a1b479ff9cb",
+      "baseRef": "review/cxdm-exhibit-audit-20261213",
+      "url": "https://github.com/tetsujisugimori-coder/Loading-museum/pull/123",
+      "reviews": [],
+      "runs": [],
+      "tree": "0532e6d1d9cd20a80355edec9857b256a6237cf0",
+      "parents": [
+        "3be6d1a20aca20005ce82bf1e8345a1b479ff9cb"
+      ],
+      "originalEvidence": "Run 49111451601 original attempt archive unavailable; prior receipt remained pending",
+      "acceptance": "HOLD (open draft, unmerged)"
+    },
+    {
+      "n": 127,
+      "title": "[研究レビュー専用] AI Control Window 第1次：レンズと読取専用スカウター",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "1c928bfac6e5051e8d944bfe91940c079523259f",
+      "headRef": "research/acw-stage1",
+      "base": "c7ab36abb2654866eb34b8ee6d2e0623bdd37fb9",
+      "baseRef": "review/acw-stage1-base",
+      "url": "https://github.com/tetsujisugimori-coder/Loading-museum/pull/127",
+      "reviews": [
+        {
+          "id": "PRR_kwDOTkBUG88AAAABePNsJw",
+          "state": "COMMENTED",
+          "at": "2026-12-14T03:05:42Z",
+          "body": "## AI Control Window 第1次・所有者承認レビュー（2026-12-14 JST）\n総合PARTIAL。基礎試作として良好。報告上、動的レンズ追従、ヘルプと操作の分離、対象入替時の誤捕捉防止、Chromium/WPE各26/26、別ホスト各5/5、納品4点の独立再取得を評価する。レビューは報告ベースであり差分・原ログ・実機の独立確認ではない。\n所有者は以下8項目を承認：第1次基礎試作評価、カスタムレンズ工房、光学演出の独立研究分野化、5段階構想（観察・理解・提案・操作・主要UI化）、Execution Trust Lab等との共同研究拡大、共通ヘルプデータ仕様、模擬AI操作支援、第2次M〜Zへの移行。\n次工程：M固定版再確認、N Windows、O iPhone、P描画比較、Q工房、R設定・プリセット、S対象認識、T共通ヘルプ、U模擬AI、V操作プレビュー・承認、W小窓管理、X複数アプリ比較、Y正式CI・独立審査、Z保全・共同研究登録。Loading Museumを主としVisual Presentation Lab、Intelligent UI Museum、Execution Trust Lab、WebKit Compatibility Lab、git-pres"
+        }
+      ],
+      "runs": [],
+      "tree": "1596e6f3061624cd725fbf42edbe1d6cf3849e66",
+      "parents": [
+        "a66f103ef544526a4f0a696e598ee0c64d0a91cd"
+      ],
+      "originalEvidence": "Preserve existing published reports/fixtures, formal original archive UNKNOWN",
+      "acceptance": "HOLD (open draft, unmerged)"
+    },
+    {
+      "n": 128,
+      "title": "[研究レビュー専用] AI Control Window 第2次：Lens Studio と模擬操作承認",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "bc6252fff97d056673ec53b71779a0ee9c93c1a1",
+      "headRef": "research/acw-stage2",
+      "base": "1c928bfac6e5051e8d944bfe91940c079523259f",
+      "baseRef": "review/acw-stage2-base",
+      "url": "https://github.com/tetsujisugimori-coder/Loading-museum/pull/128",
+      "reviews": [
+        {
+          "id": "PRR_kwDOTkBUG88AAAABePYnkw",
+          "state": "COMMENTED",
+          "at": "2026-12-14T03:35:38Z",
+          "body": "## 第2次開発レビュー・所有者承認（2026-12-14）\n総合 PARTIAL。報告ベースの評価であり、実装・原証拠の独立確認ではない。12種のレンズ、追従表示、操作対象と許可操作の組の実行直前照合（独立契約試験15/15）、成果物再取得照合を評価する。\n\n所有者は以下8項目を承認した。\n1. 第2次成果の基礎試作としての評価\n2. レンズの分類体系と組み合わせ機能の開発\n3. 非AIスカウターの独立研究\n4. AIB（Application Information Bridge）共通情報提供基盤の開発\n5. コンソール・数式・3Dとの連携\n6. 文字演出ウィンドウとの統合研究\n7. 関連プロジェクトとの共同研究拡大\n8. 第3次開発（AA〜AN）への移行\n\n工程：AA固定確認、AB実機検証、ACタッチ競合改善、AD分類、AE組合せ、AF AIB仕様、AG非AIスカウター、AHコンソール、AI数式、AJ 3D、AK文字演出、AL操作権限・同一性、AM正式CI・独立審査、AN保全・共有。\n\n実機未試験、正式CI・長期保全未実施を明示し、Draft維持。正式受入・マージ・公開・実AI接続・実データ操作は今回の承認に含まれない。共同研究は既存Design Libraryを利用し、独立リ"
+        }
+      ],
+      "runs": [],
+      "tree": "b81fc9e463538220c75391b02ae0769663a70bfe",
+      "parents": [
+        "1c928bfac6e5051e8d944bfe91940c079523259f"
+      ],
+      "originalEvidence": "Preserve existing published reports/fixtures, formal original archive UNKNOWN",
+      "acceptance": "HOLD (open draft, unmerged)"
+    },
+    {
+      "n": 129,
+      "title": "[研究レビュー専用] AI Control Window 第3次：非AIスカウターとAIB（AA〜AN）",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "a5c0628a4e3301c3408db88abb1eec985350c7fa",
+      "headRef": "research/acw-stage3",
+      "base": "bc6252fff97d056673ec53b71779a0ee9c93c1a1",
+      "baseRef": "review/acw-stage3-base",
+      "url": "https://github.com/tetsujisugimori-coder/Loading-museum/pull/129",
+      "reviews": [],
+      "runs": [],
+      "tree": "d3f1de48170f956be0ca8f87469f32a4766b9224",
+      "parents": [
+        "bc6252fff97d056673ec53b71779a0ee9c93c1a1"
+      ],
+      "originalEvidence": "Preserve existing published reports/fixtures, formal original archive UNKNOWN",
+      "acceptance": "HOLD (open draft, unmerged)"
+    },
+    {
+      "n": 130,
+      "title": "[研究レビュー専用] ED〜EQ 操作対象位置安定性と共通UI",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "9b21d0f4dbd4411535be2c214c40d92dcd68b878",
+      "headRef": "research/ed-eq-its-20261214",
+      "base": "fda47fbf0f4f64e1898bff5648b014ecfccdc9c8",
+      "baseRef": "review/cxdm-ui-workshop-20261213",
+      "url": "https://github.com/tetsujisugimori-coder/Loading-museum/pull/130",
+      "reviews": [],
+      "runs": [],
+      "tree": "b3f293413326e02cdd537788afa33df72ee8594f",
+      "parents": [
+        "fda47fbf0f4f64e1898bff5648b014ecfccdc9c8"
+      ],
+      "originalEvidence": "Preserve existing published reports/fixtures, formal original archive UNKNOWN",
+      "acceptance": "HOLD (open draft, unmerged)"
+    },
+    {
+      "n": 131,
+      "title": "[研究レビュー専用] ER〜FE 操作意図と入力対象・第8次UI工房",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "5ff55325ecd5354b2194518880c99d76b1b9d0e6",
+      "headRef": "research/er-fe-intent-20261214",
+      "base": "9b21d0f4dbd4411535be2c214c40d92dcd68b878",
+      "baseRef": "research/ed-eq-its-20261214",
+      "url": "https://github.com/tetsujisugimori-coder/Loading-museum/pull/131",
+      "reviews": [],
+      "runs": [],
+      "tree": "dc6518af3e651846fa912f5f534d0c303a743478",
+      "parents": [
+        "9b21d0f4dbd4411535be2c214c40d92dcd68b878"
+      ],
+      "originalEvidence": "Preserve existing published reports/fixtures, formal original archive UNKNOWN",
+      "acceptance": "HOLD (open draft, unmerged)"
+    },
+    {
+      "n": 132,
+      "title": "[研究レビュー専用] FF〜FS IIE第1次・UI Readiness・ITS定量比較",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "e8e6056e4bd10463ac57e68e0a48b20192efc801",
+      "headRef": "research/ff-fs-readiness-iie-20261214",
+      "base": "5ff55325ecd5354b2194518880c99d76b1b9d0e6",
+      "baseRef": "research/er-fe-intent-20261214",
+      "url": "https://github.com/tetsujisugimori-coder/Loading-museum/pull/132",
+      "reviews": [],
+      "runs": [],
+      "tree": "19bb80f2e9e10d55b53c76f9d84d09ddf2ad58aa",
+      "parents": [
+        "5ff55325ecd5354b2194518880c99d76b1b9d0e6"
+      ],
+      "originalEvidence": "Preserve existing published reports/fixtures, formal original archive UNKNOWN",
+      "acceptance": "HOLD (open draft, unmerged)"
+    }
+  ]
+}

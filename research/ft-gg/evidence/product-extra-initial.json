@@ -1,0 +1,168 @@
+{
+  "url": "http://127.0.0.1:18910/Loading-museum/",
+  "archive_sha256": null,
+  "total": 16,
+  "passed": 11,
+  "records": [
+    {
+      "name": "Mac first title mouse move & dashed until release",
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 390,
+      "pass": true,
+      "dashed": true,
+      "before_release_unchanged": true,
+      "cancel_injected": false
+    },
+    {
+      "name": "Mac first close & reopen",
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 390,
+      "pass": true
+    },
+    {
+      "name": "Window drag canceled by injected pointercancel",
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 390,
+      "pass": false,
+      "dashed": true,
+      "before_release_unchanged": true,
+      "cancel_injected": true
+    },
+    {
+      "name": "Apple outer ancestor hides while panel is opaque; then release",
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 390,
+      "pass": true,
+      "ownOpacity": 1,
+      "parentOpacity": 0,
+      "beforeReady": "false",
+      "beforeInert": true,
+      "hiddenHash": "",
+      "afterHash": "#apple-one-setup-details"
+    },
+    {
+      "name": "Mac first title mouse move & dashed until release",
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 1280,
+      "pass": true,
+      "dashed": true,
+      "before_release_unchanged": true,
+      "cancel_injected": false
+    },
+    {
+      "name": "Mac first close & reopen",
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 1280,
+      "pass": true
+    },
+    {
+      "name": "Window drag canceled by injected pointercancel",
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 1280,
+      "pass": false,
+      "dashed": true,
+      "before_release_unchanged": true,
+      "cancel_injected": true
+    },
+    {
+      "name": "Apple outer ancestor hides while panel is opaque; then release",
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 1280,
+      "pass": true,
+      "ownOpacity": 1,
+      "parentOpacity": 0,
+      "beforeReady": "false",
+      "beforeInert": true,
+      "hiddenHash": "",
+      "afterHash": "#apple-one-setup-details"
+    },
+    {
+      "name": "Mac first title mouse move & dashed until release",
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 390,
+      "pass": true,
+      "dashed": true,
+      "before_release_unchanged": true,
+      "cancel_injected": false
+    },
+    {
+      "name": "Mac first close & reopen",
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 390,
+      "pass": true
+    },
+    {
+      "name": "Window drag canceled by injected pointercancel",
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 390,
+      "pass": false,
+      "dashed": true,
+      "before_release_unchanged": true,
+      "cancel_injected": true
+    },
+    {
+      "name": "Apple outer ancestor hides while panel is opaque; then release",
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 390,
+      "pass": true,
+      "ownOpacity": 1,
+      "parentOpacity": 0,
+      "beforeReady": "false",
+      "beforeInert": true,
+      "hiddenHash": "",
+      "afterHash": "#apple-one-setup-details"
+    },
+    {
+      "name": "Mac first title mouse move & dashed until release",
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 1280,
+      "pass": true,
+      "dashed": true,
+      "before_release_unchanged": true,
+      "cancel_injected": false
+    },
+    {
+      "name": "Mac first close & reopen",
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 1280,
+      "pass": true
+    },
+    {
+      "name": "Window drag canceled by injected pointercancel",
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 1280,
+      "pass": false,
+      "dashed": true,
+      "before_release_unchanged": true,
+      "cancel_injected": true
+    },
+    {
+      "name": "Apple outer ancestor hides while panel is opaque; then release",
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 1280,
+      "pass": false,
+      "ownOpacity": 0.759572,
+      "parentOpacity": 0,
+      "beforeReady": "false",
+      "beforeInert": true,
+      "hiddenHash": "",
+      "afterHash": "#apple-one-setup-details"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+const {test}=require("node:test");
+const a=require("node:assert/strict");
+const {springHistoryModel:model}=require('./history.js');
+const fixture=()=>{const pending=[];const m=model(()=>{},{later:(f,delay)=>(pending.push([f,delay]),pending.length),cancel:()=>{}});return {m,pending,fire:n=>pending[n][0]()};};
+test("nested opens never commit; explicit current target does",()=>{const {m,fire}=fixture();m.begin();m.hover('studio');fire(0);m.hover('drafts');fire(1);a.deepEqual(m.snap().path,['root','studio','drafts']);a.equal(m.snap().committed,null);a.equal(m.place('studio'),false);a.equal(m.place('drafts'),true);a.deepEqual(m.snap().committed,['root','studio','drafts']);a.equal(m.begin(),false);});
+test("cancel and restart invalidates an old callback even if clock cancel fails",()=>{const {m,fire}=fixture();m.begin();m.hover('studio');m.stop();m.begin();m.hover('studio');fire(0);a.deepEqual(m.snap().path,['root']);fire(1);a.deepEqual(m.snap().path,['root','studio']);});
+test("a target switch rejects the old owner, including same nested target after back",()=>{const {m,fire}=fixture();m.begin();m.hover('studio');m.hover('reference');fire(0);a.deepEqual(m.snap().path,['root']);fire(1);m.hover('images');m.back();m.open('reference');fire(2);a.deepEqual(m.snap().path,['root','reference']);});
+test("duration change leaves target and only affects new hover",()=>{const {m,pending,fire}=fixture();m.begin();m.hover('studio');m.delayTo(300);fire(0);a.deepEqual(m.snap().path,['root']);m.hover('studio');a.equal(pending[1][1],300);});
+test("root cannot receive the synthetic file; clean reset restores original",()=>{const {m}=fixture();m.begin();a.equal(m.place('root'),false);m.open('studio');m.place('studio');m.stop();a.equal(m.snap().phase,'committed');m.reset();a.equal(m.snap().committed,null);a.equal(m.snap().phase,'idle');});

@@ -1,0 +1,45 @@
+<section id="history-spring" aria-labelledby="spring-heading">
+<style>
+#history-spring{color:#ecf1e8;background:#122520;border:1px solid #6d9c84;border-radius:20px;padding:clamp(1rem,3vw,2rem)}
+#history-spring p{color:inherit}#history-spring a{color:#9bf0c3}
+#history-spring .hl-tag{font-size:.84rem;letter-spacing:.15em;color:#a8ddbf}#history-spring h2{margin:.2rem 0 .5rem;color:inherit}
+#history-spring .hl-map{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:.9rem;align-items:start}
+#history-spring .hl-board,#history-spring aside{min-width:0;background:#183229;padding:.8rem;border:1px solid #729d86;border-radius:10px}
+#history-spring .hl-buttons{display:flex;gap:.5rem;flex-wrap:wrap;margin:.55rem 0;align-items:center}
+#history-spring button,#history-spring select{min-height:44px;max-width:100%;padding:.3rem .55rem;white-space:normal;font:inherit;border:1px solid #acceb8;border-radius:7px;cursor:pointer}
+#history-spring button{background:#254a3a;color:#fff}#history-spring button:disabled{opacity:.55;cursor:default}
+#history-spring :focus-visible{outline:3px solid #ffe294;outline-offset:2px}
+#history-spring #spring-carry{user-select:none;font-weight:750;color:#192b20;background:#eed3a4}
+#history-spring #spring-carry[aria-pressed=true]{background:#ffb964}
+#history-spring #spring-folders{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,128px),1fr));gap:.6rem}
+#history-spring [data-spring-folder]{position:relative;min-height:56px;padding-bottom:.42rem;overflow-wrap:anywhere;overflow:hidden}
+#history-spring [data-spring-wait]{background:#5f431e;color:#fff7d9}
+#history-spring [data-spring-wait]::after{content:"";position:absolute;height:4px;width:100%;left:0;bottom:0;background:#ffdb84;transform-origin:left;animation:spring-tenth-wait var(--spring-delay,.65s) linear}
+@keyframes spring-tenth-wait{from{transform:scaleX(.05)}to{transform:scaleX(1)}}
+#history-spring[data-motion=off] [data-spring-wait]::after{animation:none}
+@media(prefers-reduced-motion:reduce){#history-spring [data-spring-wait]::after{animation:none}}
+@media(max-width:680px){#history-spring .hl-map{grid-template-columns:1fr}}
+#history-spring #spring-status {border-left:4px solid #bbefab;padding:.4rem .55rem;overflow-wrap:anywhere}
+</style>
+<p class="hl-tag">操作史料室 · 1997 → 2002 → 現代</p>
+<h2 id="spring-heading">待つと開く、離して置く</h2>
+<p>Mac OS 8のFinderでは、持ったファイルをフォルダーに重ねておくと開き、深い階層へ一度のドラッグで運べました。この展示は原理の再構成です。原機の画面や素材は使わず、実ファイルも触りません。</p>
+<div class="hl-map">
+<div class="hl-board">
+<div class="hl-buttons"><label>入口 <select id="spring-mode"><option value="timed">重ねて待つ</option><option value="click">選んで開く</option></select></label><label>実験の待機時間 <select id="spring-delay"><option value="300">0.30秒</option><option value="650" selected>0.65秒</option><option value="1100">1.10秒</option></select></label><label><input type="checkbox" id="spring-motion" checked>待機バーを動かす</label></div>
+<p>マウス：カードを押したままフォルダーに重ね、開いた先へ進み、「ここに置く」で離します。タップ／キー：カード、フォルダー名、「ここに置く」を順に選びます。Esc／取り消すで中止。</p>
+<div class="hl-buttons"><button type="button" id="spring-carry" aria-pressed="false">資料カードを持つ</button><button type="button" id="spring-back" disabled>親の階層</button><button type="button" id="spring-cancel" disabled>取り消す</button><button type="button" id="spring-reset">初期状態</button></div>
+<p>現在の階層：<strong id="spring-path">資料庫</strong></p>
+<div id="spring-folders"></div>
+<div class="hl-buttons"><button type="button" id="spring-commit" disabled>ここに置く</button></div>
+<p id="spring-status" role="status" aria-atomic="true">初期状態。資料カードは未移動です。</p>
+<noscript><p>操作体験にはJavaScriptが必要です。解説と史料リンクはそのまま読めます。</p></noscript>
+</div>
+<aside aria-labelledby="spring-live-title"><h3 id="spring-live-title">操作が変わると、解説も変わる</h3><p id="spring-live">待機、開く、置くの区別を体験できます。</p>
+<details><summary>歴史の裏づけと復元の限界</summary>
+<p><strong>史料確認：</strong><a href="https://www.savagetaylor.com/wp-content/uploads/documents/Apple_Directions/Apple_Directions_1997/Apple_Directions_06-97.pdf#page=3">Apple Directions 1997年6月号 p.3</a>は深い階層への一回のドラッグを、<a href="https://www.savagetaylor.com/wp-content/uploads/documents/Apple_Directions/Apple_Directions_1997/Apple_Directions_10-97.pdf#page=2">同10月号 p.2</a>は重ねた先のフォルダーが開くことを説明します。<a href="https://www.apple.com/newsroom/2002/07/17Apple-Introduces-Jaguar-the-Next-Major-Release-of-Mac-OS-X/">Appleの2002年Jaguar発表</a>はこの機能の復帰を明記します。<a href="https://support.apple.com/en-bn/guide/mac-help/unac899/mac">現行Macの案内</a>にも待機時間の調節があります。</p>
+<p><strong>未確認：</strong>絶対的初出、原機の既定時間・取消挙動の細部。<strong>現代の補助：</strong>待機秒数、タップ、キー、動き軽減、解説は本展示の設計です。原機の再現度や当時の利用者の効果を測ったものではありません。</p>
+</details>
+<details><summary>いまのWebへ持ち帰るなら</summary><p>深い階層に連続して運ぶ場合は待機型が便利そうです。誤った自動展開を避ける場合は、明示して開く操作を併設できます。両方とも「開く」と「確定」は分けます。ここでは利用者の効率比較はしていません。</p><p>既存研究：<a href="https://github.com/tetsujisugimori-coder/Loading-museum/pull/114">Loading Museum #114</a>（Draft。正式展示ではありません）。</p></details></aside>
+</div>
+</section>
