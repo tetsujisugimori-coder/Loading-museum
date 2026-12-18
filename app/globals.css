@@ -1085,6 +1085,16 @@ h2 {
     opacity 150ms ease;
 }
 
+/* Open this room in one layout change so the first Tab can enter the tour.
+   The closed room is already inert in the same React state. */
+#apple-early-era-room-panel {
+  transition: none;
+}
+
+#apple-early-era-room-panel[data-open="false"] {
+  display: none;
+}
+
 .roomPanelInner {
   min-height: 0;
   overflow: hidden;

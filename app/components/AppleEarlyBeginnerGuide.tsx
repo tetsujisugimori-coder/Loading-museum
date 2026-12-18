@@ -74,9 +74,9 @@ export default function AppleEarlyBeginnerGuide({ active, prefersReducedMotion }
         </label>
         <p aria-live={running ? "off" : "polite"}>{selected.summary}</p>
         <div className="appleTourLinks">
-          <a href={`#${chapterId(selected.id)}`} onClick={pauseForReading}>この章を読む</a>
-          {exhibit && <a href={`#${exhibit.id}-title`} onClick={pauseForReading}>展示で試す · {exhibit.name}</a>}
-          {exhibit && <a href={`#${exhibit.id}-details`} onClick={openDetails}>詳しい解説へ</a>}
+          <a href={`#${chapterId(selected.id)}`} tabIndex={0} onClick={pauseForReading}>この章を読む</a>
+          {exhibit && <a href={`#${exhibit.id}-title`} tabIndex={0} onClick={pauseForReading}>展示で試す · {exhibit.name}</a>}
+          {exhibit && <a href={`#${exhibit.id}-details`} tabIndex={0} onClick={openDetails}>詳しい解説へ</a>}
         </div>
       </section>
       <AppleDemoControls label="初心者向け入門ツアー" sequence={sequence} showLoop={false} />
