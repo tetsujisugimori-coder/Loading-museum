@@ -14,13 +14,13 @@ export type ComparisonRow = {
   disk?: string;
 };
 
-export const introSteps: readonly { id: BeginnerTourStepId; label: string; summary: string }[] = [
-  { id: "apple-one-setup", label: "Apple Iの構成", summary: "基板へ入力・表示・電源・保存機器を接続します。" },
-  { id: "apple-one-monitor", label: "Apple Iでの入力", summary: "メモリの場所を番号で指定し、値を直接扱います。" },
-  { id: "apple-comparison", label: "Apple IとApple II", summary: "基板中心の構成から、BASICを使いやすい製品へ進みます。" },
-  { id: "apple-two-basic", label: "Apple IIのBASIC", summary: "行番号、LIST、RUN、結果、修正の順に操作します。" },
-  { id: "cassette-conversion", label: "カセット保存", summary: "データを音へ変換して録音し、再生した音から復元します。" },
-  { id: "media-comparison", label: "Disk IIへの変化", summary: "順番に再生するテープから、必要な場所を探せるディスクへ移ります。" },
+export const introSteps: readonly { id: BeginnerTourStepId; label: string; summary: string; exhibitId: string }[] = [
+  { id: "apple-one-setup", label: "Apple Iの構成", summary: "基板に電源、キーボード、表示機器をつなぐと、何ができるかを見ます。", exhibitId: "apple-one-setup" },
+  { id: "apple-one-monitor", label: "Apple Iでの入力", summary: "メモリの場所を番号で指定する考え方を、Monitorの応答例で見ます。", exhibitId: "apple-one-monitor" },
+  { id: "apple-comparison", label: "Apple IとApple II", summary: "Apple Iの基板と周辺機器を、Apple IIの起動と入力の流れに照らして比べます。", exhibitId: "apple-two-power-on" },
+  { id: "apple-two-basic", label: "Apple IIのBASIC", summary: "展示の操作例で、行番号付きの入力、LISTによる確認、RUNの結果を見比べます。", exhibitId: "apple-two-basic" },
+  { id: "cassette-conversion", label: "カセット保存", summary: "データを音へ変換して録音し、再生した音から読み戻す流れを追います。", exhibitId: "apple-two-cassette-storage" },
+  { id: "media-comparison", label: "Disk IIへの変化", summary: "テープを順に再生するカセットと、読み取り位置を移動できるディスクを比べます。", exhibitId: "disk-two-boot" },
 ] as const;
 
 export const appleOneConnections = [
