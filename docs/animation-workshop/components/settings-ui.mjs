@@ -12,10 +12,15 @@ function readStatus(result){status(result.status==='ok'?'保存済みの設定�
 for(const c of useCategories){const o=document.createElement('option');o.value=c.id;o.textContent=c.label;$('category').append(o)}
 function snapshot(){if(!part)return;const x=part.inspect();draft.works[x.key]=normalizeWork(x.key,{param:x.param,mode:x.mode,extra:x.extra,speed:Number($('speed').value)});draft.selected=x.key}
 function updateFavorite(){const fav=draft.favorites.includes(draft.selected);$('favorite').textContent=fav?'★':'☆';$('favorite').setAttribute('aria-pressed',String(fav));$('favorite').setAttribute('aria-label',fav?'お気に入りから外す':'お気に入りに追加')}
-function ui(){const x=part.inspect(),m=part.meta;$('param').value=Math.round(x.param*100);$('val').value=$('param').value;$('paramLabel').textContent=m.param_label;$('mode').value=x.mode??'';if(m.extra){$('extra').value=Math.round(x.extra*100);$('extraValue').value=$('extra').value}
- $('action').textContent=m.mode_label_kind==='next_action'?m.modes.find(v=>v.value===x.mode)?.label??'次の方式':m.action_label||'次の方式';
- $('preview-state').textContent=playing?'再生中':'停止中';$('play').textContent=playing?'停止':'再生';$('play').setAttribute('aria-pressed',String(playing));$('state').textContent=x.layer===null?x.renderMode:x.layer+' / '+x.layerCount+' 層';
- $('speedValue').value=(Number($('speed').value)/100).toFixed(2)+'×';
+// Keep control nodes and their text stable while drawing: repeated writes
+// during RAF can disturb narrow-viewport hit testing and accessibility.
+function content(id,value){const e=$(id),v=String(value);if(e.textContent!==v)e.textContent=v}
+function value(id,v){const e=$(id),s=String(v);if(e.value!==s)e.value=s}
+function attr(id,k,v){const e=$(id),s=String(v);if(e.getAttribute(k)!==s)e.setAttribute(k,s)}
+function ui(){const x=part.inspect(),m=part.meta;value('param',Math.round(x.param*100));value('val',$('param').value);content('paramLabel',m.param_label);value('mode',x.mode??'');if(m.extra){value('extra',Math.round(x.extra*100));value('extraValue',$('extra').value)}
+ content('action',m.mode_label_kind==='next_action'?m.modes.find(v=>v.value===x.mode)?.label??'次の方式':m.action_label||'次の方式');
+ content('preview-state',playing?'再生中':'停止中');content('play',playing?'停止':'再生');attr('play','aria-pressed',playing);content('state',x.layer===null?x.renderMode:x.layer+' / '+x.layerCount+' 層');
+ value('speedValue',(Number($('speed').value)/100).toFixed(2)+'×');
 }
 function paint(dt=0){part.draw(ctx,dt);ui()}
 function frame(now){raf=0;if(!playing||document.hidden||!visible){last=0;return}const dt=last?Math.min(.08,(now-last)/1000)*Number($('speed').value)/100:0;last=now;paint(dt);ensure()}

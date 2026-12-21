@@ -13,7 +13,7 @@ const server=createServer(async(req,res)=>{try{const path=resolve(root,'.'+decod
 await new Promise((ok,fail)=>{server.on('error',fail);server.listen(0,'127.0.0.1',ok)});
 const url='http://127.0.0.1:'+server.address().port+'/example.html';
 const output=process.env.AW_OUTPUT||'work/animation-workshop';await mkdir(output,{recursive:true});
-const result={browser:browserName,viewports:[],errors:[],status:'FAIL'};let browser;
+const result={browser:browserName,viewports:[],errors:[],playEvidence:[],status:'FAIL'};let browser;
 try{
  browser=await pw[browserName].launch();
  for(const viewport of [{width:1280,height:900},{width:375,height:800}]){
@@ -34,9 +34,16 @@ try{
   await $('#favoritesOnly').check();await $('#favorite').click();await $('#favorite').click();assert.equal((await read()).count,'0 / 32件');assert(await $('#pick').isDisabled());assert(await $('#emptyNotice').isVisible());
   await $('#restore').click();r=await read();assert.equal(r.key,'slice');assert.equal(r.favorite,'true');assert.equal(r.count,'32 / 32件');
   const second=await context.newPage();await second.goto(url);await ready(second);await second.locator('#pick').selectOption('beam');await second.locator('#save').click();assert.equal(await second.locator('#saveStatus').innerText(),'設定を保存しました');
-  await $('#speed').press('Home');await $('#save').click();assert.match((await read()).status,/保存できません/);await $('#restore').click();assert.equal((await read()).key,'beam');await second.close();
+  await $('#speed').press('Home');await $('#save').click();assert.match((await read()).status,/保存できません/);await $('#restore').click();assert.equal((await read()).key,'beam');await second.close();await page.bringToFront();
   await $('#pick').selectOption('slice');await $('#mode').selectOption('2');await $('#param').press('Home');await $('#step').click();assert.match(await $('#state').innerText(),/2 \/ 17 層/);
-  await $('#pick').selectOption('caustics');await $('#play').click();assert.equal((await read()).playing,'true');await $('#play').click();assert.equal((await read()).playing,'false');
+  await $('#pick').selectOption('caustics');
+  // No repeated click: record delivered pointer/click events and wait for the
+  // observable state after exactly one input. A lost input must still fail.
+  const playEvidence={viewport,events:[],observed:[]};result.playEvidence.push(playEvidence);
+  await page.exposeFunction('recordPlayEvent',data=>playEvidence.events.push(data));
+  await page.evaluate(()=>{const button=document.querySelector('#play');for(const type of ['pointerdown','pointerup','click'])button.addEventListener(type,e=>window.recordPlayEvent({type:e.type,pressed:button.getAttribute('aria-pressed'),trusted:e.isTrusted}));});
+  for(const expected of ['true','false']){await $('#play').click();try{await page.waitForFunction(v=>document.querySelector('#play').getAttribute('aria-pressed')===v,expected,{timeout:3000});}finally{playEvidence.observed.push({expected,actual:(await read()).playing});}}
+  assert.deepEqual(playEvidence.observed.map(o=>o.actual),['true','false']);
   result.viewports.push({viewport,works:Object.keys(renders).length,renderers:renders,categoryCounts:counts,persistence:'PASS',emptyFavorites:'PASS',staleWrite:'PASS',step:'PASS'});
   await context.close();
  }
