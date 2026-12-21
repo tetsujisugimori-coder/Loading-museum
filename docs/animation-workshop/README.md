@@ -11,8 +11,10 @@
 | `components/index.mjs` | 32作品を共通のインターフェイスから選択して利用するESモジュール。 |
 | `components/{legacy,wave2,wave3,wave4}.mjs` | 原版から描画モデルだけを抽出。UIイベント・再生ループ・グローバル変数を分離。 |
 | `components/catalog.mjs` | registry.json の works と一致する、外部fetch不要の操作仕様。 |
-| `example.html` | 独立した設定画面の最小例。32作品をプルダウンで切り替える。 |
+| `example.html` | 独立した設定画面。32作品を用途分類・お気に入りで絞り込み、作品別調整値を端末内保存する。 |
 | `source-manifest.json` | Sites第8版の元コミット、31原ファイルSHA-256、埋込画像の復元対応。 |
+| `components/settings-store.mjs`・`settings-ui.mjs` | 型・版を検証する設定データ契約と再利用設定画面。 |
+| `test/settings.test.mjs`・`test/browser.mjs` | 名称／リンク／設定契約・実ブラウザー操作テスト。 |
 | `test/smoke.mjs` | 原版復元、台帳、Canvas描画、モード、断面・状態分離の試験。 |
 
 32作品＝31制作済み系統＋粒子分解・再構成（AW-002派生）。AW-041の横12、縦17、縦13層は同一部品のモード。50台帳＝制作済み31、未着手16、既存展示3。部品名が異なっても同じ表現原理なら原則新規IDを付けない。
@@ -42,6 +44,14 @@ effect.dispose();           // 交換・画面破棄時に必ず呼ぶ
 - 状態はインスタンス単位。部品のコードは設定パネルやページの更新に依存しない。古い展示用scriptをモジュールと同時に直接読み込む必要はない。新しいホスト側で停止・画面外抑制・動き軽減・Canvasライフサイクルを実装する。
 - Node等の試験では `createComponent(key,{createCanvas:(w,h)=>...})`。createCanvasが返した内部Canvasだけを部品が所有する。外部のCanvasはdisposeで消去しない。WebGL資源は対応拡張がある場合に開放する。
 
+## 設定画面・台帳の参照契約（2026-12-21改訂）
+
+- 旧14作品の名前は各原展示の見出しから補完。AW-002の点群モーフィングと粒子分解・再構成は同じ原理系統・別作品として区別する。
+- `works.gallery`、`records.links[].url` のローカル参照、`records.images[].path` は registry.json の所在ディレクトリを基準に解決する。外部URLはそのまま。元の展示ファイル・原版復元ハッシュは変更しない。
+- 7用途は実装時の編集分類で排他的ではない。タグは作品キー単位で複数可。部品の恒久ID・31制作済み系統・50台帳を変更しない。
+- 設定は `localStorage` の版付きキーに明示保存。お気に入り、選択キー、各作品のparam/mode/extra/speedを保存し、再読込時は停止。進行時刻・ドラッグ位置・同期は対象外。別タブの保存済み値が先に変わっていれば上書きを拒否する（localStorageに原子的CASはなく、完全な競合防止ではない）。保存権限・容量制限・不明な版は成功表示しない。
+- Sitesの本人限定試作とGitHubの設定画面は同じ設定モジュールを利用する。Sitesは確認環境で、本館への正式統合は別工程。
+
 ## 鑑賞・確認
 
 ディレクトリで `python3 -m http.server 8080` を実行し、`/site/index.html` と `/example.html` を開く。ESモジュール版の設定例はHTTP経由で利用（file://はブラウザーによって制限）。
@@ -53,6 +63,8 @@ node test/smoke.mjs
 # 既存ホストのCanvasモジュールを明示する場合：
 AW_CANVAS_MODULE=/absolute/path/to/@napi-rs/canvas node test/smoke.mjs
 ```
+
+専用CI `.github/workflows/verify-animation-workshop.yml` は工房差分に対してChromium・WebKitの2ジョブを実行し、設定契約、原版31ファイル、Canvasと実ブラウザーの操作結果を原Artifactへ保存する。本館の既存16ワークフローは変更しない。CIの成功は個別Runで確認する。
 
 ## 来歴・制限
 
