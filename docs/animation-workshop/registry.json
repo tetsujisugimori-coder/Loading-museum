@@ -1,0 +1,2135 @@
+{
+  "schema_version": 1,
+  "source_commit": "19834b40e6cf59861c29b59d2a64939431ef1dae",
+  "records": [
+    {
+      "id": "AW-001",
+      "name": "水滴の融合・分裂",
+      "english_category": "Metaballs · 形状",
+      "group": "第1便",
+      "adoption": "採用済み",
+      "production": "制作済み",
+      "aliases": "水滴の集合・分散 液体状の融合 Liquid Metaballs",
+      "principle": "円の影響を加算した陰関数による輪郭生成。",
+      "use": "用途液滴・ローディング",
+      "notes": [
+        "重複照合：Liquid Metaballsと同系統。正式新規展示数に加算しない。",
+        "別名・派生：水滴の集合・分散、液体状の融合、Liquid Metaballs"
+      ],
+      "image_type": "第1便・実描画",
+      "images": [
+        {
+          "path": "site/embedded/6c0f2511c7d9fb6d5c16.jpg",
+          "alt": "水滴の融合・分裂の第1便・実描画"
+        }
+      ],
+      "links": [
+        {
+          "url": "site/previous.html#part-liquid",
+          "label": "動く既存展示を開く"
+        }
+      ],
+      "works": [
+        "liquid"
+      ]
+    },
+    {
+      "id": "AW-002",
+      "name": "点群モーフィング",
+      "english_category": "Point morphing · 点群",
+      "group": "第1便",
+      "adoption": "採用済み",
+      "production": "制作済み",
+      "aliases": "粒子分解・再構成 点群の集合・分散・変形 粒子から文字・画像への再構成（対応点補間の場合）",
+      "principle": "対応点を座標補間して球・輪・らせんに変形。",
+      "use": "用途3D風変形・背景",
+      "notes": [
+        "重複照合：Vector Morph、粒子集合とは関連。",
+        "別名・派生：点群の集合・分散・変形、粒子から文字・画像への再構成（対応点補間の場合）",
+        "派生：既存工房の粒子分解・再構成も対応点補間のため、同じ部品IDに関連づけ、新規系統に数えません。"
+      ],
+      "image_type": "第1便・実描画",
+      "images": [
+        {
+          "path": "site/embedded/6c083a7b3c2b8d730f03.jpg",
+          "alt": "点群モーフィングの第1便・実描画"
+        }
+      ],
+      "links": [
+        {
+          "url": "site/previous.html#part-morph",
+          "label": "動く既存展示を開く"
+        },
+        {
+          "url": "site/previous.html#part-dissolve",
+          "label": "粒子分解・再構成（派生）を開く"
+        }
+      ],
+      "works": [
+        "morph",
+        "dissolve"
+      ]
+    },
+    {
+      "id": "AW-003",
+      "name": "流動オーロラ",
+      "english_category": "Aurora · 光・色",
+      "group": "第1便",
+      "adoption": "採用済み",
+      "production": "制作済み",
+      "aliases": "オーロラ 流動発光・光の帯 液体状グラデーション（色帯の重ね合わせの場合）",
+      "principle": "波形と半透明の帯を重ねる。",
+      "use": "用途背景・AI応答",
+      "notes": [
+        "重複照合：発光・グラデーション系を一部代表。",
+        "別名・派生：オーロラ、流動発光・光の帯、液体状グラデーション（色帯の重ね合わせの場合）"
+      ],
+      "image_type": "第1便・実描画",
+      "images": [
+        {
+          "path": "site/embedded/e47e93203f2d7bc46047.jpg",
+          "alt": "流動オーロラの第1便・実描画"
+        }
+      ],
+      "links": [
+        {
+          "url": "site/previous.html#part-aurora",
+          "label": "動く既存展示を開く"
+        }
+      ],
+      "works": [
+        "aurora"
+      ]
+    },
+    {
+      "id": "AW-004",
+      "name": "光の伝送経路",
+      "english_category": "Signal path · 通信演出",
+      "group": "第1便",
+      "adoption": "採用済み",
+      "production": "制作済み",
+      "aliases": "",
+      "principle": "曲線に沿って光が移動・分岐する合成通信モデル。",
+      "use": "用途AI連携・通信状態",
+      "notes": [],
+      "image_type": "第1便・実描画",
+      "images": [
+        {
+          "path": "site/embedded/40b4e1119a27e418d6f7.jpg",
+          "alt": "光の伝送経路の第1便・実描画"
+        }
+      ],
+      "links": [
+        {
+          "url": "site/previous.html#beam-exhibit",
+          "label": "動く既存展示を開く"
+        }
+      ],
+      "works": [
+        "beam"
+      ]
+    },
+    {
+      "id": "AW-005",
+      "name": "バネ・弾性運動",
+      "english_category": "Damped spring · 物理近似",
+      "group": "第1便",
+      "adoption": "採用済み",
+      "production": "制作済み",
+      "aliases": "バネ・弾性・減衰 スプリング式運動（復元力モデルの場合）",
+      "principle": "バネの復元力と減衰で目標位置に追従。",
+      "use": "用途自然なUI運動",
+      "notes": [
+        "重複照合：既存Elastic Space、Physics Playground等と関連。",
+        "別名・派生：バネ・弾性・減衰、スプリング式運動（復元力モデルの場合）"
+      ],
+      "image_type": "第1便・実描画",
+      "images": [
+        {
+          "path": "site/embedded/789ffce30c06b2bd8d66.jpg",
+          "alt": "バネ・弾性運動の第1便・実描画"
+        }
+      ],
+      "links": [
+        {
+          "url": "site/previous.html#spring-exhibit",
+          "label": "動く既存展示を開く"
+        }
+      ],
+      "works": [
+        "spring"
+      ]
+    },
+    {
+      "id": "AW-006",
+      "name": "粒子の群れ",
+      "english_category": "Boids · 点群",
+      "group": "第1便",
+      "adoption": "採用済み",
+      "production": "制作済み",
+      "aliases": "群れ 粒子の整列・結合・分離",
+      "principle": "近傍に対する整列・結合・分離による群行動。",
+      "use": "用途群れ・背景",
+      "notes": [
+        "重複照合：Flocking Lifeと同系統。正式新規展示数に加算しない。",
+        "別名・派生：群れ、粒子の整列・結合・分離"
+      ],
+      "image_type": "第1便・実描画",
+      "images": [
+        {
+          "path": "site/embedded/3e1cde8d145d4b1bebb9.jpg",
+          "alt": "粒子の群れの第1便・実描画"
+        }
+      ],
+      "links": [
+        {
+          "url": "site/previous.html#part-flock",
+          "label": "動く既存展示を開く"
+        }
+      ],
+      "works": [
+        "flock"
+      ]
+    },
+    {
+      "id": "AW-007",
+      "name": "反応拡散模様",
+      "english_category": "Reaction–diffusion · 生成模様",
+      "group": "第2便",
+      "adoption": "採用済み",
+      "production": "制作済み",
+      "aliases": "",
+      "principle": "2種類の濃度が局所で反応し、拡散するGray–Scottモデル。初期の小さな核から模様が自己形成する。",
+      "use": "用途有機的な背景・生成アート",
+      "notes": [
+        "重複照合：インク拡散・粒子の群れとは異なる濃度場の計算"
+      ],
+      "image_type": "第2便・実描画",
+      "images": [
+        {
+          "path": "site/embedded/112fe3bf91b59dff4e1d.jpg",
+          "alt": "反応拡散模様の第2便・実描画"
+        }
+      ],
+      "links": [
+        {
+          "url": "site/index.html#AW-007",
+          "label": "動く展示を開く"
+        }
+      ],
+      "works": [
+        "reaction"
+      ]
+    },
+    {
+      "id": "AW-008",
+      "name": "薄膜干渉",
+      "english_category": "Thin-film interference · 光学",
+      "group": "第2便",
+      "adoption": "採用済み",
+      "production": "制作済み",
+      "aliases": "シャボン玉の虹色 油膜の虹色",
+      "principle": "薄い膜の表面・裏面で反射した光の位相差を、RGBの3波長で近似して色を生成する。",
+      "use": "用途虹色の装飾・質感表現",
+      "notes": [
+        "重複照合：流動オーロラの色帯の加算とは異なる",
+        "別名・派生：シャボン玉の虹色、油膜の虹色"
+      ],
+      "image_type": "第2便・実描画",
+      "images": [
+        {
+          "path": "site/embedded/99c4c7b958e7d140275b.jpg",
+          "alt": "薄膜干渉の第2便・実描画"
+        }
+      ],
+      "links": [
+        {
+          "url": "site/index.html#AW-008",
+          "label": "動く展示を開く"
+        }
+      ],
+      "works": [
+        "film"
+      ]
+    },
+    {
+      "id": "AW-009",
+      "name": "コースティクス",
+      "english_category": "Caustics · 光学",
+      "group": "第2便",
+      "adoption": "採用済み",
+      "production": "制作済み",
+      "aliases": "水底の集光模様",
+      "principle": "波面の勾配によって光線の到達位置をずらし、光の集中する場所を明るくする。",
+      "use": "用途水中・透明物の空間演出",
+      "notes": [
+        "重複照合：Square Lensの画像屈折・光の伝送経路とは異なる受光面の光線密度",
+        "別名・派生：水底の集光模様"
+      ],
+      "image_type": "第2便・実描画",
+      "images": [
+        {
+          "path": "site/embedded/836d877067cc553c26da.jpg",
+          "alt": "コースティクスの第2便・実描画"
+        }
+      ],
+      "links": [
+        {
+          "url": "site/index.html#AW-009",
+          "label": "動く展示を開く"
+        }
+      ],
+      "works": [
+        "caustics"
+      ]
+    },
+    {
+      "id": "AW-010",
+      "name": "ボロノイ分割",
+      "english_category": "Voronoi tessellation · 幾何学",
+      "group": "第2便",
+      "adoption": "採用済み",
+      "production": "制作済み",
+      "aliases": "動的な最近傍領域分割",
+      "principle": "各地点を最近傍の母点が支配する領域に分ける。母点が移動すると境界も変化する。",
+      "use": "用途動く幾何学模様・領域表示",
+      "notes": [
+        "重複照合：既存の固定タイル反転・モザイクとは異なる最近傍割当",
+        "別名・派生：動的な最近傍領域分割"
+      ],
+      "image_type": "第2便・実描画",
+      "images": [
+        {
+          "path": "site/embedded/b0e3cc6131ba9db788cd.jpg",
+          "alt": "ボロノイ分割の第2便・実描画"
+        }
+      ],
+      "links": [
+        {
+          "url": "site/index.html#AW-010",
+          "label": "動く展示を開く"
+        }
+      ],
+      "works": [
+        "voronoi"
+      ]
+    },
+    {
+      "id": "AW-011",
+      "name": "絞り羽根",
+      "english_category": "Iris diaphragm · 機構・UI",
+      "group": "第2便",
+      "adoption": "採用済み",
+      "production": "制作済み",
+      "aliases": "アイリス式開閉 多羽根の開口",
+      "principle": "8枚の羽根が連動して中央の多角形の開口部を広げたり狭めたりする。",
+      "use": "用途画面遷移・カメラ風開閉",
+      "notes": [
+        "重複照合：Clip Menu、円形マスク、シャッターの類似用途。複数羽根の連動に限定",
+        "別名・派生：アイリス式開閉、多羽根の開口"
+      ],
+      "image_type": "第2便・実描画",
+      "images": [
+        {
+          "path": "site/embedded/becf7b2dd4055c066296.jpg",
+          "alt": "絞り羽根の第2便・実描画"
+        }
+      ],
+      "links": [
+        {
+          "url": "site/index.html#AW-011",
+          "label": "動く展示を開く"
+        }
+      ],
+      "works": [
+        "iris"
+      ]
+    },
+    {
+      "id": "AW-012",
+      "name": "フリップドット",
+      "english_category": "Flip-dot display · 表示機構",
+      "group": "第2便",
+      "adoption": "採用済み",
+      "production": "制作済み",
+      "aliases": "反転円盤表示 電磁フリップドット",
+      "principle": "2色の円盤が物理的に反転する様子を、円盤の投影の縮みと色の変化で表現する。",
+      "use": "用途案内板・レトロな表示演出",
+      "notes": [
+        "重複照合：パタパタ式文字表示、Tile Flipとは異なる独立した二値円盤",
+        "別名・派生：反転円盤表示、電磁フリップドット"
+      ],
+      "image_type": "第2便・実描画",
+      "images": [
+        {
+          "path": "site/embedded/fdcf6904c09a8076d984.jpg",
+          "alt": "フリップドットの第2便・実描画"
+        }
+      ],
+      "links": [
+        {
+          "url": "site/index.html#AW-012",
+          "label": "動く展示を開く"
+        }
+      ],
+      "works": [
+        "flipdot"
+      ]
+    },
+    {
+      "id": "AW-013",
+      "name": "クラドニ図形",
+      "english_category": "Chladni figures · 生成模様",
+      "group": "既出候補",
+      "adoption": "提案済み",
+      "production": "未着手",
+      "aliases": "",
+      "principle": "振動板の節線へ砂が集まる。",
+      "use": "用途音と幾何学",
+      "notes": [],
+      "image_type": "構想図・実装画像ではない",
+      "images": [
+        {
+          "path": "site/embedded/0ece007fbe28566cb690.jpg",
+          "alt": "クラドニ図形の構想図・実装画像ではない"
+        }
+      ],
+      "links": [],
+      "works": []
+    },
+    {
+      "id": "AW-014",
+      "name": "結晶成長",
+      "english_category": "Crystal growth · 生成模様",
+      "group": "既出候補",
+      "adoption": "提案済み",
+      "production": "未着手",
+      "aliases": "",
+      "principle": "分岐を伴って核から結晶が成長する。",
+      "use": "用途霜・雪結晶",
+      "notes": [],
+      "image_type": "構想図・実装画像ではない",
+      "images": [
+        {
+          "path": "site/embedded/e9a77fd6980c5388ccc5.jpg",
+          "alt": "結晶成長の構想図・実装画像ではない"
+        }
+      ],
+      "links": [],
+      "works": []
+    },
+    {
+      "id": "AW-015",
+      "name": "プリズム分光",
+      "english_category": "Prism dispersion · 光学",
+      "group": "既出候補",
+      "adoption": "提案済み",
+      "production": "未着手",
+      "aliases": "",
+      "principle": "波長に依存する屈折で白色光を分ける。",
+      "use": "用途虹色の光路",
+      "notes": [],
+      "image_type": "構想図・実装画像ではない",
+      "images": [
+        {
+          "path": "site/embedded/a8151312467fca1473f3.jpg",
+          "alt": "プリズム分光の構想図・実装画像ではない"
+        }
+      ],
+      "links": [],
+      "works": []
+    },
+    {
+      "id": "AW-016",
+      "name": "歯車連動機構",
+      "english_category": "Gear train · 機構・UI",
+      "group": "既出候補",
+      "adoption": "提案済み",
+      "production": "未着手",
+      "aliases": "",
+      "principle": "歯の噛み合わせと回転比で連動する。",
+      "use": "用途機械的演出",
+      "notes": [],
+      "image_type": "構想図・実装画像ではない",
+      "images": [
+        {
+          "path": "site/embedded/9e8e921a36f8010fa913.jpg",
+          "alt": "歯車連動機構の構想図・実装画像ではない"
+        }
+      ],
+      "links": [],
+      "works": []
+    },
+    {
+      "id": "AW-017",
+      "name": "ジュネーブ機構",
+      "english_category": "Geneva mechanism · 機構・UI",
+      "group": "既出候補",
+      "adoption": "提案済み",
+      "production": "未着手",
+      "aliases": "",
+      "principle": "連続回転を断続的な回転に変換する。",
+      "use": "用途段階切替",
+      "notes": [],
+      "image_type": "構想図・実装画像ではない",
+      "images": [
+        {
+          "path": "site/embedded/2e543ce11f333a6075f7.jpg",
+          "alt": "ジュネーブ機構の構想図・実装画像ではない"
+        }
+      ],
+      "links": [],
+      "works": []
+    },
+    {
+      "id": "AW-018",
+      "name": "ピンスクリーン",
+      "english_category": "Pin screen · 表示機構",
+      "group": "既出候補",
+      "adoption": "提案済み",
+      "production": "未着手",
+      "aliases": "",
+      "principle": "多数のピンの高さで凹凸を形成する。",
+      "use": "用途立体表示",
+      "notes": [],
+      "image_type": "構想図・実装画像ではない",
+      "images": [
+        {
+          "path": "site/embedded/ddb06b230e38952d8c63.jpg",
+          "alt": "ピンスクリーンの構想図・実装画像ではない"
+        }
+      ],
+      "links": [],
+      "works": []
+    },
+    {
+      "id": "AW-019",
+      "name": "レンチキュラー表現",
+      "english_category": "Lenticular display · 光学",
+      "group": "既出候補",
+      "adoption": "提案済み",
+      "production": "未着手",
+      "aliases": "",
+      "principle": "見る角度や位置で異なる絵を選択表示する。",
+      "use": "用途視差演出",
+      "notes": [],
+      "image_type": "構想図・実装画像ではない",
+      "images": [
+        {
+          "path": "site/embedded/2177e3b46d617ab708dc.jpg",
+          "alt": "レンチキュラー表現の構想図・実装画像ではない"
+        }
+      ],
+      "links": [],
+      "works": []
+    },
+    {
+      "id": "AW-020",
+      "name": "熱伝導",
+      "english_category": "Heat diffusion · 生成模様",
+      "group": "既出候補",
+      "adoption": "提案済み",
+      "production": "未着手",
+      "aliases": "",
+      "principle": "温度差に応じて熱の分布が拡散する。",
+      "use": "用途熱画像風演出",
+      "notes": [],
+      "image_type": "構想図・実装画像ではない",
+      "images": [
+        {
+          "path": "site/embedded/93671327557a51a19da1.jpg",
+          "alt": "熱伝導の構想図・実装画像ではない"
+        }
+      ],
+      "links": [],
+      "works": []
+    },
+    {
+      "id": "AW-021",
+      "name": "リヒテンベルク図形",
+      "english_category": "Lichtenberg figures · 生成模様",
+      "group": "既出候補",
+      "adoption": "提案済み",
+      "production": "未着手",
+      "aliases": "",
+      "principle": "分岐する放電経路を成長させる。",
+      "use": "用途樹枝状の模様",
+      "notes": [],
+      "image_type": "構想図・実装画像ではない",
+      "images": [
+        {
+          "path": "site/embedded/2b06e6bdc121cf0e28f0.jpg",
+          "alt": "リヒテンベルク図形の構想図・実装画像ではない"
+        }
+      ],
+      "links": [],
+      "works": []
+    },
+    {
+      "id": "AW-022",
+      "name": "セル・オートマトン",
+      "english_category": "Cellular automata · 生成模様",
+      "group": "既出候補",
+      "adoption": "提案済み",
+      "production": "未着手",
+      "aliases": "",
+      "principle": "離散セルが近傍規則で次の状態に遷移する。",
+      "use": "用途創発的な模様",
+      "notes": [],
+      "image_type": "構想図・実装画像ではない",
+      "images": [
+        {
+          "path": "site/embedded/226a35be633e7b009720.jpg",
+          "alt": "セル・オートマトンの構想図・実装画像ではない"
+        }
+      ],
+      "links": [],
+      "works": []
+    },
+    {
+      "id": "AW-023",
+      "name": "ストレンジアトラクター",
+      "english_category": "Strange attractor · 数学",
+      "group": "既出候補",
+      "adoption": "提案済み",
+      "production": "未着手",
+      "aliases": "",
+      "principle": "非線形力学系の軌跡を描く。",
+      "use": "用途カオスの鑑賞",
+      "notes": [],
+      "image_type": "構想図・実装画像ではない",
+      "images": [
+        {
+          "path": "site/embedded/902e12407762f2418892.jpg",
+          "alt": "ストレンジアトラクターの構想図・実装画像ではない"
+        }
+      ],
+      "links": [],
+      "works": []
+    },
+    {
+      "id": "AW-024",
+      "name": "等高線の変動",
+      "english_category": "Animated contours · 幾何学",
+      "group": "既出候補",
+      "adoption": "提案済み",
+      "production": "未着手",
+      "aliases": "",
+      "principle": "仮想地形の同一高さの線が移動する。",
+      "use": "用途地形・背景",
+      "notes": [],
+      "image_type": "構想図・実装画像ではない",
+      "images": [
+        {
+          "path": "site/embedded/9883978948b8cf379a1a.jpg",
+          "alt": "等高線の変動の構想図・実装画像ではない"
+        }
+      ],
+      "links": [],
+      "works": []
+    },
+    {
+      "id": "AW-025",
+      "name": "亀裂伝播・金継ぎ",
+      "english_category": "Crack propagation · 生成模様",
+      "group": "既出候補",
+      "adoption": "提案済み",
+      "production": "未着手",
+      "aliases": "",
+      "principle": "亀裂の経路を分岐拡張し金色で修復する。",
+      "use": "用途破壊・修復",
+      "notes": [],
+      "image_type": "構想図・実装画像ではない",
+      "images": [
+        {
+          "path": "site/embedded/b1a259266171e48f02a4.jpg",
+          "alt": "亀裂伝播・金継ぎの構想図・実装画像ではない"
+        }
+      ],
+      "links": [],
+      "works": []
+    },
+    {
+      "id": "AW-026",
+      "name": "ベクトル場",
+      "english_category": "Vector field · 数学",
+      "group": "既出候補",
+      "adoption": "提案済み",
+      "production": "未着手",
+      "aliases": "",
+      "principle": "各位置の方向と強さを矢印や流線にする。",
+      "use": "用途力・流れの可視化",
+      "notes": [],
+      "image_type": "構想図・実装画像ではない",
+      "images": [
+        {
+          "path": "site/embedded/178c2570d6493dcd5599.jpg",
+          "alt": "ベクトル場の構想図・実装画像ではない"
+        }
+      ],
+      "links": [],
+      "works": []
+    },
+    {
+      "id": "AW-027",
+      "name": "磁性流体",
+      "english_category": "Ferrofluid · 物理近似",
+      "group": "既存工房",
+      "adoption": "採用済み",
+      "production": "制作済み",
+      "aliases": "",
+      "principle": "磁場に沿って液面に突起を作る。",
+      "use": "用途磁力表現",
+      "notes": [],
+      "image_type": "構想図・制作済み",
+      "images": [
+        {
+          "path": "site/embedded/f46fdd12da657d80a450.jpg",
+          "alt": "磁性流体の構想図・実装画像ではない"
+        }
+      ],
+      "links": [
+        {
+          "url": "site/previous.html#part-ferro",
+          "label": "動く既存展示を開く"
+        }
+      ],
+      "works": [
+        "ferro"
+      ]
+    },
+    {
+      "id": "AW-028",
+      "name": "液体ガラス",
+      "english_category": "Liquid glass · 光学",
+      "group": "既存工房",
+      "adoption": "採用済み",
+      "production": "制作済み",
+      "aliases": "",
+      "principle": "透明な界面の屈折で背景を歪ませる。",
+      "use": "用途透過パネル",
+      "notes": [
+        "重複照合：Square Lens・Glass Xylophoneと原理・用途を要照合"
+      ],
+      "image_type": "構想図・制作済み",
+      "images": [
+        {
+          "path": "site/embedded/083cfe8e05a199d4f892.jpg",
+          "alt": "液体ガラスの構想図・実装画像ではない"
+        }
+      ],
+      "links": [
+        {
+          "url": "site/previous.html#optics-new",
+          "label": "動く既存展示を開く"
+        }
+      ],
+      "works": [
+        "glass"
+      ]
+    },
+    {
+      "id": "AW-029",
+      "name": "布・膜",
+      "english_category": "Cloth and membrane · 物理近似",
+      "group": "既出候補",
+      "adoption": "提案済み",
+      "production": "未着手",
+      "aliases": "",
+      "principle": "拘束点と張力で面が変形する。",
+      "use": "用途柔らかい画面効果",
+      "notes": [
+        "重複照合：Unwovenや紙変形と要照合"
+      ],
+      "image_type": "構想図・実装画像ではない",
+      "images": [
+        {
+          "path": "site/embedded/ca8adde3ef882cc04cba.jpg",
+          "alt": "布・膜の構想図・実装画像ではない"
+        }
+      ],
+      "links": [],
+      "works": []
+    },
+    {
+      "id": "AW-030",
+      "name": "パタパタ式文字表示",
+      "english_category": "Split-flap display · 表示機構",
+      "group": "既存工房",
+      "adoption": "採用済み",
+      "production": "制作済み",
+      "aliases": "",
+      "principle": "文字の上半分・下半分をめくって切り替える。",
+      "use": "用途案内板",
+      "notes": [
+        "重複照合：フリップドットと別機構。既出候補。"
+      ],
+      "image_type": "構想図・制作済み",
+      "images": [
+        {
+          "path": "site/embedded/fa0c3b4f46d8a00f0ddc.jpg",
+          "alt": "パタパタ式文字表示の構想図・実装画像ではない"
+        }
+      ],
+      "links": [
+        {
+          "url": "site/previous.html#part-splitflap",
+          "label": "動く既存展示を開く"
+        }
+      ],
+      "works": [
+        "splitflap"
+      ]
+    },
+    {
+      "id": "AW-031",
+      "name": "ブラウン管残光",
+      "english_category": "CRT persistence · 歴史表示",
+      "group": "既存工房",
+      "adoption": "採用済み",
+      "production": "制作済み",
+      "aliases": "",
+      "principle": "走査に伴う発光の時間減衰を模す。",
+      "use": "用途旧端末の質感",
+      "notes": [
+        "重複照合：既存歴史室のCRT表現と要照合"
+      ],
+      "image_type": "構想図・制作済み",
+      "images": [
+        {
+          "path": "site/embedded/9a19c208519d2bbab225.jpg",
+          "alt": "ブラウン管残光の構想図・実装画像ではない"
+        }
+      ],
+      "links": [
+        {
+          "url": "site/previous.html#part-crt",
+          "label": "動く既存展示を開く"
+        }
+      ],
+      "works": [
+        "crt"
+      ]
+    },
+    {
+      "id": "AW-032",
+      "name": "シール剥がし",
+      "english_category": "Peel transition · 機構・UI",
+      "group": "既存工房",
+      "adoption": "採用済み",
+      "production": "制作済み",
+      "aliases": "",
+      "principle": "端から浮いた面が曲がりながら剥がれる。",
+      "use": "用途画面遷移",
+      "notes": [
+        "重複照合：ページめくり、Bookmark Foldと要照合"
+      ],
+      "image_type": "構想図・制作済み",
+      "images": [
+        {
+          "path": "site/embedded/a36be3b43dd315ae6f1d.jpg",
+          "alt": "シール剥がしの構想図・実装画像ではない"
+        }
+      ],
+      "links": [
+        {
+          "url": "site/previous.html#motion-new",
+          "label": "動く既存展示を開く"
+        }
+      ],
+      "works": [
+        "sticker"
+      ]
+    },
+    {
+      "id": "AW-033",
+      "name": "重力レンズ",
+      "english_category": "Gravitational lens · 光学",
+      "group": "既存工房",
+      "adoption": "採用済み",
+      "production": "制作済み",
+      "aliases": "",
+      "principle": "背景を重力場による曲がった光路風に歪める。",
+      "use": "用途空間演出",
+      "notes": [
+        "重複照合：Square Lensとは光学原因が異なるが、画面歪み表現は要照合"
+      ],
+      "image_type": "構想図・制作済み",
+      "images": [
+        {
+          "path": "site/embedded/6646aa011c1830db5bb9.jpg",
+          "alt": "重力レンズの構想図・実装画像ではない"
+        }
+      ],
+      "links": [
+        {
+          "url": "site/previous.html#part-gravity",
+          "label": "動く既存展示を開く"
+        }
+      ],
+      "works": [
+        "gravity"
+      ]
+    },
+    {
+      "id": "AW-034",
+      "name": "折り紙遷移",
+      "english_category": "Origami transition · 機構・UI",
+      "group": "既存工房",
+      "adoption": "採用済み",
+      "production": "制作済み",
+      "aliases": "",
+      "principle": "折線のヒンジ回転で面を折りたたむ。",
+      "use": "用途画面遷移",
+      "notes": [
+        "重複照合：Paper Crumple、Bookmark Foldと要照合"
+      ],
+      "image_type": "構想図・制作済み",
+      "images": [
+        {
+          "path": "site/embedded/6da58dfb7f821b737297.jpg",
+          "alt": "折り紙遷移の構想図・実装画像ではない"
+        }
+      ],
+      "links": [
+        {
+          "url": "site/previous.html#part-origami",
+          "label": "動く既存展示を開く"
+        }
+      ],
+      "works": [
+        "origami"
+      ]
+    },
+    {
+      "id": "AW-035",
+      "name": "カーソル猫",
+      "english_category": "Cursor cat · キャラクター",
+      "group": "既出候補",
+      "adoption": "提案済み",
+      "production": "未着手",
+      "aliases": "",
+      "principle": "カーソルとの距離や方向で相棒の動作を選ぶ。",
+      "use": "用途遊びのあるUI",
+      "notes": [
+        "重複照合：Cursor Creature・Blink & Lookと要照合"
+      ],
+      "image_type": "構想図・実装画像ではない",
+      "images": [
+        {
+          "path": "site/embedded/4d2e4549e5d9b567e05f.jpg",
+          "alt": "カーソル猫の構想図・実装画像ではない"
+        }
+      ],
+      "links": [],
+      "works": []
+    },
+    {
+      "id": "AW-036",
+      "name": "万華鏡",
+      "english_category": "Kaleidoscope · 幾何学",
+      "group": "既出候補",
+      "adoption": "提案済み",
+      "production": "既存展示",
+      "aliases": "",
+      "principle": "対称な角度の反復で模様を構成する。",
+      "use": "用途生成背景",
+      "notes": [
+        "重複照合：main README：Kaleidoscope"
+      ],
+      "image_type": "構想図・実装画像ではない",
+      "images": [
+        {
+          "path": "site/embedded/015f4b4db8f74e36cbd8.jpg",
+          "alt": "万華鏡の構想図・実装画像ではない"
+        }
+      ],
+      "links": [],
+      "works": []
+    },
+    {
+      "id": "AW-037",
+      "name": "無限トンネル",
+      "english_category": "Infinite tunnel · 空間",
+      "group": "既出候補",
+      "adoption": "提案済み",
+      "production": "既存展示",
+      "aliases": "",
+      "principle": "透視投影の奥行きに反復形状を配置する。",
+      "use": "用途空間移動",
+      "notes": [
+        "重複照合：main README：Infinite Tunnel"
+      ],
+      "image_type": "構想図・実装画像ではない",
+      "images": [
+        {
+          "path": "site/embedded/17795bfacca3c409852a.jpg",
+          "alt": "無限トンネルの構想図・実装画像ではない"
+        }
+      ],
+      "links": [],
+      "works": []
+    },
+    {
+      "id": "AW-038",
+      "name": "グリッチ",
+      "english_category": "Glitch · 信号演出",
+      "group": "既出候補",
+      "adoption": "提案済み",
+      "production": "既存展示",
+      "aliases": "",
+      "principle": "画素・走査線の位置をずらす。",
+      "use": "用途信号異常の演出",
+      "notes": [
+        "重複照合：main README：Glitch Laboratory"
+      ],
+      "image_type": "構想図・実装画像ではない",
+      "images": [
+        {
+          "path": "site/embedded/b812d239f18f1a293dd5.jpg",
+          "alt": "グリッチの構想図・実装画像ではない"
+        }
+      ],
+      "links": [],
+      "works": []
+    },
+    {
+      "id": "AW-039",
+      "name": "モアレ模様",
+      "english_category": "Moiré pattern · 幾何学・空間重畳",
+      "group": "第3便",
+      "adoption": "採用済み",
+      "production": "制作済み",
+      "aliases": "モアレ 空間エイリアシング 格子",
+      "principle": "周期の近い2枚の縞を重ね、大きな干渉模様が現れる様子を観察します。",
+      "use": "用途動的背景・幾何学アート",
+      "notes": [
+        "重複照合：AW-008の薄膜干渉とは異なる空間周期パターンの重畳。"
+      ],
+      "image_type": "第3便・実描画",
+      "images": [
+        {
+          "path": "site/wave3/moire.png",
+          "alt": "モアレ模様の第3便・実描画"
+        }
+      ],
+      "links": [
+        {
+          "url": "site/index.html#AW-039",
+          "label": "動く展示を開く"
+        }
+      ],
+      "works": [
+        "moire"
+      ]
+    },
+    {
+      "id": "AW-040",
+      "name": "動的な影と半影",
+      "english_category": "Dynamic umbra and penumbra · 光学・投影",
+      "group": "第3便",
+      "adoption": "採用済み",
+      "production": "制作済み",
+      "aliases": "半影 シャドウ ソフトシャドウ 遮蔽",
+      "principle": "移動する光源から障害物を投影。面光源を広げるほど影の縁に幅のある半影が生まれます。",
+      "use": "用途建築・UIの立体感",
+      "notes": [
+        "重複照合：AW-009コースティクスと異なる、光の遮蔽と投影。"
+      ],
+      "image_type": "第3便・実描画",
+      "images": [
+        {
+          "path": "site/wave3/shadow.png",
+          "alt": "動的な影と半影の第3便・実描画"
+        }
+      ],
+      "links": [
+        {
+          "url": "site/index.html#AW-040",
+          "label": "動く展示を開く"
+        }
+      ],
+      "works": [
+        "shadow"
+      ]
+    },
+    {
+      "id": "AW-041",
+      "name": "断面スキャン",
+      "english_category": "Section scan · 立体・切断",
+      "group": "第3便",
+      "adoption": "採用済み",
+      "production": "制作済み",
+      "aliases": "断層 クリッピング 断面 カットアウェイ",
+      "principle": "切り欠きと輪切りを切り替え、立体と対応する断面を比較します。横12層、左→右の縦17層、奥→手前の縦13層を、1層ずつ順次表示できます。",
+      "use": "用途城郭復元・3D造形・内部構造説明",
+      "notes": [
+        "重複照合：絞り羽根の2Dマスクと異なり、立体の断面と内部構造を対応させる。横・縦輪切りの順次表示は同一原理の派生で、新規系統に加算しない。"
+      ],
+      "image_type": "第3便・実描画4種",
+      "images": [
+        {
+          "path": "site/wave3/slice.png",
+          "alt": "切り欠き表示の実描画"
+        },
+        {
+          "path": "site/wave3/slice-single.png",
+          "alt": "横輪切り・単層表示の実描画"
+        },
+        {
+          "path": "site/wave3/slice-vertical-x.png",
+          "alt": "縦輪切り・左から右の実描画"
+        },
+        {
+          "path": "site/wave3/slice-vertical-y.png",
+          "alt": "縦輪切り・奥から手前の実描画"
+        }
+      ],
+      "links": [
+        {
+          "url": "site/index.html#AW-041",
+          "label": "動く展示を開く"
+        }
+      ],
+      "works": [
+        "slice"
+      ]
+    },
+    {
+      "id": "AW-042",
+      "name": "カム機構",
+      "english_category": "Cam and follower · 機械機構",
+      "group": "第3便",
+      "adoption": "採用済み",
+      "production": "制作済み",
+      "aliases": "カム 偏心円 楕円 従動子",
+      "principle": "回転する偏心円または楕円カムに沿ってフォロワーが上下します。右のグラフは1回転の変位です。",
+      "use": "用途機械仕掛け・連動UI・教育",
+      "notes": [
+        "重複照合：歯車連動・ジュネーブ機構とは異なる、回転輪郭による変位変換。"
+      ],
+      "image_type": "第3便・実描画",
+      "images": [
+        {
+          "path": "site/wave3/cam.png",
+          "alt": "カム機構の第3便・実描画"
+        }
+      ],
+      "links": [
+        {
+          "url": "site/index.html#AW-042",
+          "label": "動く展示を開く"
+        }
+      ],
+      "works": [
+        "cam"
+      ]
+    },
+    {
+      "id": "AW-043",
+      "name": "ローリングシャッター",
+      "english_category": "Rolling shutter · 撮影・時間サンプリング",
+      "group": "第3便",
+      "adoption": "採用済み",
+      "production": "制作済み",
+      "aliases": "ローリングシャッター 歪み CMOS 行読み出し",
+      "principle": "回転物体を同時に取得した像と行ごとに異なる時刻で取得した像を並べます。読み取り時間を長くすると像が変形します。",
+      "use": "用途撮影技術の説明・映像演出",
+      "notes": [
+        "重複照合：グリッチの信号異常・CRT残光とは異なる、取得時刻の空間差。"
+      ],
+      "image_type": "第3便・実描画",
+      "images": [
+        {
+          "path": "site/wave3/rolling.png",
+          "alt": "ローリングシャッターの第3便・実描画"
+        }
+      ],
+      "links": [
+        {
+          "url": "site/index.html#AW-043",
+          "label": "動く展示を開く"
+        }
+      ],
+      "works": [
+        "rolling"
+      ]
+    },
+    {
+      "id": "AW-044",
+      "name": "被写界深度・焦点移動",
+      "english_category": "Depth of field / rack focus · 撮影・奥行き",
+      "group": "第3便",
+      "adoption": "採用済み",
+      "production": "制作済み",
+      "aliases": "被写界深度 フォーカス ラックフォーカス ボケ",
+      "principle": "手前の植物、中景のカメラ、遠景の窓を異なる深度面に置き、ピント位置に応じてぼかし量を変えます。",
+      "use": "用途視線誘導・Web演出・3D展示",
+      "notes": [
+        "重複照合：絞り羽根の開閉機構とは異なる、奥行き別のぼかしによる焦点表現。"
+      ],
+      "image_type": "第3便・実描画",
+      "images": [
+        {
+          "path": "site/wave3/depth.png",
+          "alt": "被写界深度・焦点移動の第3便・実描画"
+        }
+      ],
+      "links": [
+        {
+          "url": "site/index.html#AW-044",
+          "label": "動く展示を開く"
+        }
+      ],
+      "works": [
+        "depth"
+      ]
+    },
+    {
+      "id": "AW-045",
+      "name": "光弾性模様",
+      "english_category": "Photoelasticity · 光学・応力可視化",
+      "group": "第4便",
+      "adoption": "採用済み",
+      "production": "制作済み",
+      "aliases": "光弾性 複屈折 偏光 応力 縞",
+      "principle": "円孔の周囲に力を加えたときの応力分布を、偏光による色の縞として表現します。",
+      "use": "用途荷重の可視化・材料工学・変身エフェクト",
+      "notes": [
+        "重複照合：薄膜干渉とは別の、応力により生じる複屈折の可視化。応力式と偏光色を近似計算。",
+        "Harvard実験資料"
+      ],
+      "image_type": "第4便・実描画",
+      "images": [
+        {
+          "path": "site/wave4/photoelastic.png",
+          "alt": "光弾性模様の実描画"
+        }
+      ],
+      "links": [
+        {
+          "url": "https://sciencedemonstrations.fas.harvard.edu/presentations/photoelasticity",
+          "label": "Harvard実験資料"
+        },
+        {
+          "url": "site/index.html#AW-045",
+          "label": "動く展示を開く"
+        }
+      ],
+      "works": [
+        "photoelastic"
+      ]
+    },
+    {
+      "id": "AW-046",
+      "name": "フーリエ円運動描画",
+      "english_category": "Fourier epicycles · 数理・軌跡",
+      "group": "第4便",
+      "adoption": "採用済み",
+      "production": "制作済み",
+      "aliases": "フーリエ 回転円 エピサイクル 複素数",
+      "principle": "回転するベクトルを足し合わせ、花形やハート形の輪郭を描きます。項数を増やすと元の形に近づきます。",
+      "use": "用途図形生成・ロゴ描画・数学アート",
+      "notes": [
+        "重複照合：点群の座標補間ではなく、回転ベクトルの和による形状の再構成。"
+      ],
+      "image_type": "第4便・実描画",
+      "images": [
+        {
+          "path": "site/wave4/fourier.png",
+          "alt": "フーリエ円運動描画の実描画"
+        }
+      ],
+      "links": [
+        {
+          "url": "site/index.html#AW-046",
+          "label": "動く展示を開く"
+        }
+      ],
+      "works": [
+        "fourier"
+      ]
+    },
+    {
+      "id": "AW-047",
+      "name": "パンタグラフ機構",
+      "english_category": "Pantograph linkage · 機構・相似",
+      "group": "第4便",
+      "adoption": "採用済み",
+      "production": "制作済み",
+      "aliases": "パンタグラフ 相似 リンク 平行四辺形",
+      "principle": "平行四辺形リンクの拘束によって、入力点の軌跡を相似拡大・縮小します。",
+      "use": "用途拡大作図・連動UI・機構教材",
+      "notes": [
+        "重複照合：カム・歯車・ジュネーブ機構と区別する。リンクの幾何拘束による相似変換。"
+      ],
+      "image_type": "第4便・実描画",
+      "images": [
+        {
+          "path": "site/wave4/pantograph.png",
+          "alt": "パンタグラフ機構の実描画"
+        }
+      ],
+      "links": [
+        {
+          "url": "site/index.html#AW-047",
+          "label": "動く展示を開く"
+        }
+      ],
+      "works": [
+        "pantograph"
+      ]
+    },
+    {
+      "id": "AW-048",
+      "name": "粉体のなだれ",
+      "english_category": "Granular avalanche · 粒状体・物理",
+      "group": "第4便",
+      "adoption": "採用済み",
+      "production": "制作済み",
+      "aliases": "粉体 砂 なだれ 安息角 粒状体",
+      "principle": "粒が積もり、斜面の局所的な崩れを繰り返します。滑りやすさと供給位置を変えられます。",
+      "use": "用途砂・雪・地形の演出",
+      "notes": [
+        "重複照合：粒子の群れとは異なり、重力・接触・摩擦で生じる集団運動。格子粒子の定性的な移動モデル。"
+      ],
+      "image_type": "第4便・実描画",
+      "images": [
+        {
+          "path": "site/wave4/granular.png",
+          "alt": "粉体のなだれの実描画"
+        }
+      ],
+      "links": [
+        {
+          "url": "site/index.html#AW-048",
+          "label": "動く展示を開く"
+        }
+      ],
+      "works": [
+        "granular"
+      ]
+    },
+    {
+      "id": "AW-049",
+      "name": "コリオリ効果",
+      "english_category": "Coriolis effect · 力学・座標系",
+      "group": "第4便",
+      "adoption": "採用済み",
+      "production": "制作済み",
+      "aliases": "コリオリ 回転座標系 円盤 見かけの軌跡",
+      "principle": "同じ直進運動を、固定された座標系と回転する円盤の座標系から比較します。",
+      "use": "用途地球科学・回転座標系・映像演出",
+      "notes": [
+        "重複照合：重力レンズや画面の幾何変形ではなく、観測座標系の回転による軌跡の違い。",
+        "MIT回転座標系教材"
+      ],
+      "image_type": "第4便・実描画",
+      "images": [
+        {
+          "path": "site/wave4/coriolis.png",
+          "alt": "コリオリ効果の実描画"
+        }
+      ],
+      "links": [
+        {
+          "url": "https://ocw.mit.edu/courses/res-tll-004-stem-concept-videos-fall-2013/resources/rotating-frames-of-reference/",
+          "label": "MIT回転座標系教材"
+        },
+        {
+          "url": "site/index.html#AW-049",
+          "label": "動く展示を開く"
+        }
+      ],
+      "works": [
+        "coriolis"
+      ]
+    },
+    {
+      "id": "AW-050",
+      "name": "色の同時対比",
+      "english_category": "Simultaneous color contrast · 知覚・錯視",
+      "group": "第4便",
+      "adoption": "採用済み",
+      "production": "制作済み",
+      "aliases": "色彩 同時対比 明度対比 錯視",
+      "principle": "左右の中央の四角は同じRGB値。周囲の色が変わると、中央の見え方が変わります。",
+      "use": "用途配色・可読性・UI設計",
+      "notes": [
+        "重複照合：モアレの周期模様の重畳ではなく、周辺色による視覚知覚の変化。"
+      ],
+      "image_type": "第4便・実描画",
+      "images": [
+        {
+          "path": "site/wave4/contrast.png",
+          "alt": "色の同時対比の実描画"
+        }
+      ],
+      "links": [
+        {
+          "url": "site/index.html#AW-050",
+          "label": "動く展示を開く"
+        }
+      ],
+      "works": [
+        "contrast"
+      ]
+    }
+  ],
+  "works": [
+    {
+      "key": "liquid",
+      "record_id": "AW-001",
+      "name": "水滴の融合・分裂",
+      "family": "legacy",
+      "gallery": "site/previous.html#part-liquid",
+      "param_label": "融合の強さ",
+      "default_param": 0.58,
+      "default_time": 0,
+      "action_label": "水滴を集める",
+      "modes": [],
+      "default_mode": null,
+      "use_categories": [
+        "waiting",
+        "background"
+      ]
+    },
+    {
+      "key": "morph",
+      "record_id": "AW-002",
+      "name": "点群モーフィング",
+      "family": "legacy",
+      "gallery": "site/previous.html#part-morph",
+      "param_label": "変形速度",
+      "default_param": 0.45,
+      "default_time": 0,
+      "action_label": "次の形へ",
+      "modes": [],
+      "default_mode": null,
+      "use_categories": [
+        "waiting",
+        "background",
+        "transition"
+      ]
+    },
+    {
+      "key": "aurora",
+      "record_id": "AW-003",
+      "name": "流動オーロラ",
+      "family": "legacy",
+      "gallery": "site/previous.html#part-aurora",
+      "param_label": "流れる速さ",
+      "default_param": 0.38,
+      "default_time": 0,
+      "action_label": "配色を変更",
+      "modes": [],
+      "default_mode": null,
+      "use_categories": [
+        "waiting",
+        "background"
+      ]
+    },
+    {
+      "key": "beam",
+      "record_id": "AW-004",
+      "name": "光の伝送経路",
+      "family": "legacy",
+      "gallery": "site/previous.html#beam-exhibit",
+      "param_label": "伝送速度",
+      "default_param": 0.46,
+      "default_time": 0,
+      "action_label": "信号を送る",
+      "modes": [
+        {
+          "value": "branch",
+          "label": "分岐配信"
+        },
+        {
+          "value": "serial",
+          "label": "直列処理"
+        },
+        {
+          "value": "join",
+          "label": "合流待ち"
+        },
+        {
+          "value": "duplex",
+          "label": "要求・応答"
+        }
+      ],
+      "default_mode": "branch",
+      "mode_label_kind": "current",
+      "use_categories": [
+        "status",
+        "waiting"
+      ]
+    },
+    {
+      "key": "spring",
+      "record_id": "AW-005",
+      "name": "バネ・弾性運動",
+      "family": "legacy",
+      "gallery": "site/previous.html#spring-exhibit",
+      "param_label": "減衰の強さ",
+      "default_param": 0.28,
+      "default_time": 0,
+      "action_label": "目標を移動",
+      "modes": [
+        {
+          "value": "chain",
+          "label": "連結バネ"
+        },
+        {
+          "value": "single",
+          "label": "単振動"
+        },
+        {
+          "value": "card",
+          "label": "カード吸着"
+        },
+        {
+          "value": "panel",
+          "label": "パネル展開"
+        }
+      ],
+      "default_mode": "chain",
+      "mode_label_kind": "current",
+      "extra": {
+        "default": 0.48,
+        "label": "バネの強さ"
+      },
+      "use_categories": [
+        "transition",
+        "waiting"
+      ]
+    },
+    {
+      "key": "flock",
+      "record_id": "AW-006",
+      "name": "粒子の群れ",
+      "family": "legacy",
+      "gallery": "site/previous.html#part-flock",
+      "param_label": "集団のまとまり",
+      "default_param": 0.52,
+      "default_time": 0,
+      "action_label": "群れを散らす",
+      "modes": [],
+      "default_mode": null,
+      "use_categories": [
+        "waiting",
+        "background"
+      ]
+    },
+    {
+      "key": "splitflap",
+      "record_id": "AW-030",
+      "name": "パタパタ式文字表示",
+      "family": "legacy",
+      "gallery": "site/previous.html#part-splitflap",
+      "param_label": "回転速度",
+      "default_param": 0.67,
+      "default_time": 0,
+      "action_label": "行き先を変更",
+      "modes": [],
+      "default_mode": null,
+      "use_categories": [
+        "status",
+        "retro"
+      ]
+    },
+    {
+      "key": "crt",
+      "record_id": "AW-031",
+      "name": "ブラウン管の残光",
+      "family": "legacy",
+      "gallery": "site/previous.html#part-crt",
+      "param_label": "残光時間",
+      "default_param": 0.6,
+      "default_time": 0,
+      "action_label": "電源を切替",
+      "modes": [],
+      "default_mode": null,
+      "use_categories": [
+        "retro",
+        "status"
+      ]
+    },
+    {
+      "key": "glass",
+      "record_id": "AW-028",
+      "name": "液体ガラスレンズ",
+      "family": "legacy",
+      "gallery": "site/previous.html#optics-new",
+      "param_label": "屈折の強さ",
+      "default_param": 0.65,
+      "default_time": 0,
+      "action_label": "レンズを移動",
+      "modes": [],
+      "default_mode": null,
+      "use_categories": [
+        "optics",
+        "transition"
+      ]
+    },
+    {
+      "key": "ferro",
+      "record_id": "AW-027",
+      "name": "磁性流体",
+      "family": "legacy",
+      "gallery": "site/previous.html#part-ferro",
+      "param_label": "磁力",
+      "default_param": 0.76,
+      "default_time": 0,
+      "action_label": "磁石を移動",
+      "modes": [],
+      "default_mode": null,
+      "use_categories": [
+        "background",
+        "education"
+      ]
+    },
+    {
+      "key": "gravity",
+      "record_id": "AW-033",
+      "name": "重力レンズ",
+      "family": "legacy",
+      "gallery": "site/previous.html#part-gravity",
+      "param_label": "重力レンズの強さ",
+      "default_param": 0.66,
+      "default_time": 0,
+      "action_label": "中心を移動",
+      "modes": [],
+      "default_mode": null,
+      "use_categories": [
+        "optics",
+        "education"
+      ]
+    },
+    {
+      "key": "sticker",
+      "record_id": "AW-032",
+      "name": "シール剥がし",
+      "family": "legacy",
+      "gallery": "site/previous.html#motion-new",
+      "param_label": "めくる速さ",
+      "default_param": 0.55,
+      "default_time": 0,
+      "action_label": "めくる・貼る",
+      "modes": [],
+      "default_mode": null,
+      "use_categories": [
+        "transition"
+      ]
+    },
+    {
+      "key": "origami",
+      "record_id": "AW-034",
+      "name": "折り紙式画面遷移",
+      "family": "legacy",
+      "gallery": "site/previous.html#part-origami",
+      "param_label": "遷移速度",
+      "default_param": 0.45,
+      "default_time": 0,
+      "action_label": "次の画面へ",
+      "modes": [],
+      "default_mode": null,
+      "use_categories": [
+        "transition"
+      ]
+    },
+    {
+      "key": "dissolve",
+      "record_id": "AW-002",
+      "name": "粒子分解・再構成",
+      "family": "legacy",
+      "gallery": "site/previous.html#part-dissolve",
+      "param_label": "拡散の大きさ",
+      "default_param": 0.72,
+      "default_time": 0,
+      "action_label": "分解して変形",
+      "modes": [],
+      "default_mode": null,
+      "variant_of": "morph",
+      "use_categories": [
+        "transition",
+        "waiting",
+        "background"
+      ]
+    },
+    {
+      "key": "photoelastic",
+      "record_id": "AW-045",
+      "name": "光弾性模様",
+      "family": "wave4",
+      "gallery": "site/index.html#AW-045",
+      "param_label": "荷重の大きさ",
+      "default_param": 0.65,
+      "default_time": 1.2,
+      "action_label": "直線偏光に切替",
+      "modes": [
+        {
+          "value": 0,
+          "label": "直線偏光に切替"
+        },
+        {
+          "value": 1,
+          "label": "円偏光に切替"
+        }
+      ],
+      "default_mode": 0,
+      "mode_label_kind": "next_action",
+      "use_categories": [
+        "optics",
+        "background",
+        "education"
+      ]
+    },
+    {
+      "key": "fourier",
+      "record_id": "AW-046",
+      "name": "フーリエ円運動描画",
+      "family": "wave4",
+      "gallery": "site/index.html#AW-046",
+      "param_label": "回転円の項数",
+      "default_param": 0.58,
+      "default_time": 6.4,
+      "action_label": "ハートに切替",
+      "modes": [
+        {
+          "value": 0,
+          "label": "ハートに切替"
+        },
+        {
+          "value": 1,
+          "label": "花形に切替"
+        }
+      ],
+      "default_mode": 0,
+      "mode_label_kind": "next_action",
+      "use_categories": [
+        "education",
+        "background",
+        "waiting"
+      ]
+    },
+    {
+      "key": "pantograph",
+      "record_id": "AW-047",
+      "name": "パンタグラフ機構",
+      "family": "wave4",
+      "gallery": "site/index.html#AW-047",
+      "param_label": "相似倍率",
+      "default_param": 0.52,
+      "default_time": 2.3,
+      "action_label": "軌跡を隠す",
+      "modes": [
+        {
+          "value": 0,
+          "label": "軌跡を隠す"
+        },
+        {
+          "value": 1,
+          "label": "軌跡を表示"
+        }
+      ],
+      "default_mode": 0,
+      "mode_label_kind": "next_action",
+      "use_categories": [
+        "transition",
+        "education"
+      ]
+    },
+    {
+      "key": "granular",
+      "record_id": "AW-048",
+      "name": "粉体のなだれ",
+      "family": "wave4",
+      "gallery": "site/index.html#AW-048",
+      "param_label": "横滑りの抑制",
+      "default_param": 0.58,
+      "default_time": 1,
+      "action_label": "供給口を移動",
+      "modes": [
+        {
+          "value": 0,
+          "label": "供給口を移動"
+        },
+        {
+          "value": 1,
+          "label": "供給口を固定"
+        }
+      ],
+      "default_mode": 0,
+      "mode_label_kind": "next_action",
+      "use_categories": [
+        "background",
+        "education"
+      ]
+    },
+    {
+      "key": "coriolis",
+      "record_id": "AW-049",
+      "name": "コリオリ効果",
+      "family": "wave4",
+      "gallery": "site/index.html#AW-049",
+      "param_label": "回転の強さ",
+      "default_param": 0.65,
+      "default_time": 3.4,
+      "action_label": "回転方向を逆に",
+      "modes": [
+        {
+          "value": 0,
+          "label": "回転方向を逆に"
+        },
+        {
+          "value": 1,
+          "label": "回転方向を戻す"
+        }
+      ],
+      "default_mode": 0,
+      "mode_label_kind": "next_action",
+      "use_categories": [
+        "education",
+        "background"
+      ]
+    },
+    {
+      "key": "contrast",
+      "record_id": "AW-050",
+      "name": "色の同時対比",
+      "family": "wave4",
+      "gallery": "site/index.html#AW-050",
+      "param_label": "周囲色の差",
+      "default_param": 0.8,
+      "default_time": 1.5,
+      "action_label": "色相対比に切替",
+      "modes": [
+        {
+          "value": 0,
+          "label": "色相対比に切替"
+        },
+        {
+          "value": 1,
+          "label": "同じ背景で比較"
+        },
+        {
+          "value": 2,
+          "label": "明度対比に切替"
+        }
+      ],
+      "default_mode": 0,
+      "mode_label_kind": "next_action",
+      "use_categories": [
+        "transition",
+        "education"
+      ]
+    },
+    {
+      "key": "moire",
+      "record_id": "AW-039",
+      "name": "モアレ模様",
+      "family": "wave3",
+      "gallery": "site/index.html#AW-039",
+      "param_label": "間隔・角度",
+      "default_param": 0.56,
+      "default_time": 1.3,
+      "action_label": "直線縞に切替",
+      "modes": [
+        {
+          "value": 0,
+          "label": "直線縞に切替"
+        },
+        {
+          "value": 1,
+          "label": "同心円に切替"
+        }
+      ],
+      "default_mode": 0,
+      "mode_label_kind": "next_action",
+      "use_categories": [
+        "background",
+        "education"
+      ]
+    },
+    {
+      "key": "shadow",
+      "record_id": "AW-040",
+      "name": "動的な影と半影",
+      "family": "wave3",
+      "gallery": "site/index.html#AW-040",
+      "param_label": "光源の大きさ",
+      "default_param": 0.65,
+      "default_time": 1.1,
+      "action_label": "点光源に切替",
+      "modes": [
+        {
+          "value": 0,
+          "label": "点光源に切替"
+        },
+        {
+          "value": 1,
+          "label": "面光源に切替"
+        }
+      ],
+      "default_mode": 0,
+      "mode_label_kind": "next_action",
+      "use_categories": [
+        "optics",
+        "transition"
+      ]
+    },
+    {
+      "key": "slice",
+      "record_id": "AW-041",
+      "name": "断面スキャン",
+      "family": "wave3",
+      "gallery": "site/index.html#AW-041",
+      "param_label": "切断位置",
+      "default_param": 0.5,
+      "default_time": 0,
+      "action_label": "",
+      "modes": [
+        {
+          "value": 0,
+          "label": "切り欠き（強調あり）"
+        },
+        {
+          "value": 1,
+          "label": "横輪切り（下→上）"
+        },
+        {
+          "value": 2,
+          "label": "縦輪切り（左→右）"
+        },
+        {
+          "value": 3,
+          "label": "縦輪切り（奥→手前）"
+        },
+        {
+          "value": 4,
+          "label": "切り欠き（強調なし）"
+        }
+      ],
+      "default_mode": 0,
+      "mode_label_kind": "current",
+      "use_categories": [
+        "education",
+        "optics"
+      ]
+    },
+    {
+      "key": "cam",
+      "record_id": "AW-042",
+      "name": "カム機構",
+      "family": "wave3",
+      "gallery": "site/index.html#AW-042",
+      "param_label": "偏心量・長径",
+      "default_param": 0.62,
+      "default_time": 1,
+      "action_label": "楕円カムに切替",
+      "modes": [
+        {
+          "value": 0,
+          "label": "楕円カムに切替"
+        },
+        {
+          "value": 1,
+          "label": "偏心円に切替"
+        }
+      ],
+      "default_mode": 0,
+      "mode_label_kind": "next_action",
+      "use_categories": [
+        "transition",
+        "education"
+      ]
+    },
+    {
+      "key": "rolling",
+      "record_id": "AW-043",
+      "name": "ローリングシャッター",
+      "family": "wave3",
+      "gallery": "site/index.html#AW-043",
+      "param_label": "読み取り時間",
+      "default_param": 0.72,
+      "default_time": 1.3,
+      "action_label": "下→上走査に切替",
+      "modes": [
+        {
+          "value": 0,
+          "label": "下→上走査に切替"
+        },
+        {
+          "value": 1,
+          "label": "上→下走査に切替"
+        }
+      ],
+      "default_mode": 0,
+      "mode_label_kind": "next_action",
+      "use_categories": [
+        "education",
+        "optics"
+      ]
+    },
+    {
+      "key": "depth",
+      "record_id": "AW-044",
+      "name": "被写界深度・焦点移動",
+      "family": "wave3",
+      "gallery": "site/index.html#AW-044",
+      "param_label": "焦点位置（近→遠）",
+      "default_param": 0.49,
+      "default_time": 0,
+      "action_label": "焦点を固定",
+      "modes": [
+        {
+          "value": 0,
+          "label": "焦点を固定"
+        },
+        {
+          "value": 1,
+          "label": "自動焦点移動に切替"
+        }
+      ],
+      "default_mode": 0,
+      "mode_label_kind": "next_action",
+      "use_categories": [
+        "optics",
+        "transition"
+      ]
+    },
+    {
+      "key": "reaction",
+      "record_id": "AW-007",
+      "name": "反応拡散模様",
+      "family": "wave2",
+      "gallery": "site/index.html#AW-007",
+      "param_label": "反応条件",
+      "default_param": 0.5,
+      "default_time": 0,
+      "action_label": "模様の型を切替",
+      "modes": [],
+      "default_mode": null,
+      "use_categories": [
+        "background",
+        "waiting"
+      ]
+    },
+    {
+      "key": "film",
+      "record_id": "AW-008",
+      "name": "薄膜干渉",
+      "family": "wave2",
+      "gallery": "site/index.html#AW-008",
+      "param_label": "膜の厚さ",
+      "default_param": 0.5,
+      "default_time": 0,
+      "action_label": "膜厚分布を切替",
+      "modes": [],
+      "default_mode": null,
+      "use_categories": [
+        "background",
+        "optics"
+      ]
+    },
+    {
+      "key": "caustics",
+      "record_id": "AW-009",
+      "name": "コースティクス",
+      "family": "wave2",
+      "gallery": "site/index.html#AW-009",
+      "param_label": "集光の強さ",
+      "default_param": 0.5,
+      "default_time": 0,
+      "action_label": "水中／淡色切替",
+      "modes": [],
+      "default_mode": null,
+      "use_categories": [
+        "background",
+        "optics",
+        "waiting"
+      ]
+    },
+    {
+      "key": "voronoi",
+      "record_id": "AW-010",
+      "name": "ボロノイ分割",
+      "family": "wave2",
+      "gallery": "site/index.html#AW-010",
+      "param_label": "母点の移動幅",
+      "default_param": 0.5,
+      "default_time": 0,
+      "action_label": "母点の表示切替",
+      "modes": [],
+      "default_mode": null,
+      "use_categories": [
+        "background",
+        "education"
+      ]
+    },
+    {
+      "key": "iris",
+      "record_id": "AW-011",
+      "name": "絞り羽根",
+      "family": "wave2",
+      "gallery": "site/index.html#AW-011",
+      "param_label": "開閉の追従速度",
+      "default_param": 0.5,
+      "default_time": 0,
+      "action_label": "開く／閉じる",
+      "modes": [],
+      "default_mode": null,
+      "use_categories": [
+        "transition",
+        "optics"
+      ]
+    },
+    {
+      "key": "flipdot",
+      "record_id": "AW-012",
+      "name": "フリップドット",
+      "family": "wave2",
+      "gallery": "site/index.html#AW-012",
+      "param_label": "反転速度",
+      "default_param": 0.5,
+      "default_time": 0,
+      "action_label": "次の表示へ",
+      "modes": [],
+      "default_mode": null,
+      "use_categories": [
+        "status",
+        "retro"
+      ]
+    }
+  ],
+  "use_category_definitions": [
+    {
+      "id": "waiting",
+      "label": "待機・ローディング"
+    },
+    {
+      "id": "background",
+      "label": "背景・装飾"
+    },
+    {
+      "id": "transition",
+      "label": "画面遷移・操作"
+    },
+    {
+      "id": "status",
+      "label": "通信・進捗・案内"
+    },
+    {
+      "id": "optics",
+      "label": "光学・空間演出"
+    },
+    {
+      "id": "education",
+      "label": "図解・教育"
+    },
+    {
+      "id": "retro",
+      "label": "レトロ表示"
+    }
+  ]
+}

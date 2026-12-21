@@ -1,0 +1,65 @@
+name: Verify animation workshop
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'docs/animation-workshop/**'
+      - '.github/workflows/verify-animation-workshop.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  workshop:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - browser: chromium
+            playwright: '1.56.1'
+          - browser: webkit
+            playwright: '1.57.0'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Prepare isolated test tooling
+        run: |
+          mkdir -p work/animation-workshop
+          git rev-parse HEAD > work/animation-workshop/head.txt
+          node --version > work/animation-workshop/node-version.txt
+          npm install --prefix "$RUNNER_TEMP/aw-tools" --no-save --package-lock=false "@napi-rs/canvas@0.1.100" "playwright@${{ matrix.playwright }}"
+          "$RUNNER_TEMP/aw-tools/node_modules/.bin/playwright" install --with-deps ${{ matrix.browser }}
+      - name: Registry, names, link resolution and settings contracts
+        run: |
+          set -o pipefail
+          node --test docs/animation-workshop/test/settings.test.mjs | tee work/animation-workshop/settings.log
+      - name: Native Canvas and original source integrity
+        run: |
+          set -o pipefail
+          AW_CANVAS_MODULE="$RUNNER_TEMP/aw-tools/node_modules/@napi-rs/canvas" node docs/animation-workshop/test/smoke.mjs | tee work/animation-workshop/canvas.log
+      - name: Real browser rendering and settings restoration
+        env:
+          AW_BROWSER: ${{ matrix.browser }}
+          AW_OUTPUT: work/animation-workshop
+        run: |
+          set -o pipefail
+          AW_PLAYWRIGHT_MODULE="$RUNNER_TEMP/aw-tools/node_modules/playwright" node docs/animation-workshop/test/browser.mjs | tee work/animation-workshop/browser.log
+      - name: Record evidence digests
+        if: always()
+        run: |
+          if [ -d work/animation-workshop ]; then
+            cd work/animation-workshop
+            find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: animation-workshop-${{ matrix.browser }}-${{ github.event.pull_request.head.sha || github.sha }}
+          path: work/animation-workshop/
+          if-no-files-found: error
