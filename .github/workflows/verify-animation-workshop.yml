@@ -1,7 +1,7 @@
 name: Verify animation workshop
 on:
   pull_request:
-    branches: [main]
+    branches: [main, research/animation-workshop-phase1-20261221]
     paths:
       - 'docs/animation-workshop/**'
       - '.github/workflows/verify-animation-workshop.yml'
@@ -38,7 +38,7 @@ jobs:
       - name: Registry, names, link resolution and settings contracts
         run: |
           set -o pipefail
-          node --test docs/animation-workshop/test/settings.test.mjs | tee work/animation-workshop/settings.log
+          node --test docs/animation-workshop/test/settings.test.mjs docs/animation-workshop/test/application-demo.test.mjs | tee work/animation-workshop/settings.log
       - name: Native Canvas and original source integrity
         run: |
           set -o pipefail
@@ -50,6 +50,13 @@ jobs:
         run: |
           set -o pipefail
           AW_PLAYWRIGHT_MODULE="$RUNNER_TEMP/aw-tools/node_modules/playwright" node docs/animation-workshop/test/browser.mjs | tee work/animation-workshop/browser.log
+      - name: Application event assignments and reload
+        env:
+          AW_BROWSER: ${{ matrix.browser }}
+          AW_OUTPUT: work/animation-workshop
+        run: |
+          set -o pipefail
+          AW_PLAYWRIGHT_MODULE="$RUNNER_TEMP/aw-tools/node_modules/playwright" node docs/animation-workshop/test/application-demo-browser.mjs | tee work/animation-workshop/application-demo.log
       - name: Record evidence digests
         if: always()
         run: |
