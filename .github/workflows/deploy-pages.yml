@@ -37,6 +37,14 @@ jobs:
       - name: Build static site
         run: npm run build
 
+      - name: Include animation workshop demo
+        run: |
+          mkdir -p out/animation-workshop
+          cp docs/animation-workshop/application-demo.html docs/animation-workshop/example.html docs/animation-workshop/registry.json out/animation-workshop/
+          cp -R docs/animation-workshop/components docs/animation-workshop/site out/animation-workshop/
+          test -s out/animation-workshop/application-demo.html
+          test -s out/animation-workshop/components/application-demo.mjs
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
