@@ -5,13 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Xerox Alto / BitBLT | Loading Museum</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="exhibit-guide.css">
   <script type="module" src="exhibit.mjs"></script>
 </head>
 <body>
   <header class="intro">
     <p class="museum">Loading Museum</p>
     <h1>Xerox Alto / <span>BitBLT</span></h1>
-    <p>ビットの矩形を転送すると、画面の一部をまとめて動かせます。白黒の画面でウィンドウを動かし、転送前後を比べてみましょう。</p>
+    <p>BitBLTは、四角い範囲の画素をまとめて転送する仕組みです。白黒の画面でウィンドウを動かし、技術解説で移動の途中を見てみましょう。</p>
     <div class="mode" role="group" aria-label="展示モード">
       <button type="button" id="history" aria-pressed="true">歴史体験</button>
       <button type="button" id="technical" aria-pressed="false">技術解説</button>
@@ -27,7 +28,7 @@
         </div>
         <p class="monitor-label">606 × 808 <span>MONOCHROME DISPLAY</span></p>
       </div>
-      <figcaption>Smalltalkの画面構成を参考にした展示用の再構成</figcaption>
+      <figcaption>Smalltalkの画面構成を参考にした展示用の再構成。 <a id="guide-link" href="#exhibit-guide" hidden>比較ガイドへ</a></figcaption>
     </figure>
     <section class="controls" aria-labelledby="move-title">
       <h2 id="move-title">ウィンドウを動かす</h2>
@@ -43,7 +44,19 @@
         <button type="button" id="reset">初期画面に戻す</button>
       </div>
       <p id="status" role="status">ウィンドウを移動できます。</p>
-      <section id="technical-panel" hidden aria-labelledby="transfer-title">
+      <section id="technical-panel" hidden aria-label="BitBLTの技術解説">
+        <section class="exhibit-guide" id="exhibit-guide" aria-labelledby="guide-title" tabindex="-1">
+          <h2 id="guide-title">画面を比べる</h2>
+          <label>表示する段階
+            <select id="phase" data-guide-stage aria-controls="display" disabled>
+              <option value="before" hidden disabled>操作前</option>
+              <option value="transfer" hidden disabled>転送直後</option>
+              <option value="final" selected>現在</option>
+            </select>
+          </label>
+          <p data-guide-explanation aria-live="polite"></p>
+          <a href="#display">再構成画面へ</a>
+        </section>
         <h2 id="transfer-title">矩形転送を試す</h2>
         <p>座標は左上から数えます。転送元と転送先を重ねて実行すると、読み取る順序を確認できます。</p>
         <form id="transfer">
@@ -69,13 +82,6 @@
           <button class="primary" type="submit">矩形を転送</button>
         </form>
         <div class="compare">
-          <label>表示する段階
-            <select id="phase" disabled>
-              <option value="final">現在</option>
-              <option value="before">操作前</option>
-              <option value="transfer" hidden>転送直後</option>
-            </select>
-          </label>
           <label class="check"><input id="highlights" type="checkbox" checked> 変更画素を表示</label>
           <p id="analysis" aria-live="polite"></p>
         </div>
