@@ -6,6 +6,7 @@
 <title>ANSI表現 | パソコン通信とBBSの時代</title>
 <link rel="stylesheet" href="./gallery.css">
 <link rel="stylesheet" href="./ansi.css">
+<link rel="stylesheet" href="../exhibit-guide/exhibit-guide.css">
 <script type="module" src="./ansi-gallery.mjs"></script>
 </head>
 <body><main>
@@ -32,6 +33,20 @@
 <label id="frame-mode-label" hidden>更新方式 <select id="frame-mode"><option value="full">全面再描画</option><option value="diff" selected>差分更新</option></select></label>
 </div>
 <div class="terminal ansi-terminal"><div class="terminal-head"><span>OFFLINE / ANSI MODEL</span><span id="mode"></span></div><div id="screen" class="ansi-grid" aria-hidden="true"></div></div>
+<section class="exhibit-guide" id="wire-guide" aria-labelledby="wire-guide-title">
+<h3 id="wire-guide-title">届く途中を見る</h3>
+<label>観察する段階
+<select id="wire-guide-stage" data-guide-stage aria-controls="screen">
+<option value="start">受信前</option>
+<option value="command">制御命令の途中</option>
+<option value="receiving">絵の受信中</option>
+<option value="building">最初のコマを受信中</option>
+<option value="firstFrame">最初のコマが到着</option>
+<option value="laterFrames">次のコマが到着</option>
+<option value="complete">受信完了</option>
+</select></label>
+<p data-guide-explanation aria-live="polite"></p>
+</section>
 <dl class="metrics">
 <div><dt>受信バイト</dt><dd id="received"></dd></div>
 <div><dt>経過／総仮想時間</dt><dd id="time"></dd></div>
@@ -52,7 +67,10 @@
 <div class="terminal" id="bright-card" data-mode="bright"><h3>高輝度背景</h3><div id="bright-screen" class="sample"></div></div>
 </div>
 <div id="bits" aria-label="属性0x9Fの8ビット"></div>
-<p id="bit-meaning"></p>
+<section class="exhibit-guide" id="attribute-guide" aria-labelledby="attribute-guide-title">
+<h3 id="attribute-guide-title">ビット7の意味を比べる</h3>
+<p id="bit-meaning" data-guide-explanation aria-live="polite"></p>
+</section>
 <p>点滅は開始操作後だけ、周期1.6秒・短い消灯側0.4秒（展示用）。安全のため消灯側でも文字は薄く残し、動き軽減では静止します。点滅を止めてもビットと配色の静止比較ができます。</p>
 </div>
 <p id="status" role="status"></p>

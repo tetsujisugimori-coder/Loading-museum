@@ -10,6 +10,24 @@ const wave2='df8dd370593ef7dc904e3bb7a2e0dc11446be588';
 const wave1='297cf7f9a89d2e1fb3e1c706513d2a7269f5e626';
 const git=(...a)=>execFileSync('git',a,{encoding:'utf8'}).trim();
 const hash=s=>createHash('sha256').update(s).digest('hex');
+// Issue #100 updates these ANSI presentation assets while keeping the historical changesets available.
+const ansiGuideRevision = {
+  'public/dialup-bbs/ansi-gallery.mjs': 'd657e2618b3638a8b412a85f3fe13c2c2753447369a85704b89f2f4d43bf218c',
+  'public/dialup-bbs/ansi.css': 'e44442f7eb7f227bbaca4cf9cdeabc01e48ff3a4d3c5fabc0749052f62fc67b8',
+  'public/dialup-bbs/ansi.html': 'c5d8dd53efa54badd6ed25c9e52fcb04bc35194a4b6d6753504a65fdddb0404c',
+};
+function verifyBbsAssets(ref, label) {
+  const files = git('ls-tree', '-r', '--name-only', ref, 'public/dialup-bbs').split('\n');
+  for (const file of files) {
+    const current = fs.readFileSync(file);
+    if (Object.hasOwn(ansiGuideRevision, file)) {
+      assert.equal(hash(current), ansiGuideRevision[file], `ANSI guide asset changed: ${file}`);
+    } else {
+      const original = execFileSync('git', ['show', `${ref}:${file}`]);
+      assert.ok(original.equals(current), `${label} exhibit changed: ${file}`);
+    }
+  }
+}
 const preserved=git('ls-tree','-r','--name-only',baseline,'app/data').split('\n').filter(file=>file!=='app/data/museumClassification.ts').map(file=>{const old=execFileSync('git',['show',`${baseline}:${file}`]);const now=fs.readFileSync(file);assert.ok(old.equals(now),`existing registration changed: ${file}`);return {file,sha256:hash(now)};});
 const oldPage=execFileSync('git',['show',`${baseline}:app/page.tsx`],{encoding:'utf8'}),page=fs.readFileSync('app/page.tsx','utf8');
 const gallery=s=>s.slice(s.indexOf('<section id="loading-gallery"'),s.indexOf('<ModernAnimationRoom />')).trim();
@@ -24,15 +42,10 @@ const wave1Catalog=oldData('museumClassification',wave1).museumCatalog;assert.eq
 const wave1Keys=new Set(wave1Catalog.map(x=>x.key));assert.deepEqual(museumCatalog.filter(x=>wave1Keys.has(x.key)),wave1Catalog,'all 289 wave-one records preserved');
 const wave2Catalog=oldData('museumClassification',wave2).museumCatalog;assert.equal(wave2Catalog.length,292);
 const wave2Keys=new Set(wave2Catalog.map(x=>x.key));assert.deepEqual(museumCatalog.filter(x=>wave2Keys.has(x.key)),wave2Catalog,'all 292 wave-two records preserved');
-for(const file of git('ls-tree','-r','--name-only',wave2,'public/dialup-bbs').split('\n')){
- const old=execFileSync('git',['show',`${wave2}:${file}`]);
- assert.ok(old.equals(fs.readFileSync(file)),`wave-one/two exhibit changed: ${file}`);
-}
+verifyBbsAssets(wave2, 'wave-one/two');
 const wave3Catalog=oldData('museumClassification',wave3).museumCatalog;assert.equal(wave3Catalog.length,296);
 const wave3Keys=new Set(wave3Catalog.map(x=>x.key));assert.deepEqual(museumCatalog.filter(x=>wave3Keys.has(x.key)),wave3Catalog,'all 296 wave-three records preserved');
-for(const file of git('ls-tree','-r','--name-only',wave3,'public/dialup-bbs').split('\n')){
- const old=execFileSync('git',['show',wave3+':'+file]);assert.ok(old.equals(fs.readFileSync(file)),'wave-one/three exhibit changed: '+file);
-}
+verifyBbsAssets(wave3, 'wave-one/three');
 const added=museumCatalog.filter(x=>!oldKeys.has(x.key));
 assert.deepEqual(added.map(x=>x.key),['ms-dos-pc-command-line:bbs-03','ms-dos-pc-command-line:bbs-04','ms-dos-pc-command-line:bbs-05','ms-dos-pc-command-line:bbs-06','ms-dos-pc-command-line:bbs-07','ms-dos-pc-command-line:bbs-08','ms-dos-pc-command-line:bbs-09','ms-dos-pc-command-line:bbs-10','ms-dos-pc-command-line:bbs-11','ms-dos-pc-command-line:bbs-12','ms-dos-pc-command-line:bbs-13','ms-dos-pc-command-line:bbs-14']);
 for(const x of added){assert.deepEqual(x.categories,['historical']);assert.equal(x.href,'./dialup-bbs/'+(x.originalId<'bbs-06'?'index.html':x.originalId<'bbs-09'?'ansi.html':x.originalId<'bbs-13'?'communications.html':x.originalId==='bbs-13'?'ripscrip.html':'door-game.html')+'#'+x.originalId);}

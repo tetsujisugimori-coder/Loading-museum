@@ -27,6 +27,10 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Verify Alto bundled guide matches shared assets
+        run: |
+          git show -s --format='HEAD %H tree %T'
+          node scripts/sync-alto-guide.mjs
       - run: npm ci
       - run: npx vitest run --maxWorkers=2 tests/dialup-bbs-registration.test.ts
       - name: Unit and compatibility contracts with original stdout

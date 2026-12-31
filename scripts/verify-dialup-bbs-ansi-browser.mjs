@@ -56,6 +56,15 @@ try{
   await page.clock.install({time:epoch});
   await page.clock.pauseAt(epoch+60_000);
   check('no automatic start',!(await state()).playing&&(await state()).state.bytes===0);
+  const guide=page.locator('#wire-guide-stage');
+  const guideText=()=>page.locator('#wire-guide [data-guide-explanation]').textContent();
+  await guide.selectOption('command');
+  const guideCommand=await state();
+  check('guide stops at a pending CSI without writing',guideCommand.state.pending&&guideCommand.state.bytes===1&&!guideCommand.playing&&/最後のバイト/.test(await guideText()));
+  await guide.selectOption('receiving');
+  check('guide shows actual first drawing', (await state()).state.writes>0&&/絵を描き足します/.test(await guideText()));
+  await click('#reset');
+  check('reset synchronizes guide',await guide.inputValue()==='start');
   await press('step');const initial=(await state());check('first byte is pending ESC',initial.state.bytes===1&&initial.state.pending&&initial.state.writes===0);
   await press('step');await press('step');check('split CSI has no early effect',(await state()).state.commands.length===0);
   await press('step');check('CSI recognized only at final byte',(await state()).state.commands[0].sequence==='CSI 2J');
@@ -90,6 +99,11 @@ try{
   check('8N1 wire deadline includes CSI',fast.time===fast.state.bytes*10000/28800&&slow.time===slow.state.bytes*10000/2400);
   check('06 no overflow',await noOverflow());if(width===390)await screenshot('art');
   await click('#ansi-works [data-work="07"]');await ready('07');
+  await guide.selectOption('firstFrame');
+  check('guide reaches first complete frame', (await state()).state.cells[3].findIndex(x=>x.char==='<')===1&&/最初のコマが届きました/.test(await guideText()));
+  await guide.selectOption('laterFrames');
+  check('guide reaches second complete frame', (await state()).state.cells[3].findIndex(x=>x.char==='<')===4);
+  await click('#reset');
   const replay=async()=>{
     const frames=[];for(let i=0;i<6;i++){await press('step');frames.push(await state());}
     return frames;
@@ -107,6 +121,7 @@ try{
   }
   await click('#ansi-works [data-work="08"]');await ready('08');
   const a=await state();await page.clock.runFor(1600);check('transition cancels replay and static default',!a.playing&&JSON.stringify(a)===JSON.stringify(await state()));
+  check('attribute work uses its own explanation',!await guide.isVisible()&&await page.locator('#attribute-guide').isVisible());
   const attrs=async prefix=>page.locator('#'+prefix+'-screen > div').evaluateAll(nodes=>nodes.map(n=>({text:n.textContent,attribute:n.dataset.attribute,background:n.dataset.background,color:getComputedStyle(n).color})));
   const blink=await attrs('blink'),bright=await attrs('bright');
   check('same attribute bytes and text in both panes',blink.every((v,i)=>v.attribute===bright[i].attribute&&v.text===bright[i].text));
