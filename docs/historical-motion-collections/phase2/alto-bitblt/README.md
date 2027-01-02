@@ -27,7 +27,7 @@ Loading Museumの歴史的モーション第2期、企画ID HM2-C01。黒いタ�
 
 矩形の座標や寸法の入力中に過去の段階を表示すると、その操作の枠と説明を確認できる。「現在」へ戻ると、入力を保持したまま次の転送範囲の枠と案内が戻る（PR #101のP3改善、Work Cloud）。
 
-`public/exhibit-guide/` の共通部品は、展示から受け取った選択肢・選択中の段階・短い説明文を表示し、段階の選択を展示へ通知する。各展示はHTMLに見出しと段階名を用意し、操作結果に応じて `update({ stages, stage, message })` を呼ぶ。画面の描画・段階の保存・説明文は展示側の `exhibit.mjs` が担当する。BBSのANSI表現も同じファイルを読み込むため、Altoの動作確認はリポジトリのルートを配信する。
+`public/exhibit-guide/` の共通部品は、展示から受け取った選択肢・選択中の段階・短い説明文を表示し、段階の選択を展示へ通知する。各展示はHTMLに見出しと段階名を用意し、操作結果に応じて `update({ stages, stage, message })` を呼ぶ。画面の描画・段階の保存・説明文は展示側の `exhibit.mjs` が担当する。BBSのANSI表現は共有元を直接読み込む。Altoは単独で配信できるよう、同じ内容のJSとCSSをこのフォルダーに同梱する。
 
 ## 転送契約
 
@@ -49,10 +49,26 @@ XORを2回繰り返して復元できる条件は、2回とも同じ元のビッ
 
 ```sh
 node --test docs/historical-motion-collections/phase2/alto-bitblt/bitblt.test.mjs
-python -m http.server 8716 --bind 127.0.0.1
+python -m http.server 8716 --bind 127.0.0.1 --directory docs/historical-motion-collections/phase2/alto-bitblt
 ```
 
-ブラウザで `http://127.0.0.1:8716/docs/historical-motion-collections/phase2/alto-bitblt/` を開く。歴史体験で窓を動かして技術解説に切り替え、「転送直後」を選ぶと旧位置に残る画素を確認できる。続けて初期化し、矩形転送を実行すると既定の重なりと転送方向を確認できる。
+ブラウザで `http://127.0.0.1:8716/` を開く。歴史体験で窓を動かして技術解説に切り替え、「転送直後」を選ぶと旧位置に残る画素を確認できる。続けて初期化し、矩形転送を実行すると既定の重なりと転送方向を確認できる。
+
+### 単独コピーとルート配信
+
+- 単独コピーでは `alto-bitblt` フォルダーを丸ごとコピーし、コピー先のフォルダー内で `python -m http.server 8716 --bind 127.0.0.1` を実行する。URLは上と同じ。表示には `index.html`、`style.css`、`exhibit.mjs`、`bitblt.mjs`、`scene.mjs`、`exhibit-guide.mjs`、`exhibit-guide.css` の7点が必要。利用者による生成作業は不要。
+- ルート配信ではリポジトリのルートで `python -m http.server 8716 --bind 127.0.0.1` を実行し、`http://127.0.0.1:8716/docs/historical-motion-collections/phase2/alto-bitblt/` を開く。どの方法でもAltoは同じフォルダーの解説部品を読み込む。
+
+### 共有部品を更新する人へ
+
+編集するのは `public/exhibit-guide/` の2点だけ。リポジトリのルートで次を実行し、生成した2点も共有元と一緒にコミットする。引数なしの照合は書き込みを行わず、欠落やバイト差があれば失敗する。
+
+```sh
+node scripts/sync-alto-guide.mjs --write
+node scripts/sync-alto-guide.mjs
+```
+
+### 検証記録
 
 Playwright 1.56.1のChromium r1194とWebKit r2215で、375／1280 CSS px・通常／動き軽減を確認した。両エンジンでフォーカス、転送結果、操作前後の画素、モード切替、Undo、初期化を確認し、1280 pxでマウスドラッグ、375 pxでタッチ相当のボタン操作を確認した。Chromiumの375 pxではタッチ相当のドラッグでも窓が移動した。CDPによるドラッグ後の最初のタップでclickが生成されない現象を、展示コードを含まないHTML対照でも再現した。次のタップでは初期化を確認した。実機タッチ、実機Safari、WebKitのタッチドラッグは未検証。
 

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>アプリ応用実験室 — Loading Museum</title>
+<link rel="stylesheet" href="./components/application-demo.css"></head>
+<body><main class="shell">
+<header class="top"><a href="./example.html" id="settingsLink">部品工房 / 設定</a><a href="./site/index.html" id="galleryLink">作品を見る</a></header>
+<section class="intro"><div><h1>アニメーション応用実験室</h1><p>32作品をアプリの動作に割り当てて、使い心地を比べよう。</p></div><span class="trial">サンプルデータで試す</span></section>
+<div class="workbench">
+<section class="preview" aria-labelledby="previewTitle"><header class="section-head"><div><h2 id="previewTitle">アプリ実行プレビュー</h2><p>ボタンを押すと割り当てた部品が実際に動きます。</p></div><button id="stop" type="button" class="quiet" disabled>停止</button></header>
+<div class="app" id="app" data-event="idle" aria-label="サンプルノートアプリ">
+ <div class="app-top"><div class="brand"><span class="app-icon">N</span><div><strong>Studio Notes</strong><small>マイワークスペース</small></div></div><span class="app-online"><span></span>オンライン</span></div>
+ <div class="app-screen" id="appScreen">
+  <canvas class="bg-canvas" id="backgroundCanvas" width="480" height="260" aria-hidden="true" hidden></canvas>
+  <div class="app-content" id="appContent">
+   <div class="breadcrumbs"><button type="button" id="homeView">ノート</button><span id="crumb">すべてのノート</span></div>
+   <div id="listView"><div class="app-heading"><div><small>ワークスペース</small><h3>今日のノート</h3></div><span class="app-count" id="noteCount">2 件</span></div>
+    <div class="note-card"><span class="note-icon mint">✦</span><div><strong>デザイン研究</strong><small>アニメーションの活用アイデア</small></div><button type="button" id="openDetail" class="app-button">開く</button></div>
+    <div class="note-card"><span class="note-icon blue">◇</span><div><strong>次の実験</strong><small>部品の組み合わせを試す</small></div><span class="secondary-label">メモ</span></div>
+    <div class="note-card" id="extraNote" hidden><span class="note-icon lavender">+</span><div><strong>新しい研究メモ</strong><small>読み込みで追加されたサンプル</small></div><span class="secondary-label">新規</span></div>
+   </div>
+   <div id="detailView" hidden><div class="app-heading"><div><small>ノートを編集</small><h3>デザイン研究</h3></div><span class="app-count">編集中</span></div><label class="detail-label" for="noteText">本文</label><textarea id="noteText" rows="3">コースティクスを背景に試す。待機中は水滴の融合・分裂も比較する。</textarea><button type="button" class="app-button primary-app" id="saveNote">メモを保存</button></div>
+   <div class="app-actions"><button type="button" id="load" class="app-button">ノートを読み込む</button><button type="button" id="sync" class="app-button">同期を試す</button><button type="button" id="background" class="app-button" aria-pressed="false">背景を再生</button></div>
+  </div>
+  <div id="eventPanel" class="event-panel" hidden>
+    <div class="event-top"><span id="eventKind">待機</span><span id="eventWork"></span></div>
+    <canvas width="480" height="260" id="eventCanvas" aria-hidden="true"></canvas>
+    <div class="event-message"><strong id="eventText"></strong><span id="eventPercent"></span></div>
+    <progress id="eventProgress" max="100" value="0"></progress>
+  </div>
+ </div>
+ <div class="app-foot"><span id="appStatus" role="status">操作を選んでください</span><span id="demoState">待機中</span></div>
+</div>
+<div class="quick-tests" aria-label="イベントを直接試す"><button type="button" data-test="loading">読み込み</button><button type="button" data-test="transition">画面切替</button><button type="button" data-test="sync">同期</button><button type="button" data-test="success">保存完了</button><button type="button" data-test="background">背景</button></div>
+<p class="caption">読み込み・同期・保存はサンプル動作です。画面切替は原版部品を重ねてから画面を切り替える方式です。外部通信や実ファイル保存は行いません。</p>
+</section>
+<section class="settings" aria-labelledby="assignTitle"><header class="section-head"><div><h2 id="assignTitle">動作別の割り当て</h2><p>おすすめ以外の作品も自由に選べます。</p></div></header>
+<div class="presets"><button type="button" data-preset="water">光と水</button><button type="button" data-preset="retro">レトロ</button><button type="button" data-preset="geometry">幾何学</button></div>
+<div id="slots"></div>
+<label class="motion-check"><input id="reduceMotion" type="checkbox"> 動きを軽減する（静止画で表示）</label>
+<p id="systemMotion" class="caption" hidden>端末の「視差効果を減らす」設定を優先して静止画にします。</p>
+<div class="save-actions"><button id="saveAssignments" class="primary" type="button">割り当てを保存</button><button id="restoreAssignments" class="quiet" type="button">保存済みを復元</button></div><p id="storageStatus" role="status" class="storage-status"></p>
+<p class="caption">設定画面の保存済み調整値を各作品に利用。この割り当ては現在のブラウザー内に別途保存されます。</p>
+</section>
+</div>
+</main><script type="module" src="./components/application-demo.mjs"></script></body></html>
