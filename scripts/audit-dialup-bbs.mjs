@@ -28,7 +28,18 @@ function verifyBbsAssets(ref, label) {
     }
   }
 }
-const preserved=git('ls-tree','-r','--name-only',baseline,'app/data').split('\n').filter(file=>file!=='app/data/museumClassification.ts').map(file=>{const old=execFileSync('git',['show',`${baseline}:${file}`]);const now=fs.readFileSync(file);assert.ok(old.equals(now),`existing registration changed: ${file}`);return {file,sha256:hash(now)};});
+// PR #121 pins the editorial Apple tour update. Keep the original bytes valid
+// and reject every other revision of this file and the existing registrations.
+const appleGuidePath = 'app/data/appleEarlyBeginnerGuide.ts';
+const appleGuideHash = '0830e060dc05ad0829b72ccbb4e94c5da72f7c002ddaa0c1421b13d9d7a09367';
+const preserved = git('ls-tree', '-r', '--name-only', baseline, 'app/data').split('\n')
+  .filter(file => file !== 'app/data/museumClassification.ts').map(file => {
+    const old = execFileSync('git', ['show', `${baseline}:${file}`]);
+    const now = fs.readFileSync(file);
+    const sha256 = hash(now);
+    assert.ok(old.equals(now) || (file === appleGuidePath && sha256 === appleGuideHash), `existing registration changed: ${file}`);
+    return { file, sha256 };
+  });
 const oldPage=execFileSync('git',['show',`${baseline}:app/page.tsx`],{encoding:'utf8'}),page=fs.readFileSync('app/page.tsx','utf8');
 const gallery=s=>s.slice(s.indexOf('<section id="loading-gallery"'),s.indexOf('<ModernAnimationRoom />')).trim();
 assert.equal(gallery(page),gallery(oldPage),'nine original exhibits unchanged');
